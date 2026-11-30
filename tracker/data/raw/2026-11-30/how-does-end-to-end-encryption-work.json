@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "End-to-end encryption: How it works, and why it breaks (Part 1 of 2)",
+    "link": "https://solcyber.com/end-to-end-encryption-how-it-works-and-why-it-breaks/",
+    "domain": "solcyber.com",
+    "snippet": "The idea is simple and useful: anything, or more precisely almost anything, that you write to your device gets automatically encrypted on the ..."
+  },
+  {
+    "position": 2,
+    "title": "End-to-End Encryption, Explained",
+    "link": "https://www.virtru.com/blog/file-encryption/what-is-end-to-end",
+    "domain": "www.virtru.com",
+    "snippet": "End-to-end encryption protects data from the moment it's created to the moment it's accessed by the intended recipient, ensuring it remains ..."
+  },
+  {
+    "position": 3,
+    "title": "What is end-to-end encryption and why does it matter? - 📰 News",
+    "link": "https://help.nextcloud.com/t/what-is-end-to-end-encryption-and-why-does-it-matter/24452",
+    "domain": "help.nextcloud.com",
+    "snippet": "Say -to-end encryption is that the data is encrypted on the one end and decrypted on the other end, so only the sender and receiver can read it."
+  },
+  {
+    "position": 4,
+    "title": "End-to-End Encryption Explained: How It Works and Why It Matters",
+    "link": "https://lunyb.com/blog/end-to-end-encryption-explained-how-it-works-muuq3ski",
+    "domain": "lunyb.com",
+    "snippet": "End-to-end encryption is a method of secure communication where only the sender and the intended recipient can read the contents of a message."
+  },
+  {
+    "position": 5,
+    "title": "Importance of end-to-end encryption",
+    "link": "https://www.alfatec.ai/academy/resource-library/importance-of-end-to-end-encryption",
+    "domain": "www.alfatec.ai",
+    "snippet": "By encrypting messages at both ends of a conversation, end-to-end encryption prevents anyone in the middle from reading private communication."
+  },
+  {
+    "position": 6,
+    "title": "What Is End-to-End Encryption? Explained Simply",
+    "link": "https://typewire.com/blog/read/2025-08-07-what-is-end-to-end-encryption-explained-simply",
+    "domain": "typewire.com",
+    "snippet": "End-to-end encryption (often called E2EE) is a way of securing communication so that a message is scrambled on your device and can only be ..."
+  },
+  {
+    "position": 7,
+    "title": "What Is End-to-End Encryption?",
+    "link": "https://www.makeuseof.com/what-is-end-to-end-encryption/",
+    "domain": "www.makeuseof.com",
+    "snippet": "End-to-end encryption is a way of protecting communications from prying eyes. If you send a message on the internet to someone else without ..."
+  }
+]

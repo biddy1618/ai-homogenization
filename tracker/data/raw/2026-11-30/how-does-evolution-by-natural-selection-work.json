@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "What is natural selection?",
+    "link": "https://www.nhm.ac.uk/discover/what-is-natural-selection.html",
+    "domain": "www.nhm.ac.uk",
+    "snippet": "How does natural selection work? In natural selection, genetic mutations that are beneficial to an individual's survival are passed on through reproduction."
+  },
+  {
+    "position": 2,
+    "title": "Natural Selection - Understanding Evolution - UC Berkeley",
+    "link": "https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection/",
+    "domain": "evolution.berkeley.edu",
+    "snippet": "Natural selection is one of the basic mechanisms of evolution, along with mutation, migration, and genetic drift."
+  },
+  {
+    "position": 3,
+    "title": "Natural selection",
+    "link": "https://en.wikipedia.org/wiki/Natural_selection",
+    "domain": "en.wikipedia.org",
+    "snippet": "It is a key law or mechanism of evolution which changes the heritable traits characteristic of a population or species over generations."
+  },
+  {
+    "position": 4,
+    "title": "Natural selection and evolution: evolving concepts - PMC",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11175172/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "snippet": "by AJ van Wijnen · 2024 · Cited by 9 — Natural selection is a quantifiable law and captured by mathematical equations, while evolution is a solid theory that applies this law."
+  },
+  {
+    "position": 6,
+    "title": "Natural Selection - National Geographic Education",
+    "link": "https://education.nationalgeographic.org/resource/natural-selection/",
+    "domain": "education.nationalgeographic.org",
+    "snippet": "Natural selection is the process through which species adapt to their environments. It is the engine that drives evolution."
+  },
+  {
+    "position": 7,
+    "title": "Darwin's Theory of Evolution: Definition & Evidence",
+    "link": "https://www.livescience.com/474-controversy-evolution-works.html",
+    "domain": "www.livescience.com",
+    "snippet": "Through natural selection, Darwin suggested, genetically diverse species could arise from a common ancestor. Darwin did not know the mechanism ..."
+  },
+  {
+    "position": 8,
+    "title": "Evolution by Natural Selection | manoa.hawaii.edu/ExploringOurFluidEarth",
+    "link": "https://manoa.hawaii.edu/exploringourfluidearth/biological/what-alive/evolution-natural-selection",
+    "domain": "manoa.hawaii.edu",
+    "snippet": "Natural selection occurs when environmental pressures favor certain traits that are passed on to offspring. The “big prize” in natural selection is passing on ..."
+  }
+]

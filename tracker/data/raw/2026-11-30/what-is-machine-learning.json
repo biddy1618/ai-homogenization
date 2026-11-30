@@ -1,0 +1,44 @@
+[
+  {
+    "position": 1,
+    "title": "What is Machine Learning? | IBM",
+    "link": "https://www.ibm.com/think/topics/machine-learning",
+    "domain": "www.ibm.com",
+    "snippet": "Machine learning is the subset of artificial intelligence (AI) focused on algorithms that can “learn” the patterns of training data and, ..."
+  },
+  {
+    "position": 2,
+    "title": "What is Machine Learning?",
+    "link": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+    "domain": "developers.google.com",
+    "snippet": "Machine learning (ML) is a way to train software, called a model, to make predictions or generate content using data. ML systems can be ..."
+  },
+  {
+    "position": 3,
+    "title": "Machine learning, explained",
+    "link": "https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained",
+    "domain": "mitsloan.mit.edu",
+    "snippet": "Machine learning is a subfield of artificial intelligence, which is broadly defined as the capability of a machine to imitate intelligent human ..."
+  },
+  {
+    "position": 4,
+    "title": "What is Machine Learning (ML)? - Stanford HAI",
+    "link": "https://hai.stanford.edu/ai-definitions/what-is-machine-learning",
+    "domain": "hai.stanford.edu",
+    "snippet": "Machine Learning is a branch of artificial intelligence that enables computers to learn patterns and make decisions from data"
+  },
+  {
+    "position": 5,
+    "title": "What Is Machine Learning (ML)? Definition and Examples",
+    "link": "https://ischoolonline.berkeley.edu/blog/what-is-machine-learning/",
+    "domain": "ischoolonline.berkeley.edu",
+    "snippet": "Machine learning is a subset of AI concerned with training models to allow computers to mimic human thought and decision making without explicit ..."
+  },
+  {
+    "position": 6,
+    "title": "Machine Learning Tutorial",
+    "link": "https://www.geeksforgeeks.org/machine-learning/machine-learning-tutorial/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "Machine Learning (ML) is a branch of Artificial Intelligence that enables computers to learn from data and make predictions or decisions ..."
+  }
+]

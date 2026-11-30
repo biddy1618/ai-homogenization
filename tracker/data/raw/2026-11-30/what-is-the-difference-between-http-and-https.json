@@ -1,0 +1,44 @@
+[
+  {
+    "position": 1,
+    "title": "HTTP vs HTTPS - Difference Between Transfer Protocols - AWS - Amazon.com",
+    "link": "https://aws.amazon.com/compare/the-difference-between-https-and-http/",
+    "domain": "aws.amazon.com",
+    "snippet": "HTTP messages are plaintext, which means unauthorized parties can easily access and read them over the internet. In contrast, HTTPS transmits all data in ..."
+  },
+  {
+    "position": 2,
+    "title": "HTTP vs HTTPS",
+    "link": "https://www.geeksforgeeks.org/computer-networks/difference-between-http-and-https-2/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "The primary distinction between these two names is that HTTPS is more secure than HTTP since it uses TLS (SSL) encryption for all HTTP requests ..."
+  },
+  {
+    "position": 3,
+    "title": "ELI5 how does https and http differ in making the website secure? : r/explainlikeimfive",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/ypcjgc/eli5_how_does_https_and_http_differ_in_making_the/",
+    "domain": "www.reddit.com",
+    "snippet": "HTTP and HTTPS follow the same communication standard but the difference is that in HTTPS it uses TLS or (transport layer security) which is a ..."
+  },
+  {
+    "position": 4,
+    "title": "HTTPS vs. HTTP: Why Secure Connections Matter in 2025",
+    "link": "https://securityscorecard.com/blog/https-vs-http-why-secure-connections-matter-in-2025/",
+    "domain": "securityscorecard.com",
+    "snippet": "HTTP: No encryption. All data is exposed in transit. · HTTPS: Encrypted using SSL/TLS, which ensures confidentiality, integrity, and ..."
+  },
+  {
+    "position": 5,
+    "title": "What's the Difference Between HTTP vs HTTPS?",
+    "link": "https://www.upguard.com/blog/http-vs-https",
+    "domain": "www.upguard.com",
+    "snippet": "The main difference between HTTPS and HTTP is that HTTPS establishes a secure internet connection via encryption, whereas HTTP does not. HTTPS ..."
+  },
+  {
+    "position": 6,
+    "title": "Why is HTTP not secure? | HTTP vs. HTTPS",
+    "link": "https://www.cloudflare.com/learning/ssl/why-is-http-not-secure/",
+    "domain": "www.cloudflare.com",
+    "snippet": "HTTPS is HTTP with encryption and verification. The only difference between the two protocols is that HTTPS uses TLS (SSL) to encrypt normal ..."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "Photosynthesis - National Geographic Education",
+    "link": "https://education.nationalgeographic.org/resource/photosynthesis/",
+    "domain": "education.nationalgeographic.org",
+    "snippet": "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to create oxygen and energy in the form of sugar."
+  },
+  {
+    "position": 2,
+    "title": "Photosynthesis - PMC - NIH",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5264509/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "snippet": "By facilitating conversion of solar energy into chemical energy, photosynthesis acts as the primary energy input into the global food chain."
+  },
+  {
+    "position": 3,
+    "title": "The process of photosynthesis - Student Academic Success",
+    "link": "https://www.monash.edu/student-academic-success/biology/photosynthesis/the-process-of-photosynthesis",
+    "domain": "www.monash.edu",
+    "snippet": "During photosynthesis, plants take in carbon dioxide from the air and water from the soil. Using sunlight, they transform these into glucose (a sugar) and ..."
+  },
+  {
+    "position": 4,
+    "title": "Explainer: How photosynthesis works",
+    "link": "https://www.snexplores.org/article/explainer-how-photosynthesis-works",
+    "domain": "www.snexplores.org",
+    "snippet": "Photosynthesis is the process of creating sugar and oxygen from carbon dioxide, water and sunlight. It happens through a long series of chemical ..."
+  },
+  {
+    "position": 5,
+    "title": "How does photosynthesis work so efficiently? - Inside UCR - UC Riverside",
+    "link": "https://insideucr.ucr.edu/stories/2023/05/23/how-does-photosynthesis-work-so-efficiently",
+    "domain": "insideucr.ucr.edu",
+    "snippet": "photosynthesis, the process by which green plants and some other organisms use sunlight to synthesize foods from carbon dioxide and water"
+  },
+  {
+    "position": 6,
+    "title": "Photosynthesis in the forest | Oregon ...",
+    "link": "https://oregonforests.org/photosynthesis-forest",
+    "domain": "oregonforests.org",
+    "snippet": "Photosynthesis is a natural process by which trees and plants use energy from the sun and carbon dioxide from the air to make the food they need to live and ..."
+  },
+  {
+    "position": 7,
+    "title": "What is Photosynthesis? | Trees.com (formerly FastGrowingTrees.com)",
+    "link": "https://www.trees.com/blogs/plant-care-guides/what-is-photosynthesis",
+    "domain": "www.trees.com",
+    "snippet": "Photosynthesis uses light energy to convert carbon dioxide and water into carbohydrates that plants use for growth and energy."
+  }
+]

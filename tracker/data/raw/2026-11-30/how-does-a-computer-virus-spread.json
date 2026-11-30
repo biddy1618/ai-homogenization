@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "What Is a Computer Virus and How Does It Work?",
+    "link": "https://www.avast.com/c-computer-virus",
+    "domain": "www.avast.com",
+    "snippet": "Typically, viruses spread through malicious online downloads, infected email attachments, or compromised hardware like an external flash drive."
+  },
+  {
+    "position": 2,
+    "title": "Virus Basics",
+    "link": "https://www.cisa.gov/news-events/news/virus-basics",
+    "domain": "www.cisa.gov",
+    "snippet": "A computer virus is a program that spreads by first infecting files or the system areas of a computer or network router's hard drive and then making copies of ..."
+  },
+  {
+    "position": 3,
+    "title": "What is a computer virus? Types and how to avoid them",
+    "link": "https://us.norton.com/blog/malware/what-is-a-computer-virus",
+    "domain": "us.norton.com",
+    "snippet": "Computer viruses spread digitally from host to host, infecting systems and replicating as they go, similar to how a flu virus spreads through a population. ..."
+  },
+  {
+    "position": 4,
+    "title": "How does computer virus spread",
+    "link": "https://askfilo.com/user-question-answers-smart-solutions/how-does-computer-virus-spread-3331303331363339",
+    "domain": "askfilo.com",
+    "snippet": "Computer viruses spread through email attachments, downloading infected files, removable media, network connections, and exploiting software ..."
+  },
+  {
+    "position": 5,
+    "title": "How malware can infect your PC",
+    "link": "https://support.microsoft.com/en-us/windows/security/how-malware-can-infect-your-pc",
+    "domain": "support.microsoft.com",
+    "snippet": "Many worms spread by infecting removable drives such as USB flash drives or external hard drives. The malware can be automatically installed when you connect ..."
+  },
+  {
+    "position": 6,
+    "title": "Computer Viruses: How They Spread, What They Do & How to Stop Them",
+    "link": "https://www.manageengine.com/products/desktop-central/attack-glossary/viruses.html",
+    "domain": "www.manageengine.com",
+    "snippet": "A computer virus is malicious code that attaches itself to legitimate files or programs and spreads when those files are executed. Unlike modern malware ..."
+  },
+  {
+    "position": 7,
+    "title": "How do viruses spread? : r/antivirus",
+    "link": "https://www.reddit.com/r/antivirus/comments/kugtuh/how_do_viruses_spread/",
+    "domain": "www.reddit.com",
+    "snippet": "I know this is a basic question, but there's a lot of misinformation out there that is what I call \"overkill\". I consider myself a very competent and ..."
+  },
+  {
+    "position": 8,
+    "title": "Computer virus",
+    "link": "https://en.wikipedia.org/wiki/Computer_virus",
+    "domain": "en.wikipedia.org",
+    "snippet": "Some viruses spread by infecting programs stored on these disks, while others installed themselves into the disk boot sector, ensuring that they would be run ..."
+  }
+]
