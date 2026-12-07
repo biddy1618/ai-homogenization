@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "How do vaccines work?",
+    "link": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work",
+    "domain": "www.who.int",
+    "snippet": "Vaccines contain weakened or inactive parts of a particular organism (antigen) that triggers an immune response within the body."
+  },
+  {
+    "position": 2,
+    "title": "Explaining How Vaccines Work",
+    "link": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+    "domain": "www.cdc.gov",
+    "snippet": "Vaccines work by imitating an infection to engage the body's natural defenses. Vaccines help the body learn how to defend itself from disease without the ..."
+  },
+  {
+    "position": 3,
+    "title": "How vaccines actually work: A simple guide",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/how-vaccines-actually-work-a-simple-guide/art-80010453",
+    "domain": "www.mayoclinic.org",
+    "snippet": "Most vaccines use a small, safe part of a germ to help your body recognize and fight the disease if you're ever exposed to it. The main ..."
+  },
+  {
+    "position": 4,
+    "title": "The Biology of Vaccines | Johns Hopkins | Bloomberg School of Public Health",
+    "link": "https://publichealth.jhu.edu/2025/the-biology-of-vaccines",
+    "domain": "publichealth.jhu.edu",
+    "snippet": "Vaccines teach the body to protect itself against specific microbes without taking the risk of an infection. How does that actually work within ..."
+  },
+  {
+    "position": 5,
+    "title": "How Vaccines Work | History of Vaccines",
+    "link": "https://historyofvaccines.org/activities/how-vaccines-work/",
+    "domain": "historyofvaccines.org",
+    "snippet": "Vaccines work by mimicking disease agents and stimulating the immune system to build up defenses against them."
+  },
+  {
+    "position": 6,
+    "title": "How Do Vaccines Work? A Simple Guide to the Immune System and Immunization",
+    "link": "https://distance.physiology.med.ufl.edu/about/articles/pharmacology/how-do-vaccines-work-a-simple-guide-to-the-immune-system-and-immunization/",
+    "domain": "distance.physiology.med.ufl.edu",
+    "snippet": "To put it simply, vaccines imitate an illness without actually causing the illness. Vaccines contain either: a weakened version of the virus or bacteria,"
+  },
+  {
+    "position": 7,
+    "title": "How Vaccines Work",
+    "link": "https://www.aap.org/en/patient-care/immunizations/how-vaccines-work/?srsltid=AY6E961LxenkGk_jCklJ-49Nd8T9To-59i2rP2G_wQsj5n-vD35dlRyP",
+    "domain": "www.aap.org",
+    "snippet": "Vaccines teach a person's immune system to recognize and respond to a specific bacteria or virus. A vaccine introduces antigens from a bacteria ..."
+  }
+]

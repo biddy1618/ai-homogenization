@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "Solid-state drive",
+    "link": "https://en.wikipedia.org/wiki/Solid-state_drive",
+    "domain": "en.wikipedia.org",
+    "snippet": "SSDs rely on non-volatile memory, typically NAND flash, to store data in memory cells. The performance and endurance of SSDs vary depending on the number of ..."
+  },
+  {
+    "position": 2,
+    "title": "ELI5: How does a SSD physically store data? : r/explainlikeimfive",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/p2tmz8/eli5_how_does_a_ssd_physically_store_data/",
+    "domain": "www.reddit.com",
+    "snippet": "I know that on hard drives the bits are stored in magnetic material where south pole is 0 and north is 1 (something like that anyways) but how can the ssd ..."
+  },
+  {
+    "position": 3,
+    "title": "What Is an SSD and How Does It Work?",
+    "link": "https://computer.howstuffworks.com/solid-state-drive.htm",
+    "domain": "computer.howstuffworks.com",
+    "snippet": "An SSD storage device uses semiconductor chips, not magnetic media, to store data. HDD and SSD work by storing data on a series of spinning ..."
+  },
+  {
+    "position": 4,
+    "title": "What Is an SSD? Solid-State Drives Explained",
+    "link": "https://www.hp.com/us-en/tech-takes/components/explainer/what-is-an-ssd.html",
+    "domain": "www.hp.com",
+    "snippet": "An SSD (solid-state drive) is a storage device that saves your files, apps, and operating system on flash memory chips instead of a spinning disk."
+  },
+  {
+    "position": 5,
+    "title": "SSD vs HDD - Difference Between Data Storage Devices - AWS - Amazon.com",
+    "link": "https://aws.amazon.com/compare/the-difference-between-ssd-hard-drive/",
+    "domain": "aws.amazon.com",
+    "snippet": "Solid state drives (SSD) contain nonvolatile flash memory, which comprises a range of integrated circuits to store and retrieve data. Inside an SSD, you will ..."
+  },
+  {
+    "position": 6,
+    "title": "What Is SSD? Solid State Drive Explained",
+    "link": "https://www.lenovo.com/us/en/glossary/what-is-ssd/?srsltid=AY6E962I3VJfPPfRU8uC8Hp2lOjx_9-mdHKOP6OnG2jpZYKywyym4Dri",
+    "domain": "www.lenovo.com",
+    "snippet": "They use flash memory to store data, which allows for rapid access and retrieval. This results in quicker boot times, faster file transfers, and overall ..."
+  },
+  {
+    "position": 7,
+    "title": "What Is a Solid-State Drive? | IBM",
+    "link": "https://www.ibm.com/think/topics/solid-state-drives",
+    "domain": "www.ibm.com",
+    "snippet": "A solid-state drive (SSD) is a semiconductor-based storage device, which typically uses NAND flash memory to save persistent data."
+  },
+  {
+    "position": 8,
+    "title": "How Do SSDs Work? - ExtremeTech",
+    "link": "https://www.extremetech.com/computing/how-do-ssds-work",
+    "domain": "www.extremetech.com",
+    "snippet": "Solid-state drives are called that specifically because they don't rely on moving parts or spinning disks. Instead, data is saved to a pool of NAND flash. NAND ..."
+  }
+]

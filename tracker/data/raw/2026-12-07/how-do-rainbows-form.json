@@ -1,0 +1,37 @@
+[
+  {
+    "position": 1,
+    "title": "What Causes a Rainbow? | NESDIS",
+    "link": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
+    "domain": "www.nesdis.noaa.gov",
+    "snippet": "A rainbow is caused by sunlight and atmospheric conditions. Light enters a water droplet, slowing down and bending as it goes from air to ..."
+  },
+  {
+    "position": 2,
+    "title": "How Do Rainbows Form?",
+    "link": "https://www.weather.gov/fgz/Rainbow",
+    "domain": "www.weather.gov",
+    "snippet": "The rainbow we normally see is called the primary rainbow and is produced from one internal reflection. The secondary rainbow arises from two internal ..."
+  },
+  {
+    "position": 4,
+    "title": "How Rainbows Work",
+    "link": "https://science.howstuffworks.com/nature/climate-weather/storms/rainbow.htm",
+    "domain": "science.howstuffworks.com",
+    "snippet": "Drops of rainwater can refract and disperse light in the same basic way as a prism. In the right conditions, this refraction forms rainbows. In the next section ..."
+  },
+  {
+    "position": 5,
+    "title": "How Are Rainbows Formed?",
+    "link": "https://www.rmets.org/metmatters/how-are-rainbows-formed",
+    "domain": "www.rmets.org",
+    "snippet": "Rainbows are formed when light from the sun is scattered by water droplets (e.g. raindrops or fog) through a process called refraction."
+  },
+  {
+    "position": 6,
+    "title": "ELI5 How are rainbows formed. I know it's about refraction from water droplets, but shouldn't you see many tiny rainbows instead of one big one.",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/d8m8ks/eli5_how_are_rainbows_formed_i_know_its_about/",
+    "domain": "www.reddit.com",
+    "snippet": "When sunlight goes through a water droplet, the water droplet splits the light into different colors of light, at different directions. You only ..."
+  }
+]

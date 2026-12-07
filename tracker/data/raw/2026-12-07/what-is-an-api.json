@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "What is an API? - Application Programming Interfaces Explained",
+    "link": "https://aws.amazon.com/what-is/api/",
+    "domain": "aws.amazon.com",
+    "snippet": "APIs are mechanisms that enable two software components to communicate with each other using a set of definitions and protocols."
+  },
+  {
+    "position": 2,
+    "title": "What is an API really? Need deeper explanation. : r/cybersecurity",
+    "link": "https://www.reddit.com/r/cybersecurity/comments/1elnz4j/what_is_an_api_really_need_deeper_explanation/",
+    "domain": "www.reddit.com",
+    "snippet": "I've read all the textbook descriptions of what an API is. But I've never \"seen\" one so to speak. I learn better by seeing and doing. What are some tools ..."
+  },
+  {
+    "position": 3,
+    "title": "What Is an API (Application Programming Interface)?",
+    "link": "https://www.ibm.com/think/topics/api",
+    "domain": "www.ibm.com",
+    "snippet": "An application programming interface (API) is a contract that enables software to access data or invoke functionality exposed by other software."
+  },
+  {
+    "position": 4,
+    "title": "Introduction to API (Application Programming Interface)",
+    "link": "https://www.geeksforgeeks.org/software-testing/what-is-an-api/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "An API (Application Programming Interface) is a set of rules that enables software components to communicate and access each other's data or ..."
+  },
+  {
+    "position": 5,
+    "title": "What Is an API? (+ How Do They Work?)",
+    "link": "https://www.coursera.org/articles/what-is-an-api",
+    "domain": "www.coursera.org",
+    "snippet": "An API is a set of protocols and instructions that govern how two software components communicate. The four common types of APIs are open, ..."
+  },
+  {
+    "position": 6,
+    "title": "What is an API? (Application Programming Interface)",
+    "link": "https://www.mulesoft.com/api/what-is-an-api",
+    "domain": "www.mulesoft.com",
+    "snippet": "API stands for Application Programming Interface. an API is a set of rules and protocols that determine how one application can request data from another."
+  },
+  {
+    "position": 7,
+    "title": "What is an API?",
+    "link": "https://www.cloudflare.com/learning/security/api/what-is-an-api/",
+    "domain": "www.cloudflare.com",
+    "snippet": "An API is a set of rules that allows one software program to communicate with another. APIs enable developers to use existing functions in their applications ..."
+  }
+]

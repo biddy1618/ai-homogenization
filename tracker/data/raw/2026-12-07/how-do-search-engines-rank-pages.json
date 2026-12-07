@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "How Does Google Determine Ranking Results - Google Search",
+    "link": "https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results",
+    "domain": "www.google.com",
+    "snippet": "Discover how key factors such as meaning, relevance, and quality are used to generate how websites are ranking on Google."
+  },
+  {
+    "position": 2,
+    "title": "In-Depth Guide to How Google Search Works",
+    "link": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+    "domain": "developers.google.com",
+    "snippet": "Google doesn't accept payment to rank pages higher, and ranking is done programmatically."
+  },
+  {
+    "position": 3,
+    "title": "How Search Engines Rank Pages",
+    "link": "https://www.searchenginejournal.com/search-engines/ranking/",
+    "domain": "www.searchenginejournal.com",
+    "snippet": "How Search Engines Rank Pages · Step 1: Classify · Step 2: Context · Step 3: Weights · Step 4: Layout · Step 5: Ranking."
+  },
+  {
+    "position": 4,
+    "title": "PageRank",
+    "link": "https://en.wikipedia.org/wiki/PageRank",
+    "domain": "en.wikipedia.org",
+    "snippet": "PageRank works by counting the number and quality of links to a page to determine a rough estimate of how important the website is."
+  },
+  {
+    "position": 5,
+    "title": "How do Search Engine rank web pages?",
+    "link": "https://www.rankwatch.com/learning/content/13-how-do-search-engine-rank-web-pages",
+    "domain": "www.rankwatch.com",
+    "snippet": "Basically, every Search Engine uses its own algorithm to rank webpages making sure that only relevant results are returned for the query entered by the user."
+  },
+  {
+    "position": 6,
+    "title": "How Do Search Engines Rank Websites? | Realtor SEO Guide",
+    "link": "https://www.realestatewebmasters.com/seo-guide/seo-guide-search-engines/",
+    "domain": "www.realestatewebmasters.com",
+    "snippet": "How Do Search Engines Rank Websites? Search engines use complex mix of overlapping, automated systems to rank websites based on a variety of factors."
+  },
+  {
+    "position": 7,
+    "title": "The Basics of Crawling, Indexing, and Ranking",
+    "link": "https://onward.justia.com/the-basics-of-crawling-indexing-and-ranking/",
+    "domain": "onward.justia.com",
+    "snippet": "As web crawlers search the Internet to discover new or updated pages, they add the pages into a list that Google will then use at the indexing ..."
+  }
+]

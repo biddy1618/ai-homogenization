@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "How End-to-End Encryption Ensures Secure Communication",
+    "link": "https://teampassword.com/blog/how-end-to-end-encryption-ensures-secure-communication",
+    "domain": "teampassword.com",
+    "snippet": "It works by transforming data into a code that can only be decoded through an authorized decryption process. These complex transformations make ..."
+  },
+  {
+    "position": 2,
+    "title": "End-to-End Encryption, Explained",
+    "link": "https://www.virtru.com/blog/file-encryption/what-is-end-to-end",
+    "domain": "www.virtru.com",
+    "snippet": "End-to-end encryption protects data from the moment it's created to the moment it's accessed by the intended recipient, ensuring it remains ..."
+  },
+  {
+    "position": 3,
+    "title": "What is 'end to end encryption'? How does it protect data?",
+    "link": "https://www.quora.com/What-is-end-to-end-encryption-How-does-it-protect-data",
+    "domain": "www.quora.com",
+    "snippet": "What is ‘end to end encryption’? How does it protect data?"
+  },
+  {
+    "position": 4,
+    "title": "The Significance of End-to-end Encryption (E2EE) for Secure ...",
+    "link": "https://www.shieldoo.io/blogs/understanding-end-to-end-encryption-what-is-it-and-how-does-it-work.html",
+    "domain": "www.shieldoo.io",
+    "snippet": "End-to-end encryption (E2EE) is a secure communication method where only the sender and recipient can read the contents of the sent message."
+  },
+  {
+    "position": 5,
+    "title": "Why end-to-end encryption is essential for online privacy",
+    "link": "https://nym.com/blog/end-to-end-encryption",
+    "domain": "nym.com",
+    "snippet": "End-to-end encryption refers to the process of sharing encrypted communications. It can thus involve many different types of encryption. Most ..."
+  },
+  {
+    "position": 6,
+    "title": "What is end-to-end encryption and how it works?",
+    "link": "https://knowlesys.com/en/articles/social_websites/facebook/what_is_end_to_end_encryption_and_how_it_works.html",
+    "domain": "knowlesys.com",
+    "snippet": "End-to-end encryption (E2EE) ensures that your data remains encrypted (confidential) until it reaches its intended recipient."
+  },
+  {
+    "position": 7,
+    "title": "What is end-to-end encryption and why it matters.",
+    "link": "https://tuta.com/blog/what-is-end-to-end-encryption-why-it-matters",
+    "domain": "tuta.com",
+    "snippet": "How does end-to-end encryption work? On a technical level, every public key matches to only one private key (= public key cryptography). These ..."
+  },
+  {
+    "position": 8,
+    "title": "End-to-End Encryption Explained: How It Works and Why It Matters",
+    "link": "https://lunyb.com/blog/end-to-end-encryption-explained-how-it-works-mw5wcdn6",
+    "domain": "lunyb.com",
+    "snippet": "End-to-end encryption is a method of secure communication where data is encrypted on the sender's device and can only be decrypted by the ..."
+  }
+]

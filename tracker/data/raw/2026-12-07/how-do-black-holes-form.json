@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "Black Hole Basics",
+    "link": "https://science.nasa.gov/universe/black-holes/",
+    "domain": "science.nasa.gov",
+    "snippet": "One type of black hole is born when massive stars run out of fuel and explode in supernovae. 10. Not so rare. Most Milky Way-sized galaxies have monster black ..."
+  },
+  {
+    "position": 2,
+    "title": "HubbleSite: Black Holes: Gravity's Relentless Pull interactive: Encyclopedia",
+    "link": "https://www.stsci.edu/~marel/black_holes/encyc_mod3_q8.html",
+    "domain": "www.stsci.edu",
+    "snippet": "Stellar-mass black holes are born with a bang. They form when a very massive star (at least 25 times heavier than our Sun) runs out of nuclear fuel. The star ..."
+  },
+  {
+    "position": 3,
+    "title": "Black holes, explained",
+    "link": "https://news.uchicago.edu/explainer/black-holes-explained",
+    "domain": "news.uchicago.edu",
+    "snippet": "They are created when giant stars collapse, and perhaps by other methods that are still unknown. Black holes fascinate both the public and scientists—they push ..."
+  },
+  {
+    "position": 4,
+    "title": "ELI5: Black holes. What causes them to form, how do they work, what do they do, is there an exit point?",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/40mrfh/eli5_black_holes_what_causes_them_to_form_how_do/",
+    "domain": "www.reddit.com",
+    "snippet": "Always been interested in them but never got a full understanding from what I've read."
+  },
+  {
+    "position": 5,
+    "title": "How do black holes form?",
+    "link": "https://medium.com/@deep.space/how-do-black-holes-form-14ff43494dc7",
+    "domain": "medium.com",
+    "snippet": "The simple answer is that black holes originate from dying stars, provided the mass of the star is large enough. It is believed that the mass ..."
+  },
+  {
+    "position": 6,
+    "title": "How Black Holes Help Stars Form",
+    "link": "https://physics.mit.edu/news/how-black-holes-help-stars-form/",
+    "domain": "physics.mit.edu",
+    "snippet": "In the Phoenix galaxy cluster, the presence of a black hole allows gas to cool, collapse, and form stars at an extremely high rate, ..."
+  },
+  {
+    "position": 7,
+    "title": "Black hole",
+    "link": "https://en.wikipedia.org/wiki/Black_hole",
+    "domain": "en.wikipedia.org",
+    "snippet": "Black holes typically form as part of a supernova event when massive stars collapse at the end of their life cycle. After a black hole has formed, it can grow ..."
+  }
+]

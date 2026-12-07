@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "How To Recognize and Avoid Phishing Scams",
+    "link": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+    "domain": "consumer.ftc.gov",
+    "snippet": "Scammers use email or text messages to trick you into giving them your personal and financial information. But there are several ways to protect yourself."
+  },
+  {
+    "position": 2,
+    "title": "What is Phishing? | IBM",
+    "link": "https://www.ibm.com/think/topics/phishing",
+    "domain": "www.ibm.com",
+    "snippet": "Phishing is a type of cyberattack that uses fraudulent emails, text messages, phone calls or websites to trick people into sharing sensitive data, ..."
+  },
+  {
+    "position": 3,
+    "title": "How to protect against phishing attacks - Microsoft Defender for Endpoint",
+    "link": "https://learn.microsoft.com/en-us/defender-endpoint/malware/phishing",
+    "domain": "learn.microsoft.com",
+    "snippet": "Phishing attacks attempt to steal sensitive information through emails, websites, text messages, or other forms of electronic communication."
+  },
+  {
+    "position": 4,
+    "title": "What is phishing? | Phishing attack prevention",
+    "link": "https://www.cloudflare.com/learning/access-management/phishing-attack/",
+    "domain": "www.cloudflare.com",
+    "snippet": "Phishing attack methods trick people into sharing sensitive data. Learn how to prevent phishing, spot common scams, and protect your organization."
+  },
+  {
+    "position": 5,
+    "title": "Avoid Phishing Scams",
+    "link": "https://dts.ucla.edu/security-resources/phishing-scams",
+    "domain": "dts.ucla.edu",
+    "snippet": "Phishing is a type of cybercrime whereby fake emails, text, or social media posts/messages are used to lure individuals into providing sensitive information."
+  },
+  {
+    "position": 6,
+    "title": "Avoiding Phishing Attacks | NCDIT - N.C. Department of Information Technology - NC.gov",
+    "link": "https://it.nc.gov/resources/online-safety-privacy/tips-guidance/avoiding-phishing-attacks",
+    "domain": "it.nc.gov",
+    "snippet": "This is an example of phishing, a type of scam where attackers pose as trustworthy entities to steal your personal information."
+  },
+  {
+    "position": 7,
+    "title": "Prevent Phishing | University Information Security and Data Privacy",
+    "link": "https://privsec.harvard.edu/prevent-phishing",
+    "domain": "privsec.harvard.edu",
+    "snippet": "Phishing is a type of social engineering attack that involves tricking individuals into disclosing sensitive information or performing other actions that ..."
+  },
+  {
+    "position": 8,
+    "title": "Phishing Attack Prevention: How to Identify & Avoid Phishing Scams",
+    "link": "https://www.occ.gov/topics/consumers-and-communities/consumer-protection/fraud-resources/phishing-attack-prevention.html",
+    "domain": "www.occ.gov",
+    "snippet": "Tips to Fight Identity Theft · Never provide personal financial information, · Do not be intimidated by an email · If you fall victim to an attack, act ..."
+  }
+]
