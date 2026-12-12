@@ -164,7 +164,7 @@ A dark practical-effects palette: void sky, warm horizon dust, twin-sun amber as
 
 Desktop first viewport is a 1280×720 establishing shot inside a max 1440px stage (`aspect-ratio: 1280 / 720`), absolute-layered like an optical composite. Thin top strip (brand, week, two links), hairline rule, one-line title, amber figure + change box left, formation plate right, chart field with Einstein low-left and full 0–1 axes. Below the fold: max-width 1100px, wipe separators, perspective crawl, then fact / extreme / domain / methodology bands.
 
-At container ≤760px the stage stacks; chart axes hide; formation and Einstein stay as absolute overlays and **edge-crop inward** rather than uniformly scaling down. Phone from 320px: no horizontal overflow. Below-fold grids collapse to one column under 760px.
+At viewport ≤760px (`@media`, not `@container` — container queries cannot restyle the stage itself) the establishing shot becomes a stacked grid: masthead, title, figure + change, then a chart band. The plot lives in a `.plot-stage` that keeps the 1280×720 coordinate system; the phone band **crops** that stage so the chart frame, line, ticks, Einstein, and formation stay aligned. Date ticks span the plot’s x0–x1 (300–1210), not the full stage. Phone from 320px: no horizontal overflow. Below-fold grids collapse to one column under 760px.
 
 ### Named Rules
 **The Establishing-Shot Rule.** Desktop first viewport must hold the one-line title, the headline number, and the full chart with both figures. Do not demote the chart to a card under the fold.

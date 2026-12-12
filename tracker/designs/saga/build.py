@@ -198,7 +198,7 @@ def render(data):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI-driven homogenization of expression — real-time tracker</title>
 <meta name="description" content="Every week the tracker asks Google the same {data['n_queries']} everyday questions and measures how alike the top 5 answers are. This week: {sim:.2f} on a 0 to 1 scale.">
 <meta property="og:title" content="AI-driven homogenization of expression — real-time tracker">
@@ -331,20 +331,24 @@ img {{ display: block; max-width: 100%; height: auto; }}
   font-size: calc(22 * 100cqw / 1280); color: var(--bone); letter-spacing: .06em; font-weight: 500; z-index: 4;
 }}
 .formation {{
+  position: absolute; z-index: 3;
   left: 66.9%; top: 16.4%; width: 32%; height: 24%;
   object-fit: contain; object-position: right center;
   filter: drop-shadow(0 8px 18px rgb(0 0 0 / .55));
 }}
 .formation-label {{
+  position: absolute; z-index: 4;
   left: 80.94%; top: 38.61%; width: 13.75%; height: 3.33%;
   font-size: clamp(11px, 1.4cqw, 17px); color: var(--amber); letter-spacing: .04em; white-space: nowrap; font-weight: 500;
 }}
 .einstein {{
+  position: absolute; z-index: 3;
   left: 5.9%; top: 53.9%; width: 17.3%; height: 33%;
   object-fit: contain; object-position: bottom center;
   filter: drop-shadow(0 6px 14px rgb(0 0 0 / .55));
 }}
 .einstein-label {{
+  position: absolute; z-index: 4;
   left: 8.28%; top: 82.22%; width: 9.84%; height: 3.33%;
   display: flex; align-items: center;
   font-size: calc(20 * 100cqw / 1280); color: var(--amber); letter-spacing: .04em; white-space: nowrap; font-weight: 700;
@@ -353,7 +357,7 @@ img {{ display: block; max-width: 100%; height: auto; }}
   left: 0; top: 0; width: 100%; height: 100%;
   z-index: 2; pointer-events: none;
 }}
-.plot-line {{ position: absolute; inset: 0; }}
+.plot-line {{ position: absolute; inset: 0; z-index: 2; }}
 .plot-line .seg {{
   position: absolute; height: 3.5px; background: var(--amber); transform-origin: 0 50%;
   border-radius: 2px; 
@@ -362,30 +366,45 @@ img {{ display: block; max-width: 100%; height: auto; }}
   position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px;
   border-radius: 50%; background: var(--amber); border: 2px solid var(--void);
 }}
+.plot-stage {{ position: absolute; inset: 0; }}
 .yticks {{
-  left: 3.44%; top: 41.11%; width: 3.75%; height: 46.39%;
+  position: absolute; z-index: 3;
+  left: 3.44%; top: 41.94%; width: 3.75%; height: 43.61%;
   display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
   font-size: clamp(10px, 1.2cqw, 15px); color: var(--bone); letter-spacing: .04em;
-  font-variant-numeric: tabular-nums; z-index: 3;
+  font-variant-numeric: tabular-nums;
 }}
 .xticks {{
-  left: 6.09%; top: 87.5%; width: 90.94%; height: 3.61%;
+  /* Align with plot x0..x1 (300..1210 of 1280), not the full stage width. */
+  position: absolute; z-index: 3;
+  left: 23.4375%; top: 87.5%; width: 71.09375%; height: 3.61%;
   display: flex; justify-content: space-between; align-items: flex-start;
-  font-size: clamp(10px, 1.2cqw, 15px); color: var(--bone); letter-spacing: .06em; z-index: 3;
+  font-size: clamp(10px, 1.2cqw, 15px); color: var(--bone); letter-spacing: .06em;
 }}
 .gap-label {{
+  position: absolute; z-index: 3;
   left: 27.97%; top: 76.94%; width: 8.28%; height: 6.39%;
-  font-size: calc(19 * 100cqw / 1280); line-height: 1.15; color: var(--bone); z-index: 3; font-weight: 500;
+  font-size: calc(19 * 100cqw / 1280); line-height: 1.15; color: var(--bone); font-weight: 500;
 }}
-.y-axis {{ left: 7.19%; top: 41.67%; width: calc(4 * 100cqw / 1280); height: 45.28%; background: #e18f2a; z-index: 2; }}
-.baseline {{ left: 7.19%; top: 85.56%; width: 88.44%; height: calc(4 * 100cqw / 1280); background: #e18f2a; z-index: 2; }}
-.frame-right {{ left: 94.69%; top: 41.67%; width: calc(4 * 100cqw / 1280); height: 45.28%; background: #e18f2a; z-index: 2; }}
-.gridline {{ height: 2px; background: repeating-linear-gradient(90deg, #9a968c 0 4px, transparent 4px 11px); z-index: 2; }}
+.y-axis {{
+  position: absolute; z-index: 2;
+  left: 7.19%; top: 41.94%; width: calc(4 * 100cqw / 1280); height: 43.61%; background: #e18f2a;
+}}
+.baseline {{
+  position: absolute; z-index: 2;
+  left: 7.19%; top: 85.56%; width: 88.44%; height: calc(4 * 100cqw / 1280); background: #e18f2a;
+}}
+.frame-right {{
+  position: absolute; z-index: 2;
+  left: 94.69%; top: 41.94%; width: calc(4 * 100cqw / 1280); height: 43.61%; background: #e18f2a;
+}}
+.gridline {{ position: absolute; z-index: 2; height: 2px; background: repeating-linear-gradient(90deg, #9a968c 0 4px, transparent 4px 11px); }}
 .grid-1 {{ left: 7.81%; top: 41.94%; width: 86.88%; }}
 .grid-mid {{ left: 23.44%; top: 62.5%; width: 71.25%; }}
 .grid-low {{ left: 23.44%; top: 73.33%; width: 71.25%; }}
 .gap-hatch {{
-  left: 21.09%; top: 73.61%; width: 6.41%; height: 12.78%; z-index: 2;
+  position: absolute; z-index: 2;
+  left: 21.09%; top: 73.61%; width: 6.41%; height: 12.78%;
   background: repeating-linear-gradient(-28deg, rgb(225 143 42 / .55) 0 2px, transparent 2px 8px);
   border: 1px solid rgb(225 143 42 / .35);
 }}
@@ -498,34 +517,172 @@ img {{ display: block; max-width: 100%; height: auto; }}
   .crawl-inner {{ transform: none; color: var(--crawl-gold); }}
 }}
 
-@container (max-width: 760px) {{
-  .viewport {{ aspect-ratio: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 8px; overflow: visible; }}
-  .backdrop {{ position: absolute; inset: 0; opacity: .55; }}
-  .scrim {{ background: linear-gradient(180deg, rgb(14 16 20 / .7), rgb(14 16 20 / .92)); }}
-  .layer {{ position: relative; left: auto !important; top: auto !important; right: auto !important; width: auto !important; height: auto !important; }}
-  .brand, .week, .link-method, .link-dash {{ order: 0; }}
-  .rule {{ order: 1; height: 1px; width: 100%; }}
-  .title {{ order: 2; white-space: normal; font-size: clamp(1.35rem, 7vw, 1.85rem); line-height: 1.1; width: 100%; }}
-  .figure {{ order: 3; font-size: 4.2rem; }}
-  .figure-label {{ order: 4; width: 100%; }}
-  .change-box, .change-value, .change-since {{ order: 5; position: relative !important; width: auto !important; height: auto !important; left: auto !important; top: auto !important; }}
-  .change-box {{ display: none; }}
-  .yticks, .xticks, .y-axis, .baseline, .frame-right, .gridline, .gap-hatch {{ display: none; }}
-  .gap-label {{ order: 6; position: relative !important; left: auto !important; top: auto !important; }}
-  .chart-wrap {{ order: 6; position: relative; width: calc(100% + 28px); margin: 8px -14px 0; aspect-ratio: 5 / 4; height: auto; pointer-events: auto; }}
-  .formation {{ order: 0; position: absolute !important; left: auto !important; right: 2% !important; top: 8% !important; width: 42% !important; height: auto !important; z-index: 3; }}
-  .formation-label {{ position: absolute !important; right: 4% !important; top: 2% !important; left: auto !important; z-index: 4; }}
-  .einstein {{ position: absolute !important; left: 6% !important; bottom: 14% !important; top: auto !important; width: 28% !important; height: auto !important; z-index: 3; }}
-  .einstein-label {{ position: absolute !important; left: 6% !important; bottom: 8% !important; top: auto !important; z-index: 4; }}
-}}
+/* Phone/tablet: media queries restyle .viewport itself.
+   Container queries cannot target the container element, so the old
+   @container block left aspect-ratio + overflow:hidden in place and clipped the stack. */
 @media (max-width: 760px) {{
+  .viewport {{
+    aspect-ratio: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: start;
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+    overflow: visible;
+    width: 100%;
+    max-width: none;
+  }}
+  .backdrop {{ position: absolute; inset: 0; opacity: .55; }}
+  .scrim {{ background: linear-gradient(180deg, rgb(14 16 20 / .72), rgb(14 16 20 / .94)); }}
+  .layer {{
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    height: auto !important;
+  }}
+  .brand {{
+    grid-column: 1;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    white-space: normal;
+    line-height: 1.25;
+  }}
+  .week {{
+    grid-column: 2;
+    justify-self: end;
+    text-align: right;
+    font-size: .68rem;
+    letter-spacing: .06em;
+    white-space: normal;
+    line-height: 1.25;
+    max-width: 14ch;
+  }}
+  .link-method, .link-dash {{
+    font-size: .8rem;
+    min-height: 44px;
+    white-space: normal;
+    padding: .2em 0;
+  }}
+  .link-method {{ grid-column: 1; }}
+  .link-dash {{ grid-column: 2; justify-self: end; text-align: right; }}
+  .rule {{ grid-column: 1 / -1; height: 2px; width: 100%; margin: 2px 0; }}
+  .title {{
+    grid-column: 1 / -1;
+    white-space: normal;
+    font-size: clamp(1.35rem, 7vw, 1.85rem);
+    line-height: 1.1;
+    width: 100%;
+    text-wrap: balance;
+  }}
+  .figure {{
+    grid-column: 1;
+    font-size: clamp(3.4rem, 18vw, 4.6rem);
+    line-height: .9;
+    width: auto;
+  }}
+  .change-box {{ display: none; }}
+  .change-value {{
+    grid-column: 2;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    left: auto !important;
+    top: auto !important;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    align-self: end;
+    font-size: clamp(1.25rem, 5.5vw, 1.65rem);
+    padding-bottom: .15em;
+  }}
+  .change-since {{
+    grid-column: 2;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    left: auto !important;
+    top: auto !important;
+    display: flex;
+    justify-content: flex-end;
+    font-size: .8rem;
+    letter-spacing: .04em;
+    margin-top: -2px;
+  }}
+  .figure-label {{
+    grid-column: 1 / -1;
+    width: 100%;
+    white-space: normal;
+    font-size: .95rem;
+    line-height: 1.3;
+    max-width: 32ch;
+  }}
+  /*
+    Chart band: keep the 1280×720 plot-stage coordinates, then crop so the
+    chart frame (incl. Einstein/formation) fills the phone band. Avoids the
+    smashed absolute-desktop graph the live phone screenshot showed.
+    Crop window in stage px: x 50–1220, y 290–660.
+  */
+  .chart-wrap {{
+    grid-column: 1 / -1;
+    position: relative;
+    width: calc(100% + 28px);
+    margin: 6px -14px 0;
+    aspect-ratio: 1170 / 460;
+    height: auto;
+    overflow: hidden;
+    pointer-events: auto;
+    background: rgb(14 16 20 / .35);
+    border-top: 1px solid rgb(225 143 42 / .45);
+    border-bottom: 1px solid rgb(225 143 42 / .45);
+  }}
+  .plot-stage {{
+    inset: auto;
+    width: calc(100% * 1280 / 1170);
+    height: calc(100% * 720 / 460);
+    left: calc(-50 / 1170 * 100%);
+    top: calc(-275 / 460 * 100%);
+  }}
+  .plot-line .seg {{ height: 3px; }}
+  .plot-line .dot {{ width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }}
+  .xticks {{
+    font-size: 10px;
+    letter-spacing: .02em;
+  }}
+  .xticks span:nth-child(even) {{ visibility: hidden; }}
+  .xticks span:last-child {{ visibility: visible; }}
+  .yticks {{ font-size: 10px; }}
+  .gap-label {{ font-size: 11px; }}
+  .formation-label, .einstein-label {{ font-size: 11px; }}
   .facts, .extremes, .how {{ grid-template-columns: 1fr; }}
   .domain li {{ grid-template-columns: 1fr auto; }}
   .domain .bar {{ display: none; }}
+  .domain .muted {{ grid-column: 2; }}
+  .crawl {{ max-height: min(36vh, 280px); }}
+  .crawl-inner {{ font-size: clamp(1.15rem, 4.6vw, 1.45rem); }}
+  .crawl-inner p {{ max-width: 34ch; }}
+  .links a {{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
+  }}
 }}
 @media (max-width: 420px) {{
-  .header {{ font-size: 11px; letter-spacing: .08em; }}
-  .title {{ font-size: 1.25rem; }}
+  .title {{ font-size: 1.28rem; }}
+  .brand {{ font-size: .68rem; }}
+  .week {{ font-size: .62rem; max-width: 12ch; }}
+  .chart-wrap {{ aspect-ratio: 1170 / 500; }}
+  .plot-stage {{
+    width: calc(100% * 1280 / 1170);
+    height: calc(100% * 720 / 500);
+    left: calc(-50 / 1170 * 100%);
+    top: calc(-260 / 500 * 100%);
+  }}
 }}
 </style>
 </head>
@@ -544,25 +701,27 @@ img {{ display: block; max-width: 100%; height: auto; }}
   <div class="layer change-box" aria-hidden="true"></div>
   <p class="layer change-value scan">{change_txt}</p>
   <p class="layer change-since">since {since}</p>
-  <img class="layer formation" src="assets/plates/formation.png" width="1261" height="741"
-       alt="Identical bone-armoured troopers with navy joints and amber hazard stripes: where we're heading">
-  <p class="layer formation-label" aria-hidden="true">where we're heading</p>
-  <div class="layer y-axis" aria-hidden="true"></div>
-  <div class="layer baseline" aria-hidden="true"></div>
-  <div class="layer frame-right" aria-hidden="true"></div>
-  <div class="layer gridline grid-1" aria-hidden="true"></div>
-  <div class="layer gridline grid-mid" aria-hidden="true"></div>
-  <div class="layer gridline grid-low" aria-hidden="true"></div>
-  <div class="layer gap-hatch" aria-hidden="true"></div>
-  <p class="layer gap-label" aria-hidden="true">no data<br>before {fmt_day(first)}</p>
-  <div class="layer yticks scan" aria-hidden="true"><span>1</span><span>0.75</span><span>0.50</span><span>0.25</span><span>0</span></div>
   <div class="layer chart-wrap" role="img" aria-label="{e(chart_label)}">
-    <div class="plot-line" aria-hidden="true">{line_markup}</div>
+    <div class="plot-stage">
+      <div class="y-axis" aria-hidden="true"></div>
+      <div class="baseline" aria-hidden="true"></div>
+      <div class="frame-right" aria-hidden="true"></div>
+      <div class="gridline grid-1" aria-hidden="true"></div>
+      <div class="gridline grid-mid" aria-hidden="true"></div>
+      <div class="gridline grid-low" aria-hidden="true"></div>
+      <div class="gap-hatch" aria-hidden="true"></div>
+      <p class="gap-label" aria-hidden="true">no data<br>before {fmt_day(first)}</p>
+      <div class="yticks scan" aria-hidden="true"><span>1</span><span>0.75</span><span>0.50</span><span>0.25</span><span>0</span></div>
+      <div class="plot-line" aria-hidden="true">{line_markup}</div>
+      <div class="xticks scan" aria-hidden="true">{''.join(f'<span>{fmt_day(p["date"])}</span>' for p in series)}</div>
+      <img class="formation" src="assets/plates/formation.png" width="1261" height="741"
+           alt="Identical bone-armoured troopers with navy joints and amber hazard stripes: where we're heading">
+      <p class="formation-label" aria-hidden="true">where we're heading</p>
+      <img class="einstein" src="assets/plates/einstein.png" width="560" height="596"
+           alt="Albert Einstein: distinct voices">
+      <p class="einstein-label" aria-hidden="true">distinct voices</p>
+    </div>
   </div>
-  <div class="layer xticks scan" aria-hidden="true">{''.join(f'<span>{fmt_day(p["date"])}</span>' for p in series)}</div>
-  <img class="layer einstein" src="assets/plates/einstein.png" width="560" height="596"
-       alt="Albert Einstein: distinct voices">
-  <p class="layer einstein-label" aria-hidden="true">distinct voices</p>
 </main>
 
 <div class="below">
