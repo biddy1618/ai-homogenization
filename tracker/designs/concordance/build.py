@@ -8,6 +8,7 @@ tracker/queries.txt; nothing is hard-coded.
 import csv
 import html
 import json
+import math
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -78,6 +79,7 @@ def load():
     series = overall["series"]
     return {
         "series": series,
+        "y_range": y_range(series),
         "sim": overall["sim"],
         "distinct": overall["distinct"],
         "sectors": sorted(sectors, key=lambda s: -s["sim"]),
@@ -134,106 +136,133 @@ def floor_1(v):
 
 # ---------------------------------------------------------------- chart
 
+def y_range(series, step=0.05):
+    """Zoomed y-axis: the data range rounded out to `step`, with headroom so the line clears the units."""
+    lo = min(p["sim"] for p in series)
+    hi = max(p["sim"] for p in series)
+    ymin = max(0.0, math.floor((lo - 0.01) / step) * step)
+    ymax = min(1.0, math.ceil((hi + 0.03) / step) * step)
+    if ymax - ymin < 2 * step:
+        ymax = min(1.0, ymin + 2 * step)
+    return round(ymin, 2), round(ymax, 2)
+
+
 def chart_svg(data, w, h, variant):
-    """Full 0-1 scale line chart. Two figures only: Einstein lower left, the identical units top right."""
+    """A plain stock-ticker chart: x and y axes, one thin line, a blinking dot on the latest run.
+
+    The y-axis is zoomed to the data range so weekly moves are visible; the page states the zoom.
+    Two small anchors only: Einstein in the no-data gap at lower left, the identical units top right.
+    """
     mobile = variant == "m"
-    pad_l, pad_r = (46, 64) if mobile else (64, 24)
-    pad_t, pad_b = (118, 46) if mobile else (74, 42)
+    pad_l, pad_r = (44, 14) if mobile else (58, 18)
+    pad_t, pad_b = (88, 40) if mobile else (86, 38)
     x0, x1 = pad_l, w - pad_r
-    y0, y1 = h - pad_b, pad_t          # value 0 and value 1
+    y0, y1 = h - pad_b, pad_t
+    lo, hi = data["y_range"]
 
     first = date.fromisoformat(data["first"])
     last = date.fromisoformat(data["latest"])
     span = (last - first).days
-    start = first - timedelta(days=round(span * (0.42 if mobile else 0.36)))
-    end = last + timedelta(days=round(span * (0.30 if mobile else 0.24)))
+    start = first - timedelta(days=round(span * (0.30 if mobile else 0.20)))
+    end = last + timedelta(days=round(span * (0.30 if mobile else 0.16)))
     total = (end - start).days
 
     def X(d):
         return x0 + (date.fromisoformat(d) - start).days / total * (x1 - x0)
 
     def Y(v):
-        return y0 - v * (y0 - y1)
+        return y0 - (v - lo) / (hi - lo) * (y0 - y1)
 
-    out = [f'<svg class="chart chart-{variant}" viewBox="0 0 {w} {h}" role="img" '
-           f'aria-labelledby="chart-title-{variant} chart-desc-{variant}" preserveAspectRatio="xMidYMid meet">',
-           f'<title id="chart-title-{variant}">Average similarity of Google\'s top 5 answers, week by week</title>',
-           f'<desc id="chart-desc-{variant}">Line on a scale from 0 (all five answers different) to 1 (all identical). '
-           f'No data before {d_long(data["first"])}. '
-           + "; ".join(f'{d_long(p["date"])}: {f3(p["sim"])}' for p in data["series"]) + ".</desc>",
-           '<defs><pattern id="hatch-' + variant + '" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">'
-           '<line x1="0" y1="0" x2="0" y2="9" class="hatch"/></pattern></defs>']
+    out = [f'<svg class="chart chart-{variant}" viewBox="0 0 {w} {h}" '
+           f'aria-label="Average similarity of Google\'s top 5 answers, week by week" '
+           f'aria-describedby="chart-desc-{variant}" preserveAspectRatio="xMidYMid meet">',
+           f'<desc id="chart-desc-{variant}">Line chart; the vertical axis is zoomed to {lo:.2f}–{hi:.2f} of a scale '
+           f'where 0 means all five answers differ and 1 means they are identical. No data before {d_long(data["first"])}. '
+           + "; ".join(f'{d_long(p["date"])}: {f3(p["sim"])}' for p in data["series"]) + ".</desc>"]
 
-    # no-data period
-    gx = X(data["first"])
-    out.append(f'<rect class="gap" x="{x0:.1f}" y="{y1:.1f}" width="{gx - x0 - 8:.1f}" height="{y0 - y1:.1f}" fill="url(#hatch-{variant})"/>')
-    gcx = (x0 + gx - 8) / 2
-    lines = ["no data", "before", d_short(data["first"])] if mobile else ["no data", f"before {d_short(data['first'])}"]
-    gy = Y(0.97) if mobile else Y(0.62)
-    out.append(f'<text class="gap-label" x="{gcx:.1f}" y="{gy:.1f}" text-anchor="middle">'
-               + "".join(f'<tspan x="{gcx:.1f}" dy="{0 if k == 0 else 1.25}em">{e(t)}</tspan>' for k, t in enumerate(lines))
-               + '</text>')
-
-    # grid and y axis
-    for v in (0, 0.25, 0.5, 0.75, 1):
+    # gridlines and y ticks
+    steps = round((hi - lo) / 0.05)
+    for k in range(steps + 1):
+        v = lo + k * 0.05
         y = Y(v)
-        cls = "grid grid-base" if v == 0 else "grid"
-        out.append(f'<line class="{cls}" x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}"/>')
-        label = "0" if v == 0 else ("1" if v == 1 else f"{v:.2f}".rstrip("0"))
-        out.append(f'<text class="tick" x="{x0 - 10}" y="{y + 4:.1f}" text-anchor="end">{label}</text>')
-    out.append(f'<line class="axis" x1="{x0}" x2="{x0}" y1="{y1 - 8:.1f}" y2="{y0:.1f}"/>')
+        if k:
+            out.append(f'<line class="grid" x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}"/>')
+        out.append(f'<text class="tick" x="{x0 - 10}" y="{y + 4:.1f}" text-anchor="end">{v:.2f}</text>')
+    note = "axis zoomed · full scale 0–1" if mobile else "similarity · axis zoomed, full scale 0–1"
+    out.append(f'<text class="axis-note" x="{x0}" y="{y1 - 22:.1f}">{note}</text>')
 
-    # x ticks: run dates, skipping ones that would collide
-    last_x = -1e9
-    min_gap = 56 if mobile else 64
+    # the two axes
+    out.append(f'<line class="axis" x1="{x0}" x2="{x0}" y1="{y1 - 6:.1f}" y2="{y0:.1f}"/>')
+    out.append(f'<line class="axis" x1="{x0}" x2="{x1}" y1="{y0:.1f}" y2="{y0:.1f}"/>')
+
+    # x ticks: run dates, skipping ones that would collide; the latest always shows
+    ticks, last_x = [], -1e9
+    min_gap = 58 if mobile else 66
     for i, p in enumerate(data["series"]):
         x = X(p["date"])
-        if x - last_x < min_gap and i != len(data["series"]) - 1:
-            continue
-        if i == len(data["series"]) - 1 and x - last_x < min_gap:
-            out.pop()
-        out.append(f'<text class="tick tick-x" x="{x:.1f}" y="{y0 + 24:.1f}" text-anchor="middle">{d_short(p["date"])}</text>')
+        is_last = i == len(data["series"]) - 1
+        if x - last_x < min_gap:
+            if not is_last:
+                continue
+            ticks.pop()
+        ticks.append((x, p["date"]))
         last_x = x
+    for x, d in ticks:
+        out.append(f'<line class="tick-mark" x1="{x:.1f}" x2="{x:.1f}" y1="{y0:.1f}" y2="{y0 + 5:.1f}"/>')
+        out.append(f'<text class="tick tick-x" x="{x:.1f}" y="{y0 + 22:.1f}" text-anchor="middle">{d_short(d)}</text>')
 
-    # line
-    pts = [(X(p["date"]), Y(p["sim"])) for p in data["series"]]
-    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    out.append(f'<path class="line" d="{path}" pathLength="1"/>')
-    for (x, y), p in zip(pts, data["series"]):
-        out.append(f'<rect class="pt" x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" height="8">'
-                   f'<title>{d_long(p["date"])}: {f3(p["sim"])}</title></rect>')
-    lx, ly = pts[-1]
-    out.append(f'<rect class="pt-last" x="{lx - 7:.1f}" y="{ly - 7:.1f}" width="14" height="14"/>')
-    out.append(f'<text class="end-val" x="{lx + 14:.1f}" y="{ly + 8:.1f}">{f2(data["sim"])}</text>')
-    if data["change"] is not None:
-        since = f'since {d_short(data["previous"])}'
-        chg = signed(data["change"])
-        if mobile:
-            out.append(f'<text class="end-chg" x="{lx + 14:.1f}" y="{ly + 30:.1f}"><tspan class="end-chg-n">{chg}</tspan>'
-                       f'<tspan x="{lx + 14:.1f}" dy="1.25em">{since}</tspan></text>')
-        else:
-            out.append(f'<text class="end-chg" x="{lx + 14:.1f}" y="{ly + 32:.1f}"><tspan class="end-chg-n">{chg}</tspan> {since}</text>')
-
-    # figure: Einstein, lower left, just right of the origin
-    ew = 92 if mobile else 104
+    # no-data gap: Einstein stands in it, with a quiet label
+    gx = X(data["first"])
+    ew = 52 if mobile else 78
     eh = ew * 666 / 520
-    ex = x0 + 6
-    ey = y0 - eh + 2
-    out.append(f'<image class="fig" href="assets/einstein.webp" x="{ex:.1f}" y="{ey:.1f}" width="{ew}" height="{eh:.1f}"/>')
-    out.append(f'<text class="fig-label" x="{ex + ew + 10:.1f}" y="{y0 - 14:.1f}">distinct voices</text>')
+    ex = x0 + max(2, (gx - x0 - ew) / 2)
+    out.append(f'<image class="fig" href="assets/einstein.webp" x="{ex:.1f}" y="{y0 - eh:.1f}" width="{ew}" height="{eh:.1f}"/>')
+    out.append(f'<text class="fig-label" x="{x0 + 8}" y="{y0 - eh - 8:.1f}">distinct voices</text>')
+    gap_txt = f"no data before {d_short(data['first'])}"
+    out.append(f'<text class="gap-label" x="{x0 + 8}" y="{y0 - eh - 26:.1f}">{gap_txt}</text>')
 
-    # figure: four identical units, top right, at the 1.0 end of the scale
-    cw = 44 if mobile else 54
+    # identical units, top right, under their label
+    cw = 24 if mobile else 36
     ch = cw * 585 / 520
-    gapc = 2 if mobile else 6
+    gapc = 2 if mobile else 5
     group_w = 4 * cw + 3 * gapc
     cx = x1 - group_w
-    cy = Y(1) - ch + (12 if mobile else 16)
+    cy = y1 - ch - (4 if mobile else 8)
+    out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">where we\'re heading</text>')
     out.append('<g class="fig fig-units">')
     for k in range(4):
         out.append(f'<image href="assets/clone-unit.webp" x="{cx + k * (cw + gapc):.1f}" y="{cy:.1f}" width="{cw}" height="{ch:.1f}"/>')
     out.append('</g>')
-    out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 12:.1f}" text-anchor="end">where we\'re heading</text>')
+
+    # the line, with invisible hover targets carrying each run's value
+    pts = [(X(p["date"]), Y(p["sim"])) for p in data["series"]]
+    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    out.append(f'<path class="line" d="{path}" pathLength="1"/>')
+    for i, ((x, y), p) in enumerate(zip(pts, data["series"])):
+        if i == len(pts) - 1:
+            continue
+        label = f'{d_long(p["date"])}: {f3(p["sim"])}'
+        above = y - 14 > y1
+        vy = y - 12 if above else y + 22
+        out.append(f'<g class="pt" tabindex="0" role="img" aria-label="{e(label)}">'
+                   f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="13"/>'
+                   f'<circle class="pt-dot" cx="{x:.1f}" cy="{y:.1f}" r="4.5"/>'
+                   f'<text class="pt-val" x="{x:.1f}" y="{vy:.1f}" text-anchor="middle">{f2(p["sim"])} · {d_short(p["date"])}</text>'
+                   f'</g>')
+
+    # the live dot and its readout
+    lx, ly = pts[-1]
+    out.append(f'<circle class="live-ring" cx="{lx:.1f}" cy="{ly:.1f}" r="13"/>')
+    out.append(f'<circle class="live-dot" cx="{lx:.1f}" cy="{ly:.1f}" r="6"/>')
+    anchor_end = mobile or lx > x1 - 150
+    tx = lx - 16 if anchor_end else lx + 18
+    ta = ' text-anchor="end"' if anchor_end else ""
+    ty = ly - 46 if mobile else ly + 9
+    out.append(f'<text class="end-val" x="{tx:.1f}" y="{ty:.1f}"{ta}>{f2(data["sim"])}</text>')
+    if data["change"] is not None:
+        chg = signed(data["change"])
+        out.append(f'<text class="end-chg" x="{tx:.1f}" y="{ty + 22:.1f}"{ta}><tspan class="end-chg-n">{chg}</tspan>'
+                   f' since {d_short(data["previous"])}</text>')
 
     out.append("</svg>")
     return "\n".join(out)
@@ -255,6 +284,30 @@ def legion_html(cols=6, rows=3):
         cells.append(f'<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async">'
                      f'<span>TU-{i + 1:04d}</span></span>')
     return "\n".join(cells)
+
+
+def crawl_html(d):
+    """This week's summary as a rolling crawl. Every figure is computed; numbers carry the spot ink."""
+    def b(v):
+        return f"<b>{e(v)}</b>"
+    most, least = d["most"], d["least"]
+    distinct = "{:.2f}".format(d["distinct"])
+    lines = [
+        f"Week {b(str(d['week']))}. Every Monday the tracker asks Google the same {b(str(d['n_queries']))} everyday "
+        f"questions and reads the first five pages behind each answer.",
+        f"This week those pages were {b(f2(d['sim']))} alike, on a scale where 1 means identical: "
+        f"{b(distinct)} distinct answers out of five.",
+    ]
+    if d["change"] is not None:
+        lines.append(f"That is {b(signed(d['change']))} since {e(d_short(d['previous']))}. Movement week to week is small, "
+                     f"and the record is {d['week']} runs old.")
+    lines += [
+        f"{b(str(d['n_read']))} of {d['n_queries']} questions could be read in full this week.",
+        f"The most alike: “{e(most['query'])}”, at {b(f2(most['sim']))}. "
+        f"The least alike: “{e(least['query'])}”, at {b(f2(least['sim']))}.",
+        "Read the line as a level, not yet a trend. The tracker runs again next Monday.",
+    ]
+    return "\n".join(f"<p>{line}</p>" for line in lines)
 
 
 def ranks_band(n_rows=7, accent_row=3):
@@ -384,22 +437,44 @@ img {{ display: block; max-width: 100%; }}
 .chart-wrap {{ position: relative; }}
 .chart {{ display: block; width: 100%; height: auto; }}
 .chart-m {{ display: none; }}
-.chart .grid {{ stroke: rgb(239 230 210 / .11); stroke-width: 1; }}
-.chart .grid-base, .chart .axis {{ stroke: rgb(239 230 210 / .5); stroke-width: 1.5; }}
+.chart .grid {{ stroke: rgb(239 230 210 / .09); stroke-width: 1; stroke-dasharray: 2 5; }}
+.chart .axis {{ stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }}
+.chart .tick-mark {{ stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }}
 .chart .tick {{ fill: var(--bone-2); font: 500 13px var(--body); font-variant-numeric: tabular-nums; }}
-.chart .hatch {{ stroke: rgb(239 230 210 / .07); stroke-width: 4; }}
-.chart .gap-label {{ fill: rgb(239 230 210 / .55); font: 600 12px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
-.chart .line {{ fill: none; stroke: var(--marigold); stroke-width: 4; stroke-linejoin: round; stroke-linecap: square; }}
-.chart .pt {{ fill: var(--void); stroke: var(--marigold); stroke-width: 2; }}
-.chart .pt-last {{ fill: var(--marigold); }}
-.chart .end-val {{ fill: var(--marigold); font: 850 26px var(--display); font-stretch: 130%; }}
+.chart .axis-note {{ fill: var(--bone-2); font: 500 12px var(--body); }}
+.chart .gap-label {{ fill: rgb(239 230 210 / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
+.chart .line {{ fill: none; stroke: var(--marigold); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }}
+.chart .hit {{ fill: transparent; cursor: pointer; }}
+.chart .pt {{ outline: none; }}
+.chart .pt-dot {{ fill: var(--void); stroke: var(--marigold); stroke-width: 2; opacity: 0; transition: opacity .15s; }}
+.chart .pt-val {{ fill: var(--bone); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
+  paint-order: stroke; stroke: var(--void); stroke-width: 4px; }}
+.chart .pt:hover .pt-dot, .chart .pt:focus-visible .pt-dot, .chart .pt:hover .pt-val, .chart .pt:focus-visible .pt-val {{ opacity: 1; }}
+.chart .pt:focus-visible .pt-dot {{ stroke-width: 3; }}
+.chart .live-dot {{ fill: var(--marigold); }}
+.chart .live-ring {{ fill: none; stroke: var(--marigold); stroke-width: 1.5; opacity: 0; }}
+.chart .end-val {{ fill: var(--marigold); font: 850 26px var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }}
 .chart .end-chg {{ fill: var(--bone); font: 600 14px var(--body); }}
 .chart .end-chg-n {{ fill: var(--marigold); font-weight: 800; }}
-.chart .fig-label {{ fill: var(--bone); font: 700 13px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }}
+.chart .fig-label {{ fill: var(--bone); font: 700 12px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }}
 .readout {{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px;
   padding-block: 14px 30px; border-top: 1px solid rgb(239 230 210 / .14); color: var(--bone-2); font-size: .95rem; }}
 .readout .change {{ color: var(--bone); font-weight: 600; }}
 .readout .change b {{ color: var(--marigold); font: 800 1.1em var(--body); font-variant-numeric: tabular-nums; }}
+
+/* ---------- this week, as a rolling crawl */
+.crawl-band {{ position: relative; background: var(--void); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); border-top: 1px solid rgb(239 230 210 / .1); }}
+.crawl-head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }}
+.crawl-head .plate-label {{ color: var(--bone-2); }}
+.crawl-toggle {{ font: 650 .75rem/1 var(--display); font-stretch: 115%; letter-spacing: .08em; text-transform: uppercase; color: var(--bone);
+  background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }}
+.crawl-toggle:hover {{ border-color: var(--marigold); color: var(--marigold); }}
+.crawl {{ height: clamp(280px, 32vw, 400px); overflow: hidden; perspective: 560px; perspective-origin: 50% 0;
+  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); }}
+.crawl-inner {{ max-width: 38ch; margin-inline: auto; padding-block: 18% 40%; transform: rotateX(26deg) translateY(6%); transform-origin: 50% 0; text-align: center;
+  font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--bone); text-wrap: pretty; }}
+.crawl-inner p {{ margin: 0 0 1.15em; }}
+.crawl-inner b {{ color: var(--marigold); font-weight: 850; font-variant-numeric: tabular-nums; }}
 
 /* ---------- sections */
 section {{ position: relative; }}
@@ -498,14 +573,33 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 
 /* ---------- motion */
 @media (prefers-reduced-motion: no-preference) {{
-  .chart .line {{ stroke-dasharray: 1; stroke-dashoffset: 0; }}
-  .js .chart .line.draw {{ animation: draw 1.6s cubic-bezier(.16,1,.3,1) .25s both; }}
-  @keyframes draw {{ from {{ stroke-dashoffset: 1; }} }}
-  .chart .pt-last {{ animation: live-dot 1.1s steps(1, end) infinite; }}
-  @keyframes live-dot {{
-    0%, 49% {{ fill: var(--marigold); opacity: 1; }}
-    50%, 100% {{ fill: var(--void); opacity: 1; }}
+  /* Line stays visible by default; draw only softens the first entrance. */
+  .js .chart .line.draw {{ stroke-dasharray: 1; animation: draw 1.4s cubic-bezier(.16,1,.3,1) both; }}
+  @keyframes draw {{
+    from {{ stroke-dashoffset: 1; }}
+    to {{ stroke-dashoffset: 0; }}
   }}
+  .chart .live-dot {{ animation: live-dot 1.1s steps(1, end) infinite; }}
+  @keyframes live-dot {{
+    0%, 49% {{ opacity: 1; }}
+    50%, 100% {{ opacity: 0; }}
+  }}
+  .chart .live-ring {{ transform-box: fill-box; transform-origin: center; animation: live-ring 2.2s cubic-bezier(.16,1,.3,1) infinite; }}
+  @keyframes live-ring {{
+    0% {{ opacity: .55; transform: scale(.4); }}
+    70%, 100% {{ opacity: 0; transform: scale(1.4); }}
+  }}
+  .crawl.running .crawl-inner {{ animation: crawl 56s linear infinite; }}
+  .crawl.paused .crawl-inner {{ animation-play-state: paused; }}
+  @keyframes crawl {{
+    0%, 10% {{ transform: rotateX(26deg) translateY(6%); }}
+    100% {{ transform: rotateX(26deg) translateY(-92%); }}
+  }}
+}}
+@media (prefers-reduced-motion: reduce) {{
+  .crawl {{ height: auto; perspective: none; mask-image: none; }}
+  .crawl-inner {{ transform: none; padding-block: 0; }}
+  .crawl-toggle {{ display: none; }}
 }}
 
 /* ---------- responsive */
@@ -537,10 +631,14 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
   .big {{ font-size: 29vw; margin-bottom: 14px; }}
   .chart-d {{ display: none; }}
   .chart-m {{ display: block; }}
-  .chart .tick {{ font-size: 15px; }}
-  .chart .fig-label {{ font-size: 14px; }}
-  .chart .gap-label {{ font-size: 11px; letter-spacing: .03em; }}
-  .chart .end-chg {{ font-size: 13px; }}
+  .chart .tick {{ font-size: 12px; }}
+  .chart .axis-note {{ font-size: 11px; }}
+  .chart .fig-label {{ font-size: 11px; }}
+  .chart .gap-label {{ font-size: 10px; letter-spacing: .04em; }}
+  .chart .end-val {{ font-size: 22px; }}
+  .chart .end-chg {{ font-size: 12px; }}
+  .crawl {{ height: min(52vh, 340px); }}
+  .crawl-inner {{ font-size: clamp(1.1rem, 4.4vw, 1.35rem); max-width: 34ch; }}
   .sector, .sector-axis {{ grid-template-columns: 5.2rem 1fr 3.4rem; gap: 12px; }}
   .plates {{ grid-template-columns: 1fr; }}
   .dossier-body {{ grid-template-columns: 1fr; }}
@@ -584,6 +682,20 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
     <div class="readout">
       <span class="change num">Weekly change <b>{change_txt}</b> {e(change_note)}</span>
       <span class="num">{d['n_read']} of {d['n_queries']} questions read on {d_long(d['latest'])} · week {d['week']} of the record · <a href="{METHODOLOGY_URL}">Methodology</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="crawl-band" aria-labelledby="crawl-h">
+  <div class="wrap">
+    <div class="crawl-head">
+      <h2 id="crawl-h" class="plate-label" style="margin:0">This week, in brief</h2>
+      <button class="crawl-toggle" type="button" aria-controls="crawl" aria-pressed="false">Pause</button>
+    </div>
+    <div class="crawl" id="crawl">
+      <div class="crawl-inner">
+{crawl_html(d)}
+      </div>
     </div>
   </div>
 </section>
@@ -758,6 +870,23 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
       }});
     }}, {{ passive: true }});
   }}
+
+  // crawl: start only when on screen, so the first lines are readable on load
+  const crawl = document.getElementById('crawl');
+  const toggle = document.querySelector('.crawl-toggle');
+  const startCrawl = () => crawl.classList.add('running');
+  if (!reduced) {{
+    const co = new IntersectionObserver(entries => {{
+      for (const en of entries) if (en.isIntersecting) {{ startCrawl(); co.unobserve(crawl); }}
+    }}, {{ threshold: .35 }});
+    co.observe(crawl);
+  }}
+  toggle.addEventListener('click', () => {{
+    if (!crawl.classList.contains('running')) startCrawl();
+    const paused = crawl.classList.toggle('paused');
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Play' : 'Pause';
+  }});
 
   // question scanner
   const range = document.getElementById('q-range');
