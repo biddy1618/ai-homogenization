@@ -245,7 +245,7 @@ def chart_svg(data, w, h, variant):
         above = y - 14 > y1
         vy = y - 12 if above else y + 22
         out.append(f'<g class="pt" tabindex="0" role="img" aria-label="{e(label)}">'
-                   f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="13"/>'
+                   f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="18"/>'
                    f'<circle class="pt-dot" cx="{x:.1f}" cy="{y:.1f}" r="4.5"/>'
                    f'<text class="pt-val" x="{x:.1f}" y="{vy:.1f}" text-anchor="middle">{f2(p["sim"])} · {d_short(p["date"])}</text>'
                    f'</g>')
@@ -255,7 +255,7 @@ def chart_svg(data, w, h, variant):
     out.append(f'<circle class="live-ring" cx="{lx:.1f}" cy="{ly:.1f}" r="13"/>')
     out.append(f'<circle class="live-dot" cx="{lx:.1f}" cy="{ly:.1f}" r="6"/>')
     anchor_end = mobile or lx > x1 - 150
-    tx = lx - 16 if anchor_end else lx + 18
+    tx = lx - 22 if anchor_end else lx + 20
     ta = ' text-anchor="end"' if anchor_end else ""
     ty = ly - 46 if mobile else ly + 9
     out.append(f'<text class="end-val" x="{tx:.1f}" y="{ty:.1f}"{ta}>{f2(data["sim"])}</text>')
@@ -444,12 +444,13 @@ img {{ display: block; max-width: 100%; }}
 .chart .axis-note {{ fill: var(--bone-2); font: 500 12px var(--body); }}
 .chart .gap-label {{ fill: rgb(239 230 210 / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
 .chart .line {{ fill: none; stroke: var(--marigold); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }}
-.chart .hit {{ fill: transparent; cursor: pointer; }}
-.chart .pt {{ outline: none; }}
-.chart .pt-dot {{ fill: var(--void); stroke: var(--marigold); stroke-width: 2; opacity: 0; transition: opacity .15s; }}
+.chart .hit {{ fill: transparent; cursor: pointer; pointer-events: all; }}
+.chart .pt {{ outline: none; cursor: pointer; }}
+.chart .pt-dot {{ fill: var(--void); stroke: var(--marigold); stroke-width: 2; opacity: .28; transition: opacity .15s; pointer-events: none; }}
 .chart .pt-val {{ fill: var(--bone); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
-  paint-order: stroke; stroke: var(--void); stroke-width: 4px; }}
-.chart .pt:hover .pt-dot, .chart .pt:focus-visible .pt-dot, .chart .pt:hover .pt-val, .chart .pt:focus-visible .pt-val {{ opacity: 1; }}
+  paint-order: stroke; stroke: var(--void); stroke-width: 4px; pointer-events: none; }}
+.chart .pt:hover .pt-dot, .chart .pt:focus-visible .pt-dot {{ opacity: 1; }}
+.chart .pt:hover .pt-val, .chart .pt:focus-visible .pt-val {{ opacity: 1; }}
 .chart .pt:focus-visible .pt-dot {{ stroke-width: 3; }}
 .chart .live-dot {{ fill: var(--marigold); }}
 .chart .live-ring {{ fill: none; stroke: var(--marigold); stroke-width: 1.5; opacity: 0; }}
@@ -470,10 +471,11 @@ img {{ display: block; max-width: 100%; }}
   background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }}
 .crawl-toggle:hover {{ border-color: var(--marigold); color: var(--marigold); }}
 .crawl {{ height: clamp(280px, 32vw, 400px); overflow: hidden; perspective: 560px; perspective-origin: 50% 0;
-  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); }}
-.crawl-inner {{ max-width: 38ch; margin-inline: auto; padding-block: 18% 40%; transform: rotateX(26deg) translateY(6%); transform-origin: 50% 0; text-align: center;
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }}
+.crawl-inner {{ max-width: 38ch; margin-inline: auto; padding-block: 0 8%;
+  transform: rotateX(24deg) translateY(62%); transform-origin: 50% 0; text-align: center;
   font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--bone); text-wrap: pretty; }}
-.crawl-inner p {{ margin: 0 0 1.15em; }}
+.crawl-inner p {{ margin: 0 0 1.05em; }}
 .crawl-inner b {{ color: var(--marigold); font-weight: 850; font-variant-numeric: tabular-nums; }}
 
 /* ---------- sections */
@@ -589,11 +591,12 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
     0% {{ opacity: .55; transform: scale(.4); }}
     70%, 100% {{ opacity: 0; transform: scale(1.4); }}
   }}
-  .crawl.running .crawl-inner {{ animation: crawl 56s linear infinite; }}
+  /* Start low in the frame, ~1.5s hold, roll out; loop jumps straight back to the start. */
+  .crawl.running .crawl-inner {{ animation: crawl 36s linear infinite; }}
   .crawl.paused .crawl-inner {{ animation-play-state: paused; }}
   @keyframes crawl {{
-    0%, 10% {{ transform: rotateX(26deg) translateY(6%); }}
-    100% {{ transform: rotateX(26deg) translateY(-92%); }}
+    0%, 4% {{ transform: rotateX(24deg) translateY(62%); }}
+    100% {{ transform: rotateX(24deg) translateY(-72%); }}
   }}
 }}
 @media (prefers-reduced-motion: reduce) {{
@@ -916,6 +919,20 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 """
 
 
+MAIN_OUT = TRACKER / "index.html"
+MAIN_URL = "https://biddy1618.github.io/ai-homogenization/tracker/"
+
+
+def as_main_page(page):
+    """The same page served from tracker/: assets resolve into this folder, the dashboard is a sibling."""
+    base = "designs/concordance/"
+    for attr in ('href="', 'src="', 'srcset="', 'url("'):
+        page = page.replace(attr + "assets/", attr + base + "assets/").replace(attr + "fonts/", attr + base + "fonts/")
+    return page.replace(DASHBOARD_URL, "dashboard/").replace(PAGE_URL, MAIN_URL)
+
+
 if __name__ == "__main__":
-    OUT.write_text(render(load()))
-    print(f"wrote {OUT.relative_to(TRACKER.parent)}")
+    page = render(load())
+    OUT.write_text(page)
+    MAIN_OUT.write_text(as_main_page(page))
+    print(f"wrote {OUT.relative_to(TRACKER.parent)} and {MAIN_OUT.relative_to(TRACKER.parent)}")

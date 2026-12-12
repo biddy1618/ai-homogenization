@@ -4,7 +4,9 @@ A forward-looking companion to the retrospective study: every week it measures *
 pages behind Google's top results for a question repeat one another**. Low diversity = the web
 gives you the same answer many times over; a decline over time = homogenization you can watch live.
 
-**Live dashboard:** https://biddy1618.github.io/ai-homogenization/tracker/dashboard/
+**Live page:** https://biddy1618.github.io/ai-homogenization/tracker/ (one-page summary, built by
+[`designs/concordance/build.py`](designs/concordance/build.py)); full dashboard with all questions:
+https://biddy1618.github.io/ai-homogenization/tracker/dashboard/
 
 ## Pipeline (weekly, GitHub Actions)
 

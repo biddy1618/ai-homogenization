@@ -85,8 +85,8 @@ SOURCES = [
 ORG = ("Other non-profits (.org)", (".org", ".org.uk"))   # fallback, after the "~" rules
 OTHER = "Other sites"
 # One colour per group in SOURCES order, then ORG and OTHER (greys: residual groups).
-MIX_COLOURS = ["#5aa9e6", "#e65a5a", "#e6d15a", "#7ac77a", "#e6a15a", "#c77ab0", "#9a8ae6", "#5ae6c1",
-               "#a3d977", "#7d8590", "#d0d3d8"]
+MIX_COLOURS = ["#8fb8de", "#e59a7a", "#d9c7a0", "#9fd3a8", "#c9b6e4", "#e7a0b8", "#7fd1d1", "#b7c98a",
+               "#a7b4c2", "#5f7f78", "#8fa39d"]
 
 
 def source_group(domain: str) -> str:
@@ -210,38 +210,71 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homogenization Tracker</title>
+<title>All 100 questions — Homogenization Tracker</title>
+<meta name="theme-color" content="#0b3b38">
+<link rel="preload" href="../designs/concordance/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-  :root { --bg:#0f1115; --card:#181b22; --fg:#e8eaed; --muted:#9aa0aa; --accent:#5aa9e6; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg);
-         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 16px 48px; }
-  header { padding:24px 16px 8px; max-width:1000px; margin:0 auto; }
-  h1 { margin:0 0 4px; font-size:22px; }
-  .sub { color:var(--muted); font-size:14px; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:16px 0; }
-  .kpi { background:var(--card); border-radius:12px; padding:14px 16px; }
-  .kpi .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
-  .kpi .value { font-size:20px; margin-top:4px; }
-  .kpi .value small { color:var(--muted); font-size:13px; }
-  .card { background:var(--card); border-radius:12px; padding:16px; margin:16px 0; }
-  .card h2 { margin:0 0 4px; font-size:16px; }
-  .card p { margin:0 0 12px; color:var(--muted); font-size:13px; }
-  details.card summary { cursor:pointer; font-size:16px; font-weight:bold; }
-  footer { color:var(--muted); font-size:12px; text-align:center; padding:16px; }
-  a { color:var(--accent); }
+  @font-face { font-family:"Anybody"; src:url("../designs/concordance/fonts/anybody.woff2") format("woff2");
+               font-weight:100 900; font-stretch:50% 150%; font-display:swap; }
+  @font-face { font-family:"Archivo"; src:url("../designs/concordance/fonts/archivo.woff2") format("woff2");
+               font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+  :root { --void:#061b1a; --field:#0b3b38; --bone:#efe6d2; --bone-2:#b3dccb; --marigold:#f4b331;
+          --rule:rgb(239 230 210 / .14); --display:"Anybody","Archivo",system-ui,sans-serif;
+          --body:"Archivo",system-ui,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { background:var(--field); scrollbar-color:#3d8a78 var(--void); }
+  body { margin:0; color:var(--bone); font:400 1rem/1.55 var(--body); -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--marigold); color:var(--void); }
+  a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px; }
+  a:hover { color:var(--marigold); }
+  :focus-visible { outline:3px solid var(--marigold); outline-offset:3px; }
+  .strip { display:flex; align-items:center; gap:22px; padding:12px var(--gut); border-bottom:1px solid var(--rule);
+           font:600 .8125rem/1 var(--display); font-stretch:120%; letter-spacing:.08em; text-transform:uppercase; }
+  .strip .back { text-decoration:none; display:inline-flex; align-items:center; gap:.6em; }
+  .strip .back svg { width:14px; height:10px; }
+  .strip .when { color:var(--bone-2); font-weight:500; }
+  .strip nav { margin-left:auto; display:flex; gap:22px; }
+  .strip nav a { text-decoration:none; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 var(--gut) 72px; }
+  .head { padding:clamp(28px,4vw,56px) 0 8px; }
+  h1 { margin:0 0 .35em; font:850 clamp(2rem,4.4vw,4rem)/.95 var(--display); font-stretch:140%;
+       letter-spacing:-.02em; text-transform:uppercase; text-wrap:balance; }
+  h1 em { font-style:normal; color:var(--marigold); }
+  .sub { color:var(--bone-2); font-size:.95rem; font-variant-numeric:tabular-nums; }
+  .intro { max-width:72ch; color:var(--bone-2); font-size:1.0625rem; margin:18px 0 0; }
+  .intro b { color:var(--bone); font-weight:650; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin:28px 0;
+          background:var(--rule); border:1px solid var(--rule); }
+  .kpi { background:var(--field); padding:16px 18px 18px; display:grid; gap:6px; align-content:start; }
+  .kpi .label { font:650 .75rem/1.2 var(--display); font-stretch:120%; letter-spacing:.1em; text-transform:uppercase; color:var(--bone-2); }
+  .kpi .value { font:850 clamp(1.6rem,2.6vw,2.4rem)/1.05 var(--display); font-stretch:130%; font-variant-numeric:tabular-nums; }
+  .kpi.text .value { font:700 1.15rem/1.3 var(--body); font-stretch:100%; text-wrap:balance; }
+  .kpi:first-child .value { color:var(--marigold); }
+  .kpi .value small { display:block; margin-top:6px; color:var(--bone-2); font:400 .875rem/1.35 var(--body); font-stretch:100%; }
+  .card { background:var(--void); border:1px solid var(--rule); padding:clamp(18px,2.4vw,28px); margin:22px 0; }
+  .card h2 { margin:0 0 .35em; font:850 clamp(1.25rem,2vw,1.75rem)/1.05 var(--display); font-stretch:125%;
+             letter-spacing:-.01em; text-transform:uppercase; text-wrap:balance; }
+  .card p { margin:0 0 16px; color:var(--bone-2); font-size:.9375rem; max-width:80ch; }
+  footer { max-width:1180px; margin:0 auto; padding:20px var(--gut) 32px; border-top:1px solid var(--rule);
+           color:var(--bone-2); font-size:.8125rem; }
+  @media (max-width:760px) { .strip { gap:12px; font-size:.6875rem; } .strip .when, .strip nav .meth { display:none; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Homogenization Tracker</h1>
-  <div class="sub" id="sub"></div>
+<header class="strip">
+  <a class="back" href="../"><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M14 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg> Summary</a>
+  <span class="when" id="when"></span>
+  <nav aria-label="Primary">
+    <a class="meth" href="https://github.com/biddy1618/ai-homogenization/blob/main/tracker/README.md">Methodology</a>
+    <a href="https://github.com/biddy1618/ai-homogenization/tree/main/tracker">Code and data</a>
+  </nav>
 </header>
 <div class="wrap">
-  <div class="card">
-    <p style="margin:0">Every Monday we take Google's top results for a fixed panel of informational
+  <div class="head">
+    <h1>All <em>100</em> questions</h1>
+    <div class="sub" id="sub"></div>
+    <p class="intro">Every Monday we take Google's top results for a fixed panel of informational
     questions in five domains, read the first 5 pages that can be read in full, and measure how alike
     they are. <b>Similarity</b> is the average cosine similarity between the pages' text embeddings
     &mdash; the same measure as the accompanying study of Stack Exchange and research abstracts
@@ -253,7 +286,7 @@ TEMPLATE = """<!doctype html>
 
   <div class="card">
     <h2>How alike are Google's top 5 pages? (over time)</h2>
-    <p>Average similarity per run. The white line covers all questions (100 since 2026-10-26); the grey
+    <p>Average similarity per run. The marigold line covers all questions (100 since 2026-10-26); the bone
        dashed line follows the original 45 questions from 2026-10-04 until the panel grew. Read trends
        only after several weeks from the same search provider.</p>
     <canvas id="sim"></canvas>
@@ -294,34 +327,46 @@ TEMPLATE = """<!doctype html>
 
 <script>
 const DATA = __DATA__;
-const PALETTE = ["#5aa9e6","#e6a15a","#7ac77a","#c77ab0","#e6d15a","#5ae6c1","#e65a5a","#9a8ae6"];
+// Muted series colours tuned to the viridian ground; marigold is reserved for the headline line.
+const PALETTE = ["#8fb8de","#e59a7a","#c9b6e4","#9fd3a8","#7fd1d1","#d9c7a0","#e7a0b8","#a7b4c2"];
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
-const grid = {color:"#262a33"}, tick = {color:"#9aa0aa"};
+const BONE = "#efe6d2", BONE2 = "#b3dccb", MARIGOLD = "#f4b331";
+const grid = {color:"rgba(239,230,210,0.09)"}, tick = {color:BONE2};
+Chart.defaults.font.family = '"Archivo", system-ui, sans-serif';
+Chart.defaults.color = BONE2;
+Chart.defaults.plugins.tooltip.backgroundColor = "rgba(6,27,26,0.95)";
+Chart.defaults.plugins.tooltip.borderColor = "rgba(239,230,210,0.25)";
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.titleColor = BONE;
+Chart.defaults.plugins.tooltip.bodyColor = BONE;
+Chart.defaults.plugins.tooltip.cornerRadius = 0;
 
+const runs = DATA.dates.length;
+document.getElementById("when").textContent = `Run ${runs} · ${DATA.latest}`;
 document.getElementById("sub").textContent =
-  `Latest run ${DATA.latest} · ${DATA.n_searched} questions searched, ${DATA.n_analysed} with ${DATA.k} readable pages · ${DATA.dates.length} run(s)`;
+  `Latest run ${DATA.latest} · ${DATA.n_searched} questions searched, ${DATA.n_analysed} with ${DATA.k} readable pages · ${runs} runs`;
 
 const lb = DATA.leaderboard;
 const kpis = [
-  ["Average similarity", DATA.latest_sim==null ? "–" : DATA.latest_sim.toFixed(2), `top ${DATA.k} pages, latest run`],
-  ["Distinct pages", DATA.latest_vendi==null ? "–" : DATA.latest_vendi.toFixed(2), `out of ${DATA.k}, latest run`],
-  ["Most alike", lb.length ? lb[0].query : "–", lb.length ? `similarity ${lb[0].cos}` : ""],
-  ["Most varied", lb.length ? lb[lb.length-1].query : "–", lb.length ? `similarity ${lb[lb.length-1].cos}` : ""],
+  ["Average similarity", DATA.latest_sim==null ? "–" : DATA.latest_sim.toFixed(2), `top ${DATA.k} pages, latest run`, ""],
+  ["Distinct pages", DATA.latest_vendi==null ? "–" : DATA.latest_vendi.toFixed(2), `out of ${DATA.k}, latest run`, ""],
+  ["Most alike", lb.length ? lb[0].query : "–", lb.length ? `similarity ${lb[0].cos}` : "", "text"],
+  ["Most varied", lb.length ? lb[lb.length-1].query : "–", lb.length ? `similarity ${lb[lb.length-1].cos}` : "", "text"],
 ];
 document.getElementById("kpis").innerHTML = kpis.map(k =>
-  `<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]} <small>${k[2]}</small></div></div>`).join("");
+  `<div class="kpi ${k[3]}"><div class="label">${k[0]}</div><div class="value">${k[1]}<small>${k[2]}</small></div></div>`).join("");
 
 const markerPlugin = { id:"markers", afterDatasetsDraw(chart) {
   const {ctx, chartArea:a, scales:{x}} = chart;
   DATA.markers.forEach((m, j) => {
     const xp = (x.getPixelForValue(m.index - 1) + x.getPixelForValue(m.index)) / 2;
-    ctx.save(); ctx.strokeStyle = "#9aa0aa"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
+    ctx.save(); ctx.strokeStyle = "rgba(239,230,210,0.45)"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(xp, a.top); ctx.lineTo(xp, a.bottom); ctx.stroke();
-    ctx.setLineDash([]); ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+    ctx.setLineDash([]); ctx.font = '600 11px "Archivo", sans-serif'; ctx.textAlign = "center";
     // Dark box behind the label keeps it readable over any bar or line colour.
     const y = a.top + 12 + 16 * j, w = ctx.measureText(m.label).width + 10;
-    ctx.fillStyle = "rgba(23,26,33,0.85)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
-    ctx.fillStyle = "#c9ccd1"; ctx.fillText(m.label, xp, y); ctx.restore();
+    ctx.fillStyle = "rgba(6,27,26,0.92)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
+    ctx.fillStyle = BONE; ctx.fillText(m.label, xp, y); ctx.restore();
   });
 }};
 
@@ -336,18 +381,18 @@ function lineLegend(chart) {
 
 function timeChart(id, s, label, cats, ratio) {
   const ds = [
-    {label:"All questions", data:s.all, borderColor:"#fff", backgroundColor:"#fff",
+    {label:"All questions", data:s.all, borderColor:MARIGOLD, backgroundColor:MARIGOLD,
      borderWidth:3, tension:0, pointRadius:3, spanGaps:false},
-    {label:`Original ${DATA.n_core} questions (until the panel grew)`, data:s.core, borderColor:"#9aa0aa",
-     backgroundColor:"#9aa0aa", borderDash:[6,4], borderWidth:1.5, tension:0, pointRadius:2},
+    {label:`Original ${DATA.n_core} questions (until the panel grew)`, data:s.core, borderColor:BONE,
+     backgroundColor:BONE, borderDash:[6,4], borderWidth:1.5, tension:0, pointRadius:2},
   ];
   if (cats) ds.push(...DATA.cats.map(c => ({label:c, data:cats[c], borderColor:catColor[c],
      backgroundColor:catColor[c], borderWidth:1.5, tension:0, pointRadius:2})));
   new Chart(document.getElementById(id), { type:"line", data:{labels:DATA.dates, datasets:ds},
     plugins:[markerPlugin],
-    options:{ aspectRatio:ratio, plugins:{legend:{labels:{color:"#e8eaed",font:{size:11},
+    options:{ aspectRatio:ratio, plugins:{legend:{labels:{color:BONE,font:{size:11},
         boxWidth:28, boxHeight:0, generateLabels:lineLegend}}},
-      scales:{x:{grid, ticks:tick}, y:{grid, ticks:tick, title:{display:true, text:label, color:"#9aa0aa"}}}}});
+      scales:{x:{grid, ticks:tick}, y:{grid, ticks:tick, title:{display:true, text:label, color:BONE2}}}}});
 }
 timeChart("sim", DATA.sim, "average similarity", DATA.sim_cat, 2.4);
 timeChart("ven", DATA.ven, `distinct pages out of ${DATA.k}`, DATA.ven_cat, 2.4);
@@ -357,16 +402,16 @@ new Chart(document.getElementById("domains"), { type:"bar",
     backgroundColor:DATA.domains.map(d=>catColor[d.cat]) }] },
   options:{ aspectRatio:3.4, plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel:(c)=>
       `distinct pages: ${DATA.domains[c.dataIndex].vendi} of ${DATA.k}`}}},
-    scales:{ x:{grid:{display:false}, ticks:{color:"#e8eaed"}},
-      y:{grid, ticks:tick, title:{display:true, text:"average similarity", color:"#9aa0aa"}} } } });
+    scales:{ x:{grid:{display:false}, ticks:{color:BONE}},
+      y:{grid, ticks:tick, title:{display:true, text:"average similarity", color:BONE2}} } } });
 
 new Chart(document.getElementById("mix"), { type:"bar",
   data:{ labels:DATA.dates, datasets:DATA.mix.groups.map((g,i)=>({ label:g, data:DATA.mix.values[g],
     backgroundColor:DATA.mix.colours[i] })) },
   plugins:[markerPlugin],
-  options:{ aspectRatio:2.6, plugins:{legend:{labels:{color:"#e8eaed",boxWidth:12,font:{size:11}}}},
+  options:{ aspectRatio:2.6, plugins:{legend:{labels:{color:BONE,boxWidth:12,font:{size:11}}}},
     scales:{ x:{stacked:true, grid:{display:false}, ticks:tick},
-      y:{stacked:true, max:100, grid, ticks:tick, title:{display:true, text:"% of results", color:"#9aa0aa"}} } } });
+      y:{stacked:true, max:100, grid, ticks:tick, title:{display:true, text:"% of results", color:BONE2}} } } });
 
 const lbCanvas = document.getElementById("leaderboard");
 document.getElementById("lbwrap").style.height = Math.max(300, 16 * lb.length + 70) + "px";
@@ -375,11 +420,11 @@ new Chart(lbCanvas, { type:"bar",
     backgroundColor:lb.map(d=>catColor[d.category]) }] },
   options:{ indexAxis:"y", maintainAspectRatio:false,
     plugins:{ legend:{ display:true, position:"top", align:"end",
-        labels:{ color:"#e8eaed", boxWidth:12, font:{size:11},
+        labels:{ color:BONE, boxWidth:12, font:{size:11},
           generateLabels:() => DATA.cats.map(c => ({ text:c, fillStyle:catColor[c], strokeStyle:catColor[c],
-            fontColor:"#e8eaed", lineWidth:0, hidden:false })) }, onClick:() => {} },
+            fontColor:BONE, lineWidth:0, hidden:false })) }, onClick:() => {} },
       tooltip:{ callbacks:{ afterLabel:(c)=> `${lb[c.dataIndex].category} · distinct pages ${lb[c.dataIndex].vendi} of ${DATA.k}` } } },
-    scales:{ x:{grid, ticks:tick}, y:{grid:{display:false}, ticks:{color:"#e8eaed", font:{size:10}}} } } });
+    scales:{ x:{grid, ticks:tick}, y:{grid:{display:false}, ticks:{color:BONE, font:{size:10}}} } } });
 </script>
 </body>
 </html>
