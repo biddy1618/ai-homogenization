@@ -491,7 +491,7 @@ img {{ display: block; max-width: 100%; }}
 .crawl {{ height: clamp(280px, 32vw, 400px); overflow: hidden; perspective: 560px; perspective-origin: 50% 0;
   mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }}
 .crawl-inner {{ max-width: 38ch; margin-inline: auto; padding-block: 0 8%;
-  transform: rotateX(24deg) translateY(62%); transform-origin: 50% 0; text-align: center;
+  transform: rotateX(24deg) translateY(var(--crawl-start, 40%)); transform-origin: 50% 0; text-align: center;
   font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--bone); text-wrap: pretty; }}
 .crawl-inner p {{ margin: 0 0 1.05em; }}
 .crawl-inner b {{ color: var(--marigold); font-weight: 850; font-variant-numeric: tabular-nums; }}
@@ -610,11 +610,11 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
     70%, 100% {{ opacity: 0; transform: scale(1.4); }}
   }}
   /* Start low in the frame, ~1.5s hold, roll out; loop jumps straight back to the start. */
-  .crawl.running .crawl-inner {{ animation: crawl 36s linear infinite; }}
+  .crawl.running .crawl-inner {{ animation: crawl var(--crawl-dur, 36s) linear infinite; }}
   .crawl.paused .crawl-inner {{ animation-play-state: paused; }}
   @keyframes crawl {{
-    0%, 4% {{ transform: rotateX(24deg) translateY(62%); }}
-    100% {{ transform: rotateX(24deg) translateY(-72%); }}
+    0%, 4% {{ transform: rotateX(24deg) translateY(var(--crawl-start, 40%)); }}
+    100% {{ transform: rotateX(24deg) translateY(var(--crawl-end, -72%)); }}
   }}
 }}
 @media (prefers-reduced-motion: reduce) {{
@@ -893,6 +893,20 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
   // crawl: start only when on screen, so the first lines are readable on load
   const crawl = document.getElementById('crawl');
   const toggle = document.querySelector('.crawl-toggle');
+  const crawlInner = crawl.querySelector('.crawl-inner');
+  // Start the first line inside the visible box (not below it), roll until the last line has left,
+  // and keep the reading speed constant whatever the text length or screen size.
+  function sizeCrawl() {{
+    const box = crawl.clientHeight, text = crawlInner.offsetHeight;
+    const start = box * 0.42, end = -text;
+    const speed = text * 1.34 / 34.5;  // px per second, same pace as before
+    crawl.style.setProperty('--crawl-start', start + 'px');
+    crawl.style.setProperty('--crawl-end', end + 'px');
+    crawl.style.setProperty('--crawl-dur', ((start - end) / speed / 0.96).toFixed(1) + 's');
+  }}
+  sizeCrawl();
+  document.fonts.ready.then(sizeCrawl);
+  addEventListener('resize', sizeCrawl);
   const startCrawl = () => crawl.classList.add('running');
   if (!reduced) {{
     const co = new IntersectionObserver(entries => {{
