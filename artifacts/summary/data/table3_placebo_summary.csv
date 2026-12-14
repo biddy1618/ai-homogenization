@@ -1,0 +1,15 @@
+family,measure,spec,n_sources,placebo_false_rate,n_placebo,nominal,calibrated,calibrated_bh,cal_high_low_ext,cal_sites
+13,converge,linear,30,0.2870514820592824,641,16,4,1,2/1/1,"Cross Validated, Astronomy, The Workplace, arXiv (Math)"
+13,converge,quad,30,0.15756630265210608,641,10,2,0,1/1/0,"Physics, Personal Finance & Money"
+13,mix shifts,linear,30,0.8642533936651584,663,25,0,0,0/0/0,
+13,mix shifts,quad,30,0.058823529411764705,663,2,0,0,0/0/0,
+13,fewer subjects,linear,30,0.7828054298642534,663,27,1,0,0/0/1,arXiv (CS)
+13,fewer subjects,quad,30,0.09653092006033183,663,2,0,0,0/0/0,
+14,converge,linear,26,0.46537842190016104,621,18,5,1,3/2/0,"Cross Validated, Astronomy, Physics, Personal Finance & Money, The Workplace"
+14,converge,quad,26,0.14492753623188406,621,10,3,0,1/2/0,"Cross Validated, The Workplace, Science Fiction & Fantasy"
+14,mix shifts,linear,26,0.8973561430793157,643,24,2,0,0/2/0,"Role-playing Games, Arqade (Gaming)"
+14,mix shifts,quad,26,0.08553654743390357,643,1,0,0,0/0/0,
+14,fewer subjects,linear,26,0.401244167962675,643,13,0,0,0/0/0,
+14,fewer subjects,quad,26,0.18662519440124417,643,7,4,0,0/4/0,"Seasoned Advice, Bicycles, Gardening, Personal Finance & Money"
+11,converge,linear,26,0.07814992025518341,627,6,3,0,3/0/0,"History, Biology, English Language & Usage"
+11,converge,quad,26,0.23923444976076555,627,12,3,0,1/2/0,"Cross Validated, Role-playing Games, Science Fiction & Fantasy"
