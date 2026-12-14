@@ -169,11 +169,18 @@ def fetch_serp(query: str, api_key: str, num: int, gl: str, hl: str,
 
 
 def fetch_serper(query: str, api_key: str, num: int, gl: str, hl: str,
-                 location: str | None = None, retries: int = 4, timeout: int = 60) -> list[dict]:
-    """Return organic results (position/title/snippet/link) for one query via Serper.dev."""
+                 location: str | None = None, retries: int = 4, timeout: int = 60,
+                 page: int = 1) -> list[dict]:
+    """Return organic results (position/title/snippet/link) for one query via Serper.dev.
+
+    ``page`` > 1 asks for the next page of Google results; positions continue the ranking
+    (page 2 of 10 results = positions 11-20)."""
     payload = {"q": query, "num": num, "gl": gl, "hl": hl}
     if location:
         payload["location"] = location
+    if page > 1:
+        payload["page"] = page
+    offset = (page - 1) * num
     body = json.dumps(payload).encode()
     backoff, last = 3.0, None
     for attempt in range(retries):
@@ -182,14 +189,15 @@ def fetch_serper(query: str, api_key: str, num: int, gl: str, hl: str,
                 "X-API-KEY": api_key, "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = json.loads(r.read())
+            items = data.get("organic", []) or []
             return [
                 {
-                    "position": item.get("position"),
+                    "position": (p if (p := item.get("position")) and p > offset else offset + i + 1),
                     "title": item.get("title", "") or "",
                     "snippet": item.get("snippet", "") or "",
                     "link": item.get("link", "") or "",
                 }
-                for item in data.get("organic", []) or []
+                for i, item in enumerate(items)
             ]
         except urllib.error.HTTPError as e:
             last = e

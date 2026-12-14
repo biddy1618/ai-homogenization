@@ -66,6 +66,7 @@ jobs:
       - name: Full-page metrics (first 5 readable pages per question)
         env:
           SCRAPING_ROBOT_API_KEY: ${{ secrets.SCRAPING_ROBOT_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}   # Google results 11-20 for questions short of 5 pages
         run: python tracker/fullpage.py --provider scrapingrobot --top-k 5 --date "$RUN_DATE"
 
       - name: Save this run's page texts to S3 (optional)

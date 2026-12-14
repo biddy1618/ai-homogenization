@@ -42,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from tracker import (  # noqa: E402  (same MiniLM model + metrics as the snippet tracker)
     load_model, embed_texts, mean_pairwise_cosine, vendi_score, mean_marginal_novelty, slugify,
+    fetch_serper, _blocked,
 )
 from chunk_embed import counting_tokenizer, embed_documents  # noqa: E402  (shared with the study)
 from pagestore import cache_dir  # noqa: E402
@@ -49,12 +50,15 @@ from pagestore import cache_dir  # noqa: E402
 RAW = Path("tracker/data/raw")
 SERP_LOG = Path("tracker/data/serp_log.csv")
 LEGACY_OUT = Path("tracker/data/runs_fullpage.csv")   # methodology v1 (all readable pages)
+META = Path("tracker/data/_runs_meta.csv")
+FETCH_LOG = Path("tracker/data/fetch_log.csv")   # one row per page tried: why it was used or dropped
+FETCH_FIELDS = ["date", "query", "page", "position", "domain", "reason", "words"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/125.0 Safari/537.36")
 
 FIELDS = ["date", "category", "query", "n_serp", "n_results",
           "mean_pairwise_cosine", "vendi", "distinct_ratio", "mean_marginal_novelty"]
-FIELDS_V2 = FIELDS + ["positions"]
+FIELDS_V2 = FIELDS + ["positions", "serp_pages"]
 
 
 def _get_html(url: str, provider: str, api_key: str | None, timeout: int) -> bytes | None:
@@ -81,9 +85,15 @@ def _get_html(url: str, provider: str, api_key: str | None, timeout: int) -> byt
         return r.read(2_000_000)
 
 
-def fetch_page_text(url: str, cache: Path, provider: str = "none", api_key: str | None = None,
-                    timeout: int = 20, max_tokens: int = 1000, cache_only: bool = False) -> str | None:
-    """Capped main-text of a page (cached by TARGET url in ``cache``), or None on failure/non-HTML.
+def fetch_page(url: str, cache: Path, provider: str = "none", api_key: str | None = None,
+               timeout: int = 20, max_tokens: int = 1000, cache_only: bool = False,
+               attempts: int = 2) -> tuple[str | None, str]:
+    """Capped main text of a page and why it is (or isn't) usable.
+
+    Reasons: ``ok``, ``empty`` (provider returned no content), ``pdf`` (PDF or non-HTML),
+    ``failed`` (error / provider failure after ``attempts`` tries; not cached, so a re-run retries),
+    ``not-cached`` (``cache_only`` and never fetched). Verdicts ``empty``/``pdf`` are cached as an empty
+    file only after every attempt gave the same answer.
 
     ``provider`` routes the fetch: 'none' (direct, only works from an unblocked IP), 'scraperapi'
     (GET-wrapped proxy), or 'scrapingrobot' (POST + gzip JSON). ``cache`` is the run date's own
@@ -91,29 +101,48 @@ def fetch_page_text(url: str, cache: Path, provider: str = "none", api_key: str 
     key = cache / (hashlib.sha1(url.encode()).hexdigest() + ".txt")
     if key.exists():
         text = key.read_text(encoding="utf-8")
-        return None if text.startswith("%PDF-") else (text or None)
+        if text.startswith("%PDF-"):
+            return None, "pdf"
+        return (text, "ok") if text else (None, "empty")
     if cache_only:
-        return None
-    try:
-        raw = _get_html(url, provider, api_key, timeout)
-    except Exception:  # noqa: BLE001  — transient; don't cache, allow a later retry
-        return None
-    if raw is None:
-        return None
-    if raw.lstrip()[:5] == b"%PDF-":  # scraping APIs can return PDF bytes as the 'HTML' result
-        raw = b""
-    if raw == b"":  # non-HTML — cache the "not usable" verdict
-        cache.mkdir(parents=True, exist_ok=True)
+        return None, "not-cached"
+    raw, reason = None, "failed"
+    for attempt in range(attempts):
+        try:
+            raw = _get_html(url, provider, api_key, timeout)
+        except Exception:  # noqa: BLE001  — transient
+            raw = None
+        if raw is None:
+            reason = "failed"
+        elif raw.lstrip()[:5] == b"%PDF-" or (raw == b"" and provider != "scrapingrobot"):
+            reason = "pdf"  # scraping APIs can return PDF bytes as the 'HTML' result
+            break
+        elif raw == b"":
+            reason = "empty"  # ScrapingRobot SUCCESS with no content: often transient, retry
+        else:
+            reason = "ok"
+            break
+        if attempt + 1 < attempts:
+            time.sleep(2)
+    if reason == "failed":
+        return None, "failed"
+    cache.mkdir(parents=True, exist_ok=True)
+    if reason in ("pdf", "empty"):
         key.write_text("", encoding="utf-8")
-        return None
+        return None, reason
     soup = BeautifulSoup(raw, "html.parser")
     for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form"]):
         tag.decompose()
     node = soup.find("article") or soup.find("main") or soup.body or soup
     text = " ".join(" ".join(node.get_text(" ").split()).split()[:max_tokens])
-    cache.mkdir(parents=True, exist_ok=True)
     key.write_text(text, encoding="utf-8")
-    return text or None
+    return (text, "ok") if text else (None, "empty")
+
+
+def fetch_page_text(url: str, cache: Path, provider: str = "none", api_key: str | None = None,
+                    timeout: int = 20, max_tokens: int = 1000, cache_only: bool = False) -> str | None:
+    """Capped main text of a page, or None (see ``fetch_page`` for the reasons)."""
+    return fetch_page(url, cache, provider, api_key, timeout, max_tokens, cache_only)[0]
 
 
 def _read_rows(path: Path) -> list[dict]:
@@ -135,6 +164,16 @@ def _write_rows(path: Path, rows: list[dict], fields: list[str]) -> None:
     tmp.replace(path)
 
 
+def _write_fetch_log(rows: list[dict]) -> None:
+    rows = sorted(rows, key=lambda r: (r["date"], r["query"], int(r["page"]), int(r["position"] or 0)))
+    tmp = FETCH_LOG.with_suffix(".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FETCH_FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    tmp.replace(FETCH_LOG)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Full-page tracker metrics (fixed top-K pages per query)")
     ap.add_argument("--date", default=None, help="Only this run date (default: all under raw/)")
@@ -153,6 +192,8 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="Recompute (date, query) rows already present")
     ap.add_argument("--cache-only", action="store_true",
                     help="Recompute from cached pages only (no fetching, no API credits)")
+    ap.add_argument("--no-extend", action="store_true",
+                    help="Don't fetch Google results 11-20 for questions short of --top-k readable pages")
     args = ap.parse_args()
     out = args.out or (LEGACY_OUT if args.top_k == 0 else Path(f"tracker/data/runs_top{args.top_k}.csv"))
     fields = FIELDS if args.top_k == 0 else FIELDS_V2
@@ -181,6 +222,35 @@ def main() -> None:
     model = load_model(args.model_cache)
     tok = counting_tokenizer(model)
     fetched = 0
+    fetch_log = _read_rows(FETCH_LOG)
+    serp_key = None
+    if args.top_k and not args.no_extend and not args.cache_only:
+        kf = Path(".secrets/serper_dev_api_key.txt")
+        serp_key = os.environ.get("SERPER_API_KEY") or (kf.read_text(encoding="utf-8").strip()
+                                                         if kf.exists() else None)
+        if not serp_key:
+            print("No SERPER_API_KEY: short questions won't be extended to Google page 2", flush=True)
+
+    def _serp_page2(date: str, query: str, slug: str, key: str | None, cache_only: bool) -> list[dict]:
+        """Google results 11-20 for one query, saved to raw/<date>/page2/<slug>.json (re-used on re-runs)."""
+        f = RAW / date / "page2" / f"{slug}.json"
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+        if cache_only or not key:
+            return []
+        m = next((r for r in csv.DictReader(META.open(encoding="utf-8")) if r["run_date"] == date), {})
+        try:
+            res = fetch_serper(query, key, int(m.get("num") or 10), m.get("gl") or "us",
+                               m.get("hl") or "en", m.get("location") or None, page=2)
+        except Exception as e:  # noqa: BLE001
+            print(f"  page 2 failed for {query!r}: {e}", flush=True)
+            return []
+        res = [{"position": r["position"], "title": r["title"], "link": r["link"],
+                "domain": urllib.parse.urlparse(r["link"]).netloc, "snippet": r["snippet"]}
+               for r in res if r.get("link") and not _blocked(r["link"])]
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        return res
 
     for date in dates:
         ddir = RAW / date
@@ -197,21 +267,45 @@ def main() -> None:
                 continue
             results = json.loads(jf.read_text(encoding="utf-8"))
             results = sorted(results, key=lambda r: r.get("position") or 999)
-            texts, positions = [], []
-            for r in results:
-                if args.top_k and len(texts) >= args.top_k:
-                    break
-                link = r.get("link", "")
-                cached = (cache_dir(date) / (hashlib.sha1(link.encode()).hexdigest() + ".txt")).exists()
-                page = fetch_page_text(link, cache_dir(date), args.provider, api_key,
-                                       timeout=90 if api_key else 20,
-                                       cache_only=args.cache_only) if link else None
-                if link and not cached and not args.cache_only:
-                    fetched += 1
-                    time.sleep(args.sleep)
-                if page and len(page.split()) >= args.min_words:
-                    texts.append(page)
-                    positions.append(r.get("position") or (len(positions) + 1))
+            texts, positions, flog = [], [], []
+            serp_pages = 1
+
+            def read(batch, page_no):
+                nonlocal fetched
+                for r in batch:
+                    if args.top_k and len(texts) >= args.top_k:
+                        break
+                    link = r.get("link", "")
+                    if not link:
+                        continue
+                    cached = (cache_dir(date) / (hashlib.sha1(link.encode()).hexdigest() + ".txt")).exists()
+                    page, reason = fetch_page(link, cache_dir(date), args.provider, api_key,
+                                              timeout=90 if api_key else 20, cache_only=args.cache_only)
+                    if not cached and not args.cache_only:
+                        fetched += 1
+                        time.sleep(args.sleep)
+                    words = len(page.split()) if page else 0
+                    if page and words < args.min_words:
+                        reason = "short"
+                    flog.append({"date": date, "query": query, "page": page_no,
+                                 "position": r.get("position"),
+                                 "domain": urllib.parse.urlparse(link).netloc, "reason": reason,
+                                 "words": words})
+                    if reason == "ok":
+                        texts.append(page)
+                        positions.append(r.get("position") or (len(positions) + 1))
+
+            read(results, 1)
+            # Too few readable pages: continue down Google's ranking (ranks 11-20) for this query only.
+            if args.top_k and len(texts) < args.top_k and not args.no_extend:
+                more = _serp_page2(date, query, slug, serp_key, args.cache_only)
+                if more:
+                    serp_pages = 2
+                    seen = {r.get("link") for r in results}
+                    more = [r for r in more if r.get("link") not in seen]
+                    read(more, 2)
+                    results = results + more
+            fetch_log = [r for r in fetch_log if (r["date"], r["query"]) != (date, query)] + flog
             n = len(texts)
             if n < need:
                 print(f"[{date} {i}/{len(files)}] skip {query!r}: only {n}/{len(results)} readable pages",
@@ -226,13 +320,17 @@ def main() -> None:
                 "vendi": round(vendi, 4), "distinct_ratio": round(vendi / n, 4),
                 "mean_marginal_novelty": round(mean_marginal_novelty(v, positions), 6),
                 "positions": ";".join(str(p) for p in positions),
+                "serp_pages": serp_pages,
             })
             print(f"[{date} {i}/{len(files)}] {query!r}: pages={n}/{len(results)} "
-                  f"cos={mean_pairwise_cosine(v):.3f} vendi={vendi:.2f}", flush=True)
+                  f"cos={mean_pairwise_cosine(v):.3f} vendi={vendi:.2f}"
+                  + (" (Google page 2)" if serp_pages == 2 else ""), flush=True)
         if new_rows:
             replaced = {(r["date"], r["query"]) for r in new_rows}
             rows = [r for r in rows if (r["date"], r["query"]) not in replaced] + new_rows
             _write_rows(out, rows, fields)
+        if not args.cache_only:
+            _write_fetch_log(fetch_log)
 
     print(f"\nDone -> {out} ({fetched} new page fetches)")
 

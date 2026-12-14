@@ -24,8 +24,12 @@ https://biddy1618.github.io/ai-homogenization/tracker/dashboard/
    cut. The cleaning and chunking live in [`../src/chunk_embed.py`](../src/chunk_embed.py)
    and are shared with the retrospective study. Pages that can't be fetched, aren't HTML (e.g. PDFs),
    or carry < 50 words are **dropped**. Pages are read in Google rank order and **exactly the first 5
-   readable pages** are analysed (fetching stops once they are found); a question with fewer than 5
-   readable pages is left out that week. Results go to `data/runs_top5.csv`.
+   readable pages** are analysed (fetching stops once they are found). A failed or empty fetch is
+   retried once. If the top 10 give fewer than 5 readable pages, the question's Google results 11–20
+   are fetched (Serper page 2, saved to `data/raw/<date>/page2/`) and reading continues down the
+   ranking; a question still short of 5 is left out that week. Results go to `data/runs_top5.csv`;
+   every page tried, and why it was used or dropped (`ok`, `short`, `empty`, `pdf`, `failed`), goes to
+   `data/fetch_log.csv`.
 3. **Dashboard** — [`dashboard/build.py`](dashboard/build.py) regenerates a self-contained
    `dashboard/index.html` (data embedded), served by GitHub Pages.
 4. **Commit** — results + dashboard are committed back to the repo. Git is the datastore.
@@ -40,6 +44,7 @@ https://biddy1618.github.io/ai-homogenization/tracker/dashboard/
 - **`distinct_ratio`** — `vendi / 5`.
 - **`mean_marginal_novelty`** — how much new content each ranked page adds beyond those above it.
 - **`n_serp` / `n_results` / `positions`** — results returned, pages analysed (5), and their Google ranks.
+- **`serp_pages`** — 1 if the top 10 were enough, 2 if results 11–20 were needed (empty before 2026-12-21).
 
 **Methodology history.** v1 (2026-10-04 to 2026-10-19): headline "% distinct" = Vendi ÷ however many
 pages could be read (3–10), in `data/runs_fullpage.csv`. It fell whenever more pages were read, so runs
@@ -47,6 +52,12 @@ were not comparable. v2 (from 2026-10-26): fixed 5 pages and the two headlines a
 recomputed the same way (pages missing from the cache re-fetched on 2026-10-25). The dashboard shows
 v2 only. `data/runs_fullpage.csv` stays in the repo as raw v1 history (`fullpage.py --top-k 0`
 reproduces it); it also holds a 2026-10-26 row set from the last scheduled run of the old version.
+From 2026-12-21, questions short of 5 readable pages in the top 10 continue to Google results 11–20
+instead of being left out. On 2026-12-07 only 77/100 questions reached 5 readable pages (Google was
+returning ~7.4 results per question, down from ~8.3, many of them unreadable through the scraper:
+Quora/Reddit stubs, PMC, AWS, Facebook). A test on a copy of that week's results recovered 99/100;
+the extended questions came out slightly less alike (0.754 vs 0.770), moving the weekly mean
+0.770 → 0.767. Earlier weeks are not re-fetched (each week reads pages on its own date).
 
 ## Query panel
 
@@ -61,8 +72,8 @@ a query; only add, and note the date.
 
 | Repo secret | Service | Free tier | Weekly use |
 |---|---|---|---|
-| `SERPER_API_KEY` | Serper.dev (Google results) | 2,500 queries on signup; then pay-as-you-go ($50 / 50k, valid 6 mo) | 100 |
-| `SCRAPING_ROBOT_API_KEY` | ScrapingRobot (page fetch) | 5,000 scrapes/month | ~650 (stops at 5 readable pages) |
+| `SERPER_API_KEY` | Serper.dev (Google results) | 2,500 queries on signup; then pay-as-you-go ($50 / 50k, valid 6 mo) | 100 + ~20 page-2 searches |
+| `SCRAPING_ROBOT_API_KEY` | ScrapingRobot (page fetch) | 5,000 scrapes/month | ~650–750 (stops at 5 readable pages) |
 | `AWS_ACCESS_KEY`, `AWS_SECRET_KEY` (optional) | private S3 bucket | — | ~0.5–0.9 MB: this run's page texts |
 
 SerpAPI is still supported (`--provider serpapi`, secret `SERP_API_KEY`, mapped to the same-named
