@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-driven homogenization of expression — real-time tracker</title>
+<title>Real-Time AI-Driven-Homogenization-Of-Ideas Tracker</title>
 <meta name="description" content="Every week, the same 100 everyday questions to Google. This week the top 5 answers are 0.77 alike on a 0–1 scale: 1.98 distinct answers out of 5.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI-driven homogenization of expression — real-time tracker">
+<meta property="og:title" content="Real-Time AI-Driven-Homogenization-Of-Ideas Tracker">
 <meta property="og:description" content="Google's top 5 answers to 100 everyday questions are 0.77 alike this week: 1.98 distinct answers out of 5.">
 <meta property="og:image" content="https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/assets/share.jpg">
 <meta property="og:url" content="https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/">
@@ -84,6 +84,17 @@ img { display: block; max-width: 100%; }
 /* ---------- chart panel */
 .panel { position: relative; background: var(--void); padding-top: calc(var(--cut) * .6); }
 .chart-wrap { position: relative; }
+.panel-top { padding-top: clamp(8px, 1.4vw, 20px); }
+.panel-top .title { text-shadow: none; padding-bottom: clamp(10px, 1.4vw, 22px); }
+@media (max-width: 760px) {
+  .panel-top .title { white-space: normal; overflow: visible; font-size: clamp(1.7rem, 8.4vw, 2.6rem); line-height: 1.02; font-stretch: 75%; }
+}
+.method { margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(239 230 210 / .18); }
+.method h2 { margin: 0 0 .7em; }
+.method ul { margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--bone); }
+.method li::marker { color: var(--marigold); }
+.method a { color: var(--marigold); }
+.scene-band { height: clamp(220px, 22vw, 380px); }
 .chart { display: block; width: 100%; height: auto; }
 .chart-m { display: none; }
 .chart .grid { stroke: rgb(239 230 210 / .09); stroke-width: 1; stroke-dasharray: 2 5; }
@@ -311,25 +322,12 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 </header>
 
 <main>
-<section class="scene" aria-labelledby="page-title">
-  <picture>
-    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
-    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" fetchpriority="high">
-  </picture>
-  <div class="wrap scene-inner">
-    <h1 class="title" id="page-title" data-fit>AI-driven homogenization of expression — real-time tracker</h1>
-    <div class="verdict">
-      <span class="big num" data-resolve aria-hidden="true">0.77</span>
-      <p id="verdict-text"><span class="sr">0.77. </span>This week Google's top 5 answers to 77 everyday questions were <strong>0.77 alike</strong>, on a scale where 1 means identical: <strong>1.98 distinct answers out of 5</strong>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="panel" aria-label="Similarity over time">
+<section class="panel panel-top" aria-labelledby="page-title">
   <div class="wrap">
+    <h1 class="title" id="page-title" data-fit>Real-Time AI-Driven-Homogenization-Of-Ideas Tracker</h1>
     <figure class="chart-wrap" style="margin:0">
       <svg class="chart chart-d" viewBox="0 0 1200 380" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-d" preserveAspectRatio="xMidYMid meet">
-<desc id="chart-desc-d">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. No data before 4 Oct 2026. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770.</desc>
+<desc id="chart-desc-d">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770.</desc>
 <text class="tick" x="48" y="346.0" text-anchor="end">0.65</text>
 <line class="grid" x1="58" x2="1182" y1="278.0" y2="278.0"/>
 <text class="tick" x="48" y="282.0" text-anchor="end">0.70</text>
@@ -339,57 +337,52 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 <text class="tick" x="48" y="154.0" text-anchor="end">0.80</text>
 <line class="grid" x1="58" x2="1182" y1="86.0" y2="86.0"/>
 <text class="tick" x="48" y="90.0" text-anchor="end">0.85</text>
-<text class="axis-note" x="58" y="64.0">similarity · axis zoomed, full scale 0–1</text>
 <line class="axis" x1="58" x2="58" y1="80.0" y2="342.0"/>
 <line class="axis" x1="58" x2="1182" y1="342.0" y2="342.0"/>
-<line class="tick-mark" x1="226.0" x2="226.0" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="226.0" y="364.0" text-anchor="middle">04 Oct</text>
-<line class="tick-mark" x1="329.3" x2="329.3" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="329.3" y="364.0" text-anchor="middle">12 Oct</text>
-<line class="tick-mark" x1="419.7" x2="419.7" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="419.7" y="364.0" text-anchor="middle">19 Oct</text>
-<line class="tick-mark" x1="510.2" x2="510.2" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="510.2" y="364.0" text-anchor="middle">26 Oct</text>
-<line class="tick-mark" x1="600.6" x2="600.6" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="600.6" y="364.0" text-anchor="middle">02 Nov</text>
-<line class="tick-mark" x1="691.1" x2="691.1" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="691.1" y="364.0" text-anchor="middle">09 Nov</text>
-<line class="tick-mark" x1="781.5" x2="781.5" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="781.5" y="364.0" text-anchor="middle">16 Nov</text>
-<line class="tick-mark" x1="871.9" x2="871.9" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="871.9" y="364.0" text-anchor="middle">23 Nov</text>
-<line class="tick-mark" x1="962.4" x2="962.4" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="962.4" y="364.0" text-anchor="middle">30 Nov</text>
-<line class="tick-mark" x1="1052.8" x2="1052.8" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="1052.8" y="364.0" text-anchor="middle">07 Dec</text>
-<image class="fig" href="assets/einstein.webp" x="103.0" y="242.1" width="78" height="99.9"/>
-<text class="fig-label" x="66" y="234.1">distinct voices</text>
-<text class="gap-label" x="66" y="216.1">no data before 04 Oct</text>
-<text class="fig-label" x="1182.0" y="29.5" text-anchor="end">where we're heading</text>
+<line class="tick-mark" x1="101.8" x2="101.8" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="101.8" y="364.0" text-anchor="middle">10/04/26</text>
+<line class="tick-mark" x1="218.6" x2="218.6" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="218.6" y="364.0" text-anchor="middle">10/12/26</text>
+<line class="tick-mark" x1="320.8" x2="320.8" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="320.8" y="364.0" text-anchor="middle">10/19/26</text>
+<line class="tick-mark" x1="422.9" x2="422.9" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="422.9" y="364.0" text-anchor="middle">10/26/26</text>
+<line class="tick-mark" x1="525.1" x2="525.1" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="525.1" y="364.0" text-anchor="middle">11/02/26</text>
+<line class="tick-mark" x1="627.3" x2="627.3" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="627.3" y="364.0" text-anchor="middle">11/09/26</text>
+<line class="tick-mark" x1="729.5" x2="729.5" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="729.5" y="364.0" text-anchor="middle">11/16/26</text>
+<line class="tick-mark" x1="831.7" x2="831.7" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="831.7" y="364.0" text-anchor="middle">11/23/26</text>
+<line class="tick-mark" x1="933.8" x2="933.8" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="933.8" y="364.0" text-anchor="middle">11/30/26</text>
+<line class="tick-mark" x1="1036.0" x2="1036.0" y1="342.0" y2="347.0"/>
+<text class="tick tick-x" x="1036.0" y="364.0" text-anchor="middle">12/07/26</text>
+<text class="fig-label" x="1182.0" y="29.5" text-anchor="end">Where AI is leading - homogenization of ideas</text>
 <g class="fig fig-units">
 <image href="assets/clone-unit.webp" x="1023.0" y="37.5" width="36" height="40.5"/>
 <image href="assets/clone-unit.webp" x="1064.0" y="37.5" width="36" height="40.5"/>
 <image href="assets/clone-unit.webp" x="1105.0" y="37.5" width="36" height="40.5"/>
 <image href="assets/clone-unit.webp" x="1146.0" y="37.5" width="36" height="40.5"/>
 </g>
-<path class="line" d="M226.0,275.9 L238.9,237.5 L329.3,222.5 L419.7,165.5 L510.2,175.6 L600.6,184.7 L691.1,178.8 L781.5,175.7 L871.9,163.3 L962.4,166.8 L1052.8,188.9" pathLength="1"/>
-<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="226.0" cy="275.9" r="18"/><circle class="pt-dot" cx="226.0" cy="275.9" r="4.5"/><text class="pt-val" x="226.0" y="263.9" text-anchor="middle">0.70 · 04 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="238.9" cy="237.5" r="18"/><circle class="pt-dot" cx="238.9" cy="237.5" r="4.5"/><text class="pt-val" x="238.9" y="225.5" text-anchor="middle">0.73 · 05 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="329.3" cy="222.5" r="18"/><circle class="pt-dot" cx="329.3" cy="222.5" r="4.5"/><text class="pt-val" x="329.3" y="210.5" text-anchor="middle">0.74 · 12 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="419.7" cy="165.5" r="18"/><circle class="pt-dot" cx="419.7" cy="165.5" r="4.5"/><text class="pt-val" x="419.7" y="153.5" text-anchor="middle">0.79 · 19 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="510.2" cy="175.6" r="18"/><circle class="pt-dot" cx="510.2" cy="175.6" r="4.5"/><text class="pt-val" x="510.2" y="163.6" text-anchor="middle">0.78 · 26 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="600.6" cy="184.7" r="18"/><circle class="pt-dot" cx="600.6" cy="184.7" r="4.5"/><text class="pt-val" x="600.6" y="172.7" text-anchor="middle">0.77 · 02 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="691.1" cy="178.8" r="18"/><circle class="pt-dot" cx="691.1" cy="178.8" r="4.5"/><text class="pt-val" x="691.1" y="166.8" text-anchor="middle">0.78 · 09 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="781.5" cy="175.7" r="18"/><circle class="pt-dot" cx="781.5" cy="175.7" r="4.5"/><text class="pt-val" x="781.5" y="163.7" text-anchor="middle">0.78 · 16 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="871.9" cy="163.3" r="18"/><circle class="pt-dot" cx="871.9" cy="163.3" r="4.5"/><text class="pt-val" x="871.9" y="151.3" text-anchor="middle">0.79 · 23 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="962.4" cy="166.8" r="18"/><circle class="pt-dot" cx="962.4" cy="166.8" r="4.5"/><text class="pt-val" x="962.4" y="154.8" text-anchor="middle">0.79 · 30 Nov</text></g>
-<circle class="live-ring" cx="1052.8" cy="188.9" r="13"/>
-<circle class="live-dot" cx="1052.8" cy="188.9" r="6"/>
-<text class="end-val" x="1030.8" y="197.9" text-anchor="end">0.77</text>
-<text class="end-chg" x="1030.8" y="219.9" text-anchor="end"><tspan class="end-chg-n">−0.017</tspan> since 30 Nov</text>
+<path class="line" d="M101.8,275.9 L116.4,237.5 L218.6,222.5 L320.8,165.5 L422.9,175.6 L525.1,184.7 L627.3,178.8 L729.5,175.7 L831.7,163.3 L933.8,166.8 L1036.0,188.9" pathLength="1"/>
+<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="101.8" cy="275.9" r="18"/><circle class="pt-dot" cx="101.8" cy="275.9" r="4.5"/><text class="pt-val" x="101.8" y="263.9" text-anchor="middle">0.70 · 10/04/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="116.4" cy="237.5" r="18"/><circle class="pt-dot" cx="116.4" cy="237.5" r="4.5"/><text class="pt-val" x="116.4" y="225.5" text-anchor="middle">0.73 · 10/05/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="218.6" cy="222.5" r="18"/><circle class="pt-dot" cx="218.6" cy="222.5" r="4.5"/><text class="pt-val" x="218.6" y="210.5" text-anchor="middle">0.74 · 10/12/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="320.8" cy="165.5" r="18"/><circle class="pt-dot" cx="320.8" cy="165.5" r="4.5"/><text class="pt-val" x="320.8" y="153.5" text-anchor="middle">0.79 · 10/19/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="422.9" cy="175.6" r="18"/><circle class="pt-dot" cx="422.9" cy="175.6" r="4.5"/><text class="pt-val" x="422.9" y="163.6" text-anchor="middle">0.78 · 10/26/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="525.1" cy="184.7" r="18"/><circle class="pt-dot" cx="525.1" cy="184.7" r="4.5"/><text class="pt-val" x="525.1" y="172.7" text-anchor="middle">0.77 · 11/02/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="627.3" cy="178.8" r="18"/><circle class="pt-dot" cx="627.3" cy="178.8" r="4.5"/><text class="pt-val" x="627.3" y="166.8" text-anchor="middle">0.78 · 11/09/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="729.5" cy="175.7" r="18"/><circle class="pt-dot" cx="729.5" cy="175.7" r="4.5"/><text class="pt-val" x="729.5" y="163.7" text-anchor="middle">0.78 · 11/16/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="831.7" cy="163.3" r="18"/><circle class="pt-dot" cx="831.7" cy="163.3" r="4.5"/><text class="pt-val" x="831.7" y="151.3" text-anchor="middle">0.79 · 11/23/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="933.8" cy="166.8" r="18"/><circle class="pt-dot" cx="933.8" cy="166.8" r="4.5"/><text class="pt-val" x="933.8" y="154.8" text-anchor="middle">0.79 · 11/30/26</text></g>
+<circle class="live-ring" cx="1036.0" cy="188.9" r="13"/>
+<circle class="live-dot" cx="1036.0" cy="188.9" r="6"/>
+<text class="end-val" x="1050.0" y="196.9">0.77</text>
 </svg>
       <svg class="chart chart-m" viewBox="0 0 420 440" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-m" preserveAspectRatio="xMidYMid meet">
-<desc id="chart-desc-m">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. No data before 4 Oct 2026. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770.</desc>
+<desc id="chart-desc-m">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770.</desc>
 <text class="tick" x="34" y="404.0" text-anchor="end">0.65</text>
 <line class="grid" x1="44" x2="406" y1="322.0" y2="322.0"/>
 <text class="tick" x="34" y="326.0" text-anchor="end">0.70</text>
@@ -399,49 +392,60 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 <text class="tick" x="34" y="170.0" text-anchor="end">0.80</text>
 <line class="grid" x1="44" x2="406" y1="88.0" y2="88.0"/>
 <text class="tick" x="34" y="92.0" text-anchor="end">0.85</text>
-<text class="axis-note" x="44" y="66.0">axis zoomed · full scale 0–1</text>
 <line class="axis" x1="44" x2="44" y1="82.0" y2="400.0"/>
 <line class="axis" x1="44" x2="406" y1="400.0" y2="400.0"/>
-<line class="tick-mark" x1="111.4" x2="111.4" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="111.4" y="422.0" text-anchor="middle">04 Oct</text>
-<line class="tick-mark" x1="189.5" x2="189.5" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="189.5" y="422.0" text-anchor="middle">26 Oct</text>
-<line class="tick-mark" x1="264.0" x2="264.0" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="264.0" y="422.0" text-anchor="middle">16 Nov</text>
-<line class="tick-mark" x1="338.6" x2="338.6" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="338.6" y="422.0" text-anchor="middle">07 Dec</text>
-<image class="fig" href="assets/einstein.webp" x="51.7" y="333.4" width="52" height="66.6"/>
-<text class="fig-label" x="52" y="325.4">distinct voices</text>
-<text class="gap-label" x="52" y="307.4">no data before 04 Oct</text>
-<text class="fig-label" x="406.0" y="49.0" text-anchor="end">where we're heading</text>
+<line class="tick-mark" x1="63.5" x2="63.5" y1="400.0" y2="405.0"/>
+<text class="tick tick-x" x="63.5" y="422.0" text-anchor="middle">10/04/26</text>
+<line class="tick-mark" x1="121.8" x2="121.8" y1="400.0" y2="405.0"/>
+<text class="tick tick-x" x="121.8" y="422.0" text-anchor="middle">10/19/26</text>
+<line class="tick-mark" x1="203.6" x2="203.6" y1="400.0" y2="405.0"/>
+<text class="tick tick-x" x="203.6" y="422.0" text-anchor="middle">11/09/26</text>
+<line class="tick-mark" x1="312.6" x2="312.6" y1="400.0" y2="405.0"/>
+<text class="tick tick-x" x="312.6" y="422.0" text-anchor="middle">12/07/26</text>
+<text class="fig-label" x="406.0" y="33.0" text-anchor="end">Where AI is leading -</text>
+<text class="fig-label" x="406.0" y="49.0" text-anchor="end">homogenization of ideas</text>
 <g class="fig fig-units">
 <image href="assets/clone-unit.webp" x="304.0" y="57.0" width="24" height="27.0"/>
 <image href="assets/clone-unit.webp" x="330.0" y="57.0" width="24" height="27.0"/>
 <image href="assets/clone-unit.webp" x="356.0" y="57.0" width="24" height="27.0"/>
 <image href="assets/clone-unit.webp" x="382.0" y="57.0" width="24" height="27.0"/>
 </g>
-<path class="line" d="M111.4,319.4 L115.0,272.7 L139.8,254.4 L164.7,184.9 L189.5,197.2 L214.4,208.2 L239.2,201.1 L264.0,197.3 L288.9,182.2 L313.7,186.4 L338.6,213.4" pathLength="1"/>
-<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="111.4" cy="319.4" r="18"/><circle class="pt-dot" cx="111.4" cy="319.4" r="4.5"/><text class="pt-val" x="111.4" y="307.4" text-anchor="middle">0.70 · 04 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="115.0" cy="272.7" r="18"/><circle class="pt-dot" cx="115.0" cy="272.7" r="4.5"/><text class="pt-val" x="115.0" y="260.7" text-anchor="middle">0.73 · 05 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="139.8" cy="254.4" r="18"/><circle class="pt-dot" cx="139.8" cy="254.4" r="4.5"/><text class="pt-val" x="139.8" y="242.4" text-anchor="middle">0.74 · 12 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="164.7" cy="184.9" r="18"/><circle class="pt-dot" cx="164.7" cy="184.9" r="4.5"/><text class="pt-val" x="164.7" y="172.9" text-anchor="middle">0.79 · 19 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="189.5" cy="197.2" r="18"/><circle class="pt-dot" cx="189.5" cy="197.2" r="4.5"/><text class="pt-val" x="189.5" y="185.2" text-anchor="middle">0.78 · 26 Oct</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="214.4" cy="208.2" r="18"/><circle class="pt-dot" cx="214.4" cy="208.2" r="4.5"/><text class="pt-val" x="214.4" y="196.2" text-anchor="middle">0.77 · 02 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="239.2" cy="201.1" r="18"/><circle class="pt-dot" cx="239.2" cy="201.1" r="4.5"/><text class="pt-val" x="239.2" y="189.1" text-anchor="middle">0.78 · 09 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="264.0" cy="197.3" r="18"/><circle class="pt-dot" cx="264.0" cy="197.3" r="4.5"/><text class="pt-val" x="264.0" y="185.3" text-anchor="middle">0.78 · 16 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="288.9" cy="182.2" r="18"/><circle class="pt-dot" cx="288.9" cy="182.2" r="4.5"/><text class="pt-val" x="288.9" y="170.2" text-anchor="middle">0.79 · 23 Nov</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="313.7" cy="186.4" r="18"/><circle class="pt-dot" cx="313.7" cy="186.4" r="4.5"/><text class="pt-val" x="313.7" y="174.4" text-anchor="middle">0.79 · 30 Nov</text></g>
-<circle class="live-ring" cx="338.6" cy="213.4" r="13"/>
-<circle class="live-dot" cx="338.6" cy="213.4" r="6"/>
-<text class="end-val" x="316.6" y="167.4" text-anchor="end">0.77</text>
-<text class="end-chg" x="316.6" y="189.4" text-anchor="end"><tspan class="end-chg-n">−0.017</tspan> since 30 Nov</text>
+<path class="line" d="M63.5,319.4 L67.4,272.7 L94.6,254.4 L121.8,184.9 L149.1,197.2 L176.3,208.2 L203.6,201.1 L230.8,197.3 L258.1,182.2 L285.3,186.4 L312.6,213.4" pathLength="1"/>
+<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="63.5" cy="319.4" r="18"/><circle class="pt-dot" cx="63.5" cy="319.4" r="4.5"/><text class="pt-val" x="63.5" y="307.4" text-anchor="middle">0.70 · 10/04/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="67.4" cy="272.7" r="18"/><circle class="pt-dot" cx="67.4" cy="272.7" r="4.5"/><text class="pt-val" x="67.4" y="260.7" text-anchor="middle">0.73 · 10/05/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="94.6" cy="254.4" r="18"/><circle class="pt-dot" cx="94.6" cy="254.4" r="4.5"/><text class="pt-val" x="94.6" y="242.4" text-anchor="middle">0.74 · 10/12/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="121.8" cy="184.9" r="18"/><circle class="pt-dot" cx="121.8" cy="184.9" r="4.5"/><text class="pt-val" x="121.8" y="172.9" text-anchor="middle">0.79 · 10/19/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="149.1" cy="197.2" r="18"/><circle class="pt-dot" cx="149.1" cy="197.2" r="4.5"/><text class="pt-val" x="149.1" y="185.2" text-anchor="middle">0.78 · 10/26/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="176.3" cy="208.2" r="18"/><circle class="pt-dot" cx="176.3" cy="208.2" r="4.5"/><text class="pt-val" x="176.3" y="196.2" text-anchor="middle">0.77 · 11/02/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="203.6" cy="201.1" r="18"/><circle class="pt-dot" cx="203.6" cy="201.1" r="4.5"/><text class="pt-val" x="203.6" y="189.1" text-anchor="middle">0.78 · 11/09/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="230.8" cy="197.3" r="18"/><circle class="pt-dot" cx="230.8" cy="197.3" r="4.5"/><text class="pt-val" x="230.8" y="185.3" text-anchor="middle">0.78 · 11/16/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="258.1" cy="182.2" r="18"/><circle class="pt-dot" cx="258.1" cy="182.2" r="4.5"/><text class="pt-val" x="258.1" y="170.2" text-anchor="middle">0.79 · 11/23/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="285.3" cy="186.4" r="18"/><circle class="pt-dot" cx="285.3" cy="186.4" r="4.5"/><text class="pt-val" x="285.3" y="174.4" text-anchor="middle">0.79 · 11/30/26</text></g>
+<circle class="live-ring" cx="312.6" cy="213.4" r="13"/>
+<circle class="live-dot" cx="312.6" cy="213.4" r="6"/>
+<text class="end-val" x="326.6" y="221.4">0.77</text>
 </svg>
     </figure>
-    <div class="readout">
-      <span class="change num">Weekly change <b>−0.017</b> since 30 Nov, on a 0–1 scale</span>
-      <span class="num">77 of 100 questions read on 7 Dec 2026 · week 11 of the record · <a href="https://github.com/biddy1618/ai-homogenization/blob/main/tracker/README.md">Methodology</a></span>
+    <div class="method" aria-labelledby="method-h">
+      <h2 id="method-h" class="plate-label">Methodology</h2>
+      <ul>
+        <li>100 everyday questions on finance, health, law, science and technology, 20 in each. The same questions every week; none are edited or removed.</li>
+        <li>Every Monday we take Google&#x27;s results for each question (United States, desktop, not logged in).</li>
+        <li>We read the first 5 pages that can be read in full, in Google&#x27;s order. Videos, PDFs and pages under 50 words are skipped; if the top 10 results are not enough, we continue to results 11-20.</li>
+        <li>Each page&#x27;s text (first ~1,000 words) is turned into a numeric vector by a sentence-embedding model (MiniLM), the same method as our study of Stack Exchange answers.</li>
+        <li>Similarity is the average cosine similarity between all pairs of the 5 pages: 0 means completely different, 1 means identical. The chart shows the average over all questions read that week (the vertical axis shows only the range the data uses).</li>
+        <li>Latest run, 7 Dec 2026: 77 of 100 questions had 5 readable pages. Google results came from SerpAPI until 10/12/26 and from Serper.dev since; part of the October rise comes with that switch.</li>
+        <li>Full method, code and data: <a href="https://github.com/biddy1618/ai-homogenization/blob/main/tracker/README.md">methodology</a> · <a href="../../dashboard/">all 100 questions</a>.</li>
+      </ul>
     </div>
   </div>
+</section>
+
+<section class="scene scene-band" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
+    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" loading="lazy">
+  </picture>
 </section>
 
 <section class="crawl-band" aria-labelledby="crawl-h">
@@ -454,7 +458,7 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
       <div class="crawl-inner">
 <p>Week <b>11</b>. Every Monday the tracker asks Google the same <b>100</b> everyday questions and reads the first five pages behind each answer.</p>
 <p>This week those pages were <b>0.77</b> alike, on a scale where 1 means identical: <b>1.98</b> distinct answers out of five.</p>
-<p>That is <b>−0.017</b> since 30 Nov. Movement week to week is small, and the record is 11 runs old.</p>
+<p>That is <b>−0.017</b> since 11/30/26. Movement week to week is small, and the record is 11 runs old.</p>
 <p><b>77</b> of 100 questions could be read in full this week.</p>
 <p>The most alike: “what is a health savings account”, at <b>0.91</b>. The least alike: “what causes high cholesterol”, at <b>0.33</b>.</p>
 <p>Read the line as a level, not yet a trend. The tracker runs again next Monday.</p>
@@ -615,8 +619,10 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 
   // one-line title: fit to its column
   const title = document.querySelector('[data-fit]');
+  const narrow = matchMedia('(max-width: 760px)');
   function fit() {
     title.style.fontSize = '';
+    if (narrow.matches) return;  // phones: the title wraps instead of shrinking
     const cs = getComputedStyle(title);
     const avail = title.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const span = document.createElement('span');

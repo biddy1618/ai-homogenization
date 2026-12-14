@@ -23,7 +23,7 @@ METHODOLOGY_URL = "https://github.com/biddy1618/ai-homogenization/blob/main/trac
 REPO_URL = "https://github.com/biddy1618/ai-homogenization"
 PAGE_URL = "https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/"
 
-TITLE = "AI-driven homogenization of expression — real-time tracker"
+TITLE = "Real-Time AI-Driven-Homogenization-Of-Ideas Tracker"
 
 e = html.escape
 
@@ -43,7 +43,7 @@ def load():
             queries.append((cat, q))
     categories = list(dict.fromkeys(cat for cat, _ in queries))
 
-    rows = list(csv.DictReader(open(DATA / "runs_top5.csv")))
+    rows = list(csv.DictReader(open(DATA / "runs_top5.csv", encoding="utf-8")))
     by_date = defaultdict(list)
     for r in rows:
         by_date[r["date"]].append(r)
@@ -70,7 +70,7 @@ def load():
         return {"query": r["query"], "category": r["category"],
                 "sim": float(r["mean_pairwise_cosine"]), "distinct": float(r["vendi"])}
 
-    meta = list(csv.DictReader(open(DATA / "_runs_meta.csv")))
+    meta = list(csv.DictReader(open(DATA / "_runs_meta.csv", encoding="utf-8")))
     original = int(meta[0]["n_queries"])
     added_on = next((m["run_date"] for m in meta if int(m["n_queries"]) == len(queries)), None)
 
@@ -105,7 +105,7 @@ def load():
 
 def d_short(d):
     dt = date.fromisoformat(d)
-    return f"{dt.day:02d} {dt.strftime('%b')}"
+    return dt.strftime("%m/%d/%y")
 
 
 def d_long(d):
@@ -151,7 +151,7 @@ def chart_svg(data, w, h, variant):
     """A plain stock-ticker chart: x and y axes, one thin line, a blinking dot on the latest run.
 
     The y-axis is zoomed to the data range so weekly moves are visible; the page states the zoom.
-    Two small anchors only: Einstein in the no-data gap at lower left, the identical units top right.
+    One anchor only: the identical units top right.
     """
     mobile = variant == "m"
     pad_l, pad_r = (44, 14) if mobile else (58, 18)
@@ -163,8 +163,8 @@ def chart_svg(data, w, h, variant):
     first = date.fromisoformat(data["first"])
     last = date.fromisoformat(data["latest"])
     span = (last - first).days
-    start = first - timedelta(days=round(span * (0.30 if mobile else 0.20)))
-    end = last + timedelta(days=round(span * (0.30 if mobile else 0.16)))
+    start = first - timedelta(days=round(span * (0.08 if mobile else 0.05)))
+    end = last + timedelta(days=round(span * (0.38 if mobile else 0.16)))
     total = (end - start).days
 
     def X(d):
@@ -177,7 +177,7 @@ def chart_svg(data, w, h, variant):
            f'aria-label="Average similarity of Google\'s top 5 answers, week by week" '
            f'aria-describedby="chart-desc-{variant}" preserveAspectRatio="xMidYMid meet">',
            f'<desc id="chart-desc-{variant}">Line chart; the vertical axis is zoomed to {lo:.2f}–{hi:.2f} of a scale '
-           f'where 0 means all five answers differ and 1 means they are identical. No data before {d_long(data["first"])}. '
+           f'where 0 means all five answers differ and 1 means they are identical. '
            + "; ".join(f'{d_long(p["date"])}: {f3(p["sim"])}' for p in data["series"]) + ".</desc>"]
 
     # gridlines and y ticks
@@ -188,8 +188,6 @@ def chart_svg(data, w, h, variant):
         if k:
             out.append(f'<line class="grid" x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}"/>')
         out.append(f'<text class="tick" x="{x0 - 10}" y="{y + 4:.1f}" text-anchor="end">{v:.2f}</text>')
-    note = "axis zoomed · full scale 0–1" if mobile else "similarity · axis zoomed, full scale 0–1"
-    out.append(f'<text class="axis-note" x="{x0}" y="{y1 - 22:.1f}">{note}</text>')
 
     # the two axes
     out.append(f'<line class="axis" x1="{x0}" x2="{x0}" y1="{y1 - 6:.1f}" y2="{y0:.1f}"/>')
@@ -211,15 +209,6 @@ def chart_svg(data, w, h, variant):
         out.append(f'<line class="tick-mark" x1="{x:.1f}" x2="{x:.1f}" y1="{y0:.1f}" y2="{y0 + 5:.1f}"/>')
         out.append(f'<text class="tick tick-x" x="{x:.1f}" y="{y0 + 22:.1f}" text-anchor="middle">{d_short(d)}</text>')
 
-    # no-data gap: Einstein stands in it, with a quiet label
-    gx = X(data["first"])
-    ew = 52 if mobile else 78
-    eh = ew * 666 / 520
-    ex = x0 + max(2, (gx - x0 - ew) / 2)
-    out.append(f'<image class="fig" href="assets/einstein.webp" x="{ex:.1f}" y="{y0 - eh:.1f}" width="{ew}" height="{eh:.1f}"/>')
-    out.append(f'<text class="fig-label" x="{x0 + 8}" y="{y0 - eh - 8:.1f}">distinct voices</text>')
-    gap_txt = f"no data before {d_short(data['first'])}"
-    out.append(f'<text class="gap-label" x="{x0 + 8}" y="{y0 - eh - 26:.1f}">{gap_txt}</text>')
 
     # identical units, top right, under their label
     cw = 24 if mobile else 36
@@ -228,7 +217,11 @@ def chart_svg(data, w, h, variant):
     group_w = 4 * cw + 3 * gapc
     cx = x1 - group_w
     cy = y1 - ch - (4 if mobile else 8)
-    out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">where we\'re heading</text>')
+    if mobile:  # two lines so the label stays inside the plot on a phone
+        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 24:.1f}" text-anchor="end">Where AI is leading -</text>')
+        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">homogenization of ideas</text>')
+    else:
+        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">Where AI is leading - homogenization of ideas</text>')
     out.append('<g class="fig fig-units">')
     for k in range(4):
         out.append(f'<image href="assets/clone-unit.webp" x="{cx + k * (cw + gapc):.1f}" y="{cy:.1f}" width="{cw}" height="{ch:.1f}"/>')
@@ -254,21 +247,35 @@ def chart_svg(data, w, h, variant):
     lx, ly = pts[-1]
     out.append(f'<circle class="live-ring" cx="{lx:.1f}" cy="{ly:.1f}" r="13"/>')
     out.append(f'<circle class="live-dot" cx="{lx:.1f}" cy="{ly:.1f}" r="6"/>')
-    anchor_end = mobile or lx > x1 - 150
-    tx = lx - 22 if anchor_end else lx + 20
-    ta = ' text-anchor="end"' if anchor_end else ""
-    ty = ly - 46 if mobile else ly + 9
-    out.append(f'<text class="end-val" x="{tx:.1f}" y="{ty:.1f}"{ta}>{f2(data["sim"])}</text>')
-    if data["change"] is not None:
-        chg = signed(data["change"])
-        out.append(f'<text class="end-chg" x="{tx:.1f}" y="{ty + 22:.1f}"{ta}><tspan class="end-chg-n">{chg}</tspan>'
-                   f' since {d_short(data["previous"])}</text>')
+    out.append(f'<text class="end-val" x="{lx + 14:.1f}" y="{ly + 8:.1f}">{f2(data["sim"])}</text>')
 
     out.append("</svg>")
     return "\n".join(out)
 
 
 # ---------------------------------------------------------------- page
+
+def method_html(d):
+    items = [
+        f"{d['n_queries']} everyday questions on finance, health, law, science and technology, 20 in each. "
+        "The same questions every week; none are edited or removed.",
+        "Every Monday we take Google's results for each question (United States, desktop, not logged in).",
+        "We read the first 5 pages that can be read in full, in Google's order. Videos, PDFs and pages under "
+        "50 words are skipped; if the top 10 results are not enough, we continue to results 11-20.",
+        "Each page's text (first ~1,000 words) is turned into a numeric vector by a sentence-embedding model "
+        "(MiniLM), the same method as our study of Stack Exchange answers.",
+        "Similarity is the average cosine similarity between all pairs of the 5 pages: 0 means completely "
+        "different, 1 means identical. The chart shows the average over all questions read that week "
+        "(the vertical axis shows only the range the data uses).",
+        f"Latest run, {d_long(d['latest'])}: {d['n_read']} of {d['n_queries']} questions had 5 readable pages. "
+        "Google results came from SerpAPI until 10/12/26 and from Serper.dev since; part of the October rise "
+        "comes with that switch.",
+    ]
+    li = [f"        <li>{e(t)}</li>" for t in items]
+    li.append(f'        <li>Full method, code and data: <a href="{METHODOLOGY_URL}">methodology</a> · '
+              f'<a href="{DASHBOARD_URL}">all {d["n_queries"]} questions</a>.</li>')
+    return "\n".join(li)
+
 
 def slots_html(distinct, cls=""):
     cells = []
@@ -435,6 +442,17 @@ img {{ display: block; max-width: 100%; }}
 /* ---------- chart panel */
 .panel {{ position: relative; background: var(--void); padding-top: calc(var(--cut) * .6); }}
 .chart-wrap {{ position: relative; }}
+.panel-top {{ padding-top: clamp(8px, 1.4vw, 20px); }}
+.panel-top .title {{ text-shadow: none; padding-bottom: clamp(10px, 1.4vw, 22px); }}
+@media (max-width: 760px) {{
+  .panel-top .title {{ white-space: normal; overflow: visible; font-size: clamp(1.7rem, 8.4vw, 2.6rem); line-height: 1.02; font-stretch: 75%; }}
+}}
+.method {{ margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(239 230 210 / .18); }}
+.method h2 {{ margin: 0 0 .7em; }}
+.method ul {{ margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--bone); }}
+.method li::marker {{ color: var(--marigold); }}
+.method a {{ color: var(--marigold); }}
+.scene-band {{ height: clamp(220px, 22vw, 380px); }}
 .chart {{ display: block; width: 100%; height: auto; }}
 .chart-m {{ display: none; }}
 .chart .grid {{ stroke: rgb(239 230 210 / .09); stroke-width: 1; stroke-dasharray: 2 5; }}
@@ -662,31 +680,27 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 </header>
 
 <main>
-<section class="scene" aria-labelledby="page-title">
-  <picture>
-    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
-    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" fetchpriority="high">
-  </picture>
-  <div class="wrap scene-inner">
-    <h1 class="title" id="page-title" data-fit>{e(TITLE)}</h1>
-    <div class="verdict">
-      <span class="big num" data-resolve aria-hidden="true">{f2(d['sim'])}</span>
-      <p id="verdict-text"><span class="sr">{f2(d['sim'])}. </span>This week Google's top 5 answers to {d['n_read']} everyday questions were <strong>{f2(d['sim'])} alike</strong>, on a scale where 1 means identical: <strong>{d['distinct']:.2f} distinct answers out of 5</strong>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="panel" aria-label="Similarity over time">
+<section class="panel panel-top" aria-labelledby="page-title">
   <div class="wrap">
+    <h1 class="title" id="page-title" data-fit>{e(TITLE)}</h1>
     <figure class="chart-wrap" style="margin:0">
       {chart_svg(d, 1200, 380, "d")}
       {chart_svg(d, 420, 440, "m")}
     </figure>
-    <div class="readout">
-      <span class="change num">Weekly change <b>{change_txt}</b> {e(change_note)}</span>
-      <span class="num">{d['n_read']} of {d['n_queries']} questions read on {d_long(d['latest'])} · week {d['week']} of the record · <a href="{METHODOLOGY_URL}">Methodology</a></span>
+    <div class="method" aria-labelledby="method-h">
+      <h2 id="method-h" class="plate-label">Methodology</h2>
+      <ul>
+{method_html(d)}
+      </ul>
     </div>
   </div>
+</section>
+
+<section class="scene scene-band" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
+    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" loading="lazy">
+  </picture>
 </section>
 
 <section class="crawl-band" aria-labelledby="crawl-h">
@@ -818,8 +832,10 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 
   // one-line title: fit to its column
   const title = document.querySelector('[data-fit]');
+  const narrow = matchMedia('(max-width: 760px)');
   function fit() {{
     title.style.fontSize = '';
+    if (narrow.matches) return;  // phones: the title wraps instead of shrinking
     const cs = getComputedStyle(title);
     const avail = title.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const span = document.createElement('span');
@@ -933,6 +949,6 @@ def as_main_page(page):
 
 if __name__ == "__main__":
     page = render(load())
-    OUT.write_text(page)
-    MAIN_OUT.write_text(as_main_page(page))
+    OUT.write_text(page, encoding="utf-8")
+    MAIN_OUT.write_text(as_main_page(page), encoding="utf-8")
     print(f"wrote {OUT.relative_to(TRACKER.parent)} and {MAIN_OUT.relative_to(TRACKER.parent)}")
