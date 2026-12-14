@@ -4,6 +4,46 @@ Running log of client meetings, newest entry first.
 
 ---
 
+## 2026-12-12 to 2026-12-14 (async — update sent, page notes, call requested)
+
+No call. Mark had been hard to reach since mid-November.
+
+### What I sent (2026-12-12/14)
+- **Update:** tracker 0.77 on 7 Dec, only 77/100 questions readable (fetch problem, fixing);
+  one public page (Concordance) instead of five options; twice-a-week runs ~$1-2/month; custom
+  domain ~$10-15/year optional; paper v0.3 with the Methods fix, clean tables, and the placebo
+  result ("consistent with, not specific to" ChatGPT); proposed headline (b); next steps
+  (placebo on other tests, control group, preprint arXiv/SSRN, journal).
+- **Three questions:** headline wording, co-authorship (Mark first; me second, or his name only),
+  affiliation.
+
+### Mark's reply (2026-12-14)
+"Good work." Seven page notes, all done the same day (commit `95d8321`): chart first under the
+title "Real-Time AI-Driven-Homogenization-Of-Ideas Tracker" (exactly as he wrote it), keep the
+flashing dot, top-right label "WHERE AI IS LEADING - HOMOGENIZATION OF IDEAS", no axis note, no
+Einstein / "distinct voices" / "no data before" labels, MM/DD/YY dates, Methodology bullets under
+the chart. Asked whether to bring in a designer: replied that a designer friend helps me and is
+OK with it, so no one else for now.
+
+On the three paper questions: "Let's discuss the 1-3 points." Offered Tue/Wed 12 pm his time,
+~15 min. Prep: `deliverables/2026-12-14-mark-call-prep.md`.
+
+### Also done
+- Fetch fix (`6907048`): Google results 11-20 for questions short of 5 readable pages, one retry,
+  `fetch_log.csv`. First live run 2026-12-14.
+- Crawl now starts inside the visible box (`5c41248`).
+
+### Action items
+
+| # | Owner | Item | Status |
+|---|-------|------|--------|
+| 1 | Dauren | Page changes from Mark's 7 notes | Done 2026-12-14 |
+| 2 | Dauren | Send Mark phone + desktop screenshots after the 12-14 run | Open |
+| 3 | Both | 15-min call on headline / authorship / affiliation | Waiting for Mark |
+| 4 | Dauren | Placebo check on families 11/13/14 | Open (after go) |
+
+---
+
 ## 2026-11-09 (live call with Mark — held)
 
 Recording: tl;dv transcript "AI Project - update". The 2026-11-08 slot didn't happen (I couldn't
