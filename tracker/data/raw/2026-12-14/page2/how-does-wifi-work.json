@@ -1,0 +1,65 @@
+[
+  {
+    "position": 11,
+    "title": "WIFI and how it works, let's get physical – Networks at ...",
+    "link": "https://itp.nyu.edu/networks/explanations/wifi-how-it-works/",
+    "domain": "itp.nyu.edu",
+    "snippet": "Now that we know that from a protocol standpoint, Wifi is just wireless ethernet, we can skip much about how the router address each device on it's network."
+  },
+  {
+    "position": 12,
+    "title": "Wi-Fi",
+    "link": "https://en.wikipedia.org/wiki/Wi-Fi",
+    "domain": "en.wikipedia.org",
+    "snippet": "Wi-Fi stations communicate by sending each other data packets, blocks of data individually sent and delivered over radio on various channels. As with all radio, ..."
+  },
+  {
+    "position": 13,
+    "title": "How does Wi-Fi wireless Internet work?",
+    "link": "https://www.explainthatstuff.com/wirelessinternet.html",
+    "domain": "www.explainthatstuff.com",
+    "snippet": "Wireless Internet is simply a way of using radio waves to send and receive Internet data instead of radio sounds or TV pictures. But, unlike ..."
+  },
+  {
+    "position": 14,
+    "title": "How Does WiFi Work? - 8 Things You Didn't Know About Wifi",
+    "link": "https://www.iotforall.com/how-does-wifi-work",
+    "domain": "www.iotforall.com",
+    "snippet": "Your laptop/tablet/etc. uses a wireless adapter to translate data into a radio signal and transmit that signal using an antenna. Those radio waves emanate ..."
+  },
+  {
+    "position": 15,
+    "title": "What is WiFi and How Does it Work?",
+    "link": "https://www.virginmedia.com/the-edit/glossary/what-is-wifi",
+    "domain": "www.virginmedia.com",
+    "snippet": "Key Takeaways · WiFi connects your devices wirelessly using radio waves to link devices · It works through your router sending and receiving ..."
+  },
+  {
+    "position": 16,
+    "title": "How Does Wi-Fi Work?",
+    "link": "https://www.scientificamerican.com/article/how-does-wi-fi-work/",
+    "domain": "www.scientificamerican.com",
+    "snippet": "WiFi works off of the same principal as other wireless devices - it uses radio frequencies to send signals between devices. The radio ..."
+  },
+  {
+    "position": 17,
+    "title": "What Is Wi-Fi and How Does It Work?",
+    "link": "https://www.datto.com/blog/what-is-wi-fi-and-how-does-it-work/",
+    "domain": "www.datto.com",
+    "snippet": "The Wi-Fi router shoots a wireless signal via radio waves to a card or an adapter in your computer, phone, or other devices to establish two-way ..."
+  },
+  {
+    "position": 19,
+    "title": "Tier 1: How Does Wi-Fi Work? – Iowa 8th grade Science Bundles",
+    "link": "https://pressbooks.uiowa.edu/8thgradescience/chapter/tier-1-how-does-wifi-work/",
+    "domain": "pressbooks.uiowa.edu",
+    "snippet": "Wi-Fi networks operate using radio waves with frequencies in the range of 2.4 – 5 GHz (gigahertz), landing somewhere between cell phone and microwave signals on ..."
+  },
+  {
+    "position": 20,
+    "title": "What is WiFi? And How Does it Work? A Simple Explanation for Beginners",
+    "link": "https://medium.com/@AlexanderObregon/what-is-wifi-and-how-does-it-work-a-simple-explanation-for-beginners-2e2cf7c16645",
+    "domain": "medium.com",
+    "snippet": "WiFi networks use radio waves to transmit information across a network. Similar to the way a radio receives sound through the airwaves, WiFi- ..."
+  }
+]

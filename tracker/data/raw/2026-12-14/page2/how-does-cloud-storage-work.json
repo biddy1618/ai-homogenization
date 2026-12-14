@@ -1,0 +1,51 @@
+[
+  {
+    "position": 11,
+    "title": "What is Cloud Storage and How Does it Work?",
+    "link": "https://www.dropbox.com/resources/what-is-cloud-storage",
+    "domain": "www.dropbox.com",
+    "snippet": "Cloud storage is a way to store, manage, and access your files over the internet. Instead of relying on a physical hard drive or USB drive, your ..."
+  },
+  {
+    "position": 12,
+    "title": "Cloud storage",
+    "link": "https://en.wikipedia.org/wiki/Cloud_storage",
+    "domain": "en.wikipedia.org",
+    "snippet": "Cloud storage is a model of computer data storage in which data, said to be on \"the cloud\", is stored remotely in logical pools and is accessible to users ..."
+  },
+  {
+    "position": 14,
+    "title": "How Cloud Storage Works",
+    "link": "https://computer.howstuffworks.com/cloud-computing/cloud-storage.htm",
+    "domain": "computer.howstuffworks.com",
+    "snippet": "Cloud storage involves storing data on multiple virtual servers that are generally hosted by third parties. Learn more about how cloud ..."
+  },
+  {
+    "position": 16,
+    "title": "Cloud Storage",
+    "link": "https://cloud.google.com/storage",
+    "domain": "cloud.google.com",
+    "snippet": "Cloud Storage is a managed service for storing unstructured data. Store any amount of data and retrieve it as often as you like."
+  },
+  {
+    "position": 17,
+    "title": "What is cloud storage, and how does it actually work behind the scenes?",
+    "link": "https://www.quora.com/What-is-cloud-storage-and-how-does-it-actually-work-behind-the-scenes",
+    "domain": "www.quora.com",
+    "snippet": "What is cloud storage, and how does it actually work behind the scenes?"
+  },
+  {
+    "position": 18,
+    "title": "What is Cloud Storage?",
+    "link": "https://www.geeksforgeeks.org/devops/storage-systems-in-cloud/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "It allows you to store files (like documents, images, videos, backups, and more) on remote servers that are managed by cloud service providers."
+  },
+  {
+    "position": 20,
+    "title": "What is 'the cloud' and do I need it? | Cyber safety tips - Be Connected",
+    "link": "https://beconnected.esafety.gov.au/topic-library/articles-and-tips/what-is-the-cloud-and-do-i-need-it",
+    "domain": "beconnected.esafety.gov.au",
+    "snippet": "Somewhere you can create or store back-up copies of things like word documents, spreadsheets, photos and videos. Think of it like the external ..."
+  }
+]

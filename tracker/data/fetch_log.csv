@@ -1,0 +1,795 @@
+date,query,page,position,domain,reason,words
+2026-12-14,are electric cars better for the environment,1,1,www.epa.gov,ok,1000
+2026-12-14,are electric cars better for the environment,1,2,climate.mit.edu,failed,0
+2026-12-14,are electric cars better for the environment,1,3,www.reddit.com,short,41
+2026-12-14,are electric cars better for the environment,1,4,iee.ucsb.edu,failed,0
+2026-12-14,are electric cars better for the environment,1,6,earthjustice.org,ok,984
+2026-12-14,are electric cars better for the environment,1,7,www.statkraft.com,ok,200
+2026-12-14,are electric cars better for the environment,1,8,podenergy.com,ok,1000
+2026-12-14,are electric cars better for the environment,2,11,www.suttonford.com,ok,832
+2026-12-14,how are capital gains taxed,1,1,www.irs.gov,failed,0
+2026-12-14,how are capital gains taxed,1,2,taxpolicycenter.org,ok,764
+2026-12-14,how are capital gains taxed,1,3,investor.vanguard.com,failed,0
+2026-12-14,how are capital gains taxed,1,4,www.schwab.com,failed,0
+2026-12-14,how are capital gains taxed,1,5,www.fidelity.com,failed,0
+2026-12-14,how are capital gains taxed,1,6,turbotax.intuit.com,ok,1000
+2026-12-14,how are capital gains taxed,1,7,taxfoundation.org,ok,648
+2026-12-14,how are capital gains taxed,1,8,www.nerdwallet.com,ok,1000
+2026-12-14,how are capital gains taxed,1,9,www.investopedia.com,ok,1000
+2026-12-14,how do antibiotics work,1,1,my.clevelandclinic.org,ok,1000
+2026-12-14,how do antibiotics work,1,3,www.healthline.com,ok,1000
+2026-12-14,how do antibiotics work,1,4,www.reactgroup.org,ok,396
+2026-12-14,how do antibiotics work,1,5,www.caymanchem.com,empty,0
+2026-12-14,how do antibiotics work,1,6,medlineplus.gov,failed,0
+2026-12-14,how do antibiotics work,1,7,www.cdc.gov,ok,611
+2026-12-14,how do antibiotics work,1,8,www.unitypoint.org,ok,976
+2026-12-14,how do black holes form,1,1,science.nasa.gov,ok,790
+2026-12-14,how do black holes form,1,3,news.uchicago.edu,failed,0
+2026-12-14,how do black holes form,1,4,www.stsci.edu,failed,0
+2026-12-14,how do black holes form,1,5,en.wikipedia.org,ok,1000
+2026-12-14,how do black holes form,1,6,medium.com,ok,270
+2026-12-14,how do black holes form,1,7,www.esa.int,short,13
+2026-12-14,how do black holes form,1,9,www.reddit.com,ok,57
+2026-12-14,how do black holes form,2,12,www.astronomy.com,ok,335
+2026-12-14,how do credit cards work,1,1,www.visa.com,short,15
+2026-12-14,how do credit cards work,1,2,www.navyfederal.org,short,9
+2026-12-14,how do credit cards work,1,3,www.reddit.com,ok,119
+2026-12-14,how do credit cards work,1,4,www.investopedia.com,ok,1000
+2026-12-14,how do credit cards work,1,5,www.reddit.com,ok,219
+2026-12-14,how do credit cards work,1,6,www.quora.com,short,11
+2026-12-14,how do credit cards work,1,7,www.quora.com,short,11
+2026-12-14,how do credit cards work,1,9,www.usbank.com,failed,0
+2026-12-14,how do credit cards work,1,10,en.wikipedia.org,ok,1000
+2026-12-14,how do credit cards work,2,11,www.capitalone.com,failed,0
+2026-12-14,how do credit cards work,2,12,www.citizensadvice.org.uk,ok,429
+2026-12-14,how do hurricanes form,1,1,oceanservice.noaa.gov,failed,0
+2026-12-14,how do hurricanes form,1,2,spaceplace.nasa.gov,ok,609
+2026-12-14,how do hurricanes form,1,3,scied.ucar.edu,failed,0
+2026-12-14,how do hurricanes form,1,5,www.ncanchor.org,ok,845
+2026-12-14,how do hurricanes form,1,6,kids.nationalgeographic.com,ok,1000
+2026-12-14,how do hurricanes form,1,7,www.britannica.com,ok,1000
+2026-12-14,how do hurricanes form,1,8,tempest.earth,ok,552
+2026-12-14,how do index funds work,1,1,www.fidelity.com,failed,0
+2026-12-14,how do index funds work,1,2,www.reddit.com,ok,113
+2026-12-14,how do index funds work,1,3,investor.vanguard.com,failed,0
+2026-12-14,how do index funds work,1,4,www.investor.gov,failed,0
+2026-12-14,how do index funds work,1,6,www.navyfederal.org,short,11
+2026-12-14,how do index funds work,1,7,www.newyorklife.com,ok,1000
+2026-12-14,how do index funds work,1,8,www.investopedia.com,ok,1000
+2026-12-14,how do index funds work,2,12,www.chase.com,failed,0
+2026-12-14,how do index funds work,2,13,en.wikipedia.org,ok,1000
+2026-12-14,how do index funds work,2,15,www.nerdwallet.com,ok,1000
+2026-12-14,how do rainbows form,1,1,www.nesdis.noaa.gov,failed,0
+2026-12-14,how do rainbows form,1,2,www.weather.gov,ok,1000
+2026-12-14,how do rainbows form,1,4,www.rmets.org,ok,425
+2026-12-14,how do rainbows form,1,5,global.canon,ok,691
+2026-12-14,how do rainbows form,1,6,en.wikipedia.org,ok,1000
+2026-12-14,how do rainbows form,1,7,scied.ucar.edu,failed,0
+2026-12-14,how do rainbows form,2,12,www.reddit.com,short,34
+2026-12-14,how do rainbows form,2,13,www.bbc.co.uk,ok,1000
+2026-12-14,how do search engines rank pages,1,1,developers.google.com,short,22
+2026-12-14,how do search engines rank pages,1,2,www.google.com,ok,1000
+2026-12-14,how do search engines rank pages,1,3,www.searchenginejournal.com,ok,1000
+2026-12-14,how do search engines rank pages,1,4,www.spyfu.com,ok,1000
+2026-12-14,how do search engines rank pages,1,5,www.realestatewebmasters.com,short,18
+2026-12-14,how do search engines rank pages,1,6,www.rankwatch.com,ok,1000
+2026-12-14,how do search engines rank pages,1,7,moz.com,ok,1000
+2026-12-14,how do solid state drives work,1,1,en.wikipedia.org,ok,1000
+2026-12-14,how do solid state drives work,1,2,www.reddit.com,ok,57
+2026-12-14,how do solid state drives work,1,3,computer.howstuffworks.com,empty,0
+2026-12-14,how do solid state drives work,1,5,www.hp.com,ok,1000
+2026-12-14,how do solid state drives work,1,6,www.lenovo.com,ok,66
+2026-12-14,how do solid state drives work,1,8,www.extremetech.com,ok,1000
+2026-12-14,how do student loans work,1,1,studentaid.gov,failed,0
+2026-12-14,how do student loans work,1,2,www.fidelity.com,failed,0
+2026-12-14,how do student loans work,1,3,schoolhouseconnection.org,ok,1000
+2026-12-14,how do student loans work,1,4,www.reddit.com,ok,132
+2026-12-14,how do student loans work,1,5,www.reddit.com,ok,145
+2026-12-14,how do student loans work,1,6,www.bucknell.edu,failed,0
+2026-12-14,how do student loans work,1,7,www.experian.com,failed,0
+2026-12-14,how do student loans work,1,8,www.savingforcollege.com,ok,1000
+2026-12-14,how do student loans work,1,9,www.salliemae.com,failed,0
+2026-12-14,how do student loans work,1,10,www.northwesternmutual.com,ok,1000
+2026-12-14,how do tides work,1,1,www.nesdis.noaa.gov,failed,0
+2026-12-14,how do tides work,1,2,education.nationalgeographic.org,ok,1000
+2026-12-14,how do tides work,1,3,www.reddit.com,short,35
+2026-12-14,how do tides work,1,5,science.nasa.gov,ok,1000
+2026-12-14,how do tides work,1,7,en.wikipedia.org,ok,1000
+2026-12-14,how do tides work,1,8,oceanservice.noaa.gov,failed,0
+2026-12-14,how do tides work,2,11,science.nasa.gov,ok,436
+2026-12-14,how do tides work,2,13,www.facebook.com,empty,0
+2026-12-14,how do tides work,2,14,www.bbc.co.uk,ok,554
+2026-12-14,how do vaccines work,1,1,www.who.int,ok,1000
+2026-12-14,how do vaccines work,1,2,www.cdc.gov,ok,1000
+2026-12-14,how do vaccines work,1,4,publichealth.jhu.edu,failed,0
+2026-12-14,how do vaccines work,1,5,www.pfizerforall.com,ok,1000
+2026-12-14,how do vaccines work,1,6,my.clevelandclinic.org,ok,1000
+2026-12-14,how do vaccines work,1,7,www.aap.org,ok,288
+2026-12-14,how do you file for bankruptcy,1,1,www.uscourts.gov,ok,388
+2026-12-14,how do you file for bankruptcy,1,2,selfhelp.courts.ca.gov,failed,0
+2026-12-14,how do you file for bankruptcy,1,3,www.reddit.com,ok,89
+2026-12-14,how do you file for bankruptcy,1,4,www.reddit.com,ok,128
+2026-12-14,how do you file for bankruptcy,1,5,www.avvo.com,ok,965
+2026-12-14,how do you file for bankruptcy,1,6,www.experian.com,failed,0
+2026-12-14,how do you file for bankruptcy,1,7,www.peoples-law.org,ok,830
+2026-12-14,how does a blockchain work,1,1,www.investopedia.com,ok,1000
+2026-12-14,how does a blockchain work,1,2,www.ibm.com,ok,1000
+2026-12-14,how does a blockchain work,1,3,online.stanford.edu,failed,0
+2026-12-14,how does a blockchain work,1,4,www.cloudflare.com,ok,1000
+2026-12-14,how does a blockchain work,1,6,en.wikipedia.org,ok,1000
+2026-12-14,how does a blockchain work,1,7,www.khanacademy.org,empty,0
+2026-12-14,how does a blockchain work,1,8,aws.amazon.com,empty,0
+2026-12-14,how does a blockchain work,2,11,www.reddit.com,ok,76
+2026-12-14,how does a class action lawsuit work,1,1,www.law.uw.edu,failed,0
+2026-12-14,how does a class action lawsuit work,1,2,bencrump.com,ok,841
+2026-12-14,how does a class action lawsuit work,1,3,www.congress.gov,ok,1000
+2026-12-14,how does a class action lawsuit work,1,5,www.hbsslaw.com,failed,0
+2026-12-14,how does a class action lawsuit work,1,7,en.wikipedia.org,ok,1000
+2026-12-14,how does a class action lawsuit work,1,8,hls.harvard.edu,failed,0
+2026-12-14,how does a class action lawsuit work,1,9,www.classaction.org,ok,1000
+2026-12-14,how does a class action lawsuit work,2,13,www.mcnicholaslaw.com,ok,948
+2026-12-14,how does a computer virus spread,1,1,www.avast.com,ok,1000
+2026-12-14,how does a computer virus spread,1,2,www.fortinet.com,ok,1000
+2026-12-14,how does a computer virus spread,1,3,www.cisa.gov,failed,0
+2026-12-14,how does a computer virus spread,1,5,www.reddit.com,short,48
+2026-12-14,how does a computer virus spread,1,6,us.norton.com,ok,1000
+2026-12-14,how does a computer virus spread,1,7,support.microsoft.com,ok,1000
+2026-12-14,how does a computer virus spread,1,8,askfilo.com,ok,722
+2026-12-14,how does a credit freeze work,1,1,consumer.ftc.gov,short,6
+2026-12-14,how does a credit freeze work,1,2,www.reddit.com,ok,119
+2026-12-14,how does a credit freeze work,1,3,www.quora.com,short,11
+2026-12-14,how does a credit freeze work,1,4,www.quora.com,short,11
+2026-12-14,how does a credit freeze work,1,5,www.consumerfinance.gov,ok,636
+2026-12-14,how does a credit freeze work,1,6,www.equifax.com,failed,0
+2026-12-14,how does a credit freeze work,1,7,www.usa.gov,ok,244
+2026-12-14,how does a credit freeze work,1,8,www.citi.com,failed,0
+2026-12-14,how does a credit freeze work,1,9,www.experian.com,failed,0
+2026-12-14,how does a credit freeze work,1,10,finances.extension.wisc.edu,failed,0
+2026-12-14,how does a credit freeze work,2,12,www.signalfinancialfcu.org,ok,940
+2026-12-14,how does a credit freeze work,2,14,www.investopedia.com,ok,949
+2026-12-14,how does a home equity loan work,1,1,www.usbank.com,failed,0
+2026-12-14,how does a home equity loan work,1,2,ndbf.nebraska.gov,failed,0
+2026-12-14,how does a home equity loan work,1,3,www.bankofamerica.com,failed,0
+2026-12-14,how does a home equity loan work,1,4,consumer.ftc.gov,short,10
+2026-12-14,how does a home equity loan work,1,6,www.consumerfinance.gov,ok,331
+2026-12-14,how does a home equity loan work,1,7,www.equifax.com,failed,0
+2026-12-14,how does a home equity loan work,1,8,www.freedommortgage.com,ok,1000
+2026-12-14,how does a home equity loan work,2,11,www.nerdwallet.com,ok,1000
+2026-12-14,how does a home equity loan work,2,14,www.investopedia.com,ok,1000
+2026-12-14,how does a home equity loan work,2,15,www.firststate.bank,failed,0
+2026-12-14,how does a home equity loan work,2,16,www.caccu.org,ok,961
+2026-12-14,how does a non-compete agreement work,1,1,legal.thomsonreuters.com,ok,1000
+2026-12-14,how does a non-compete agreement work,1,2,www.reddit.com,ok,80
+2026-12-14,how does a non-compete agreement work,1,3,www.reddit.com,ok,63
+2026-12-14,how does a non-compete agreement work,1,4,www.quora.com,short,11
+2026-12-14,how does a non-compete agreement work,1,5,www.law.cornell.edu,failed,0
+2026-12-14,how does a non-compete agreement work,1,6,www.nelp.org,ok,1000
+2026-12-14,how does a non-compete agreement work,1,7,www.investopedia.com,ok,1000
+2026-12-14,how does a prenuptial agreement work,1,1,www.actec.org,ok,833
+2026-12-14,how does a prenuptial agreement work,1,2,www.metlife.com,ok,1000
+2026-12-14,how does a prenuptial agreement work,1,3,www.fidelity.com,failed,0
+2026-12-14,how does a prenuptial agreement work,1,4,www.nolo.com,ok,1000
+2026-12-14,how does a prenuptial agreement work,1,6,www.nycbar.org,ok,981
+2026-12-14,how does a prenuptial agreement work,1,7,en.wikipedia.org,ok,1000
+2026-12-14,how does alcohol affect the liver,1,1,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,how does alcohol affect the liver,1,2,www.nm.org,ok,1000
+2026-12-14,how does alcohol affect the liver,1,3,www.mayoclinichealthsystem.org,ok,1000
+2026-12-14,how does alcohol affect the liver,1,5,www.nhs.uk,failed,0
+2026-12-14,how does alcohol affect the liver,1,6,my.clevelandclinic.org,ok,1000
+2026-12-14,how does alcohol affect the liver,1,7,www2.hse.ie,ok,562
+2026-12-14,how does alcohol affect the liver,1,8,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,how does alcohol affect the liver,1,9,www.hopkinsmedicine.org,ok,1000
+2026-12-14,how does antibiotic resistance develop,1,1,www.ncbi.nlm.nih.gov,short,18
+2026-12-14,how does antibiotic resistance develop,1,2,www.cdc.gov,ok,1000
+2026-12-14,how does antibiotic resistance develop,1,3,my.clevelandclinic.org,ok,1000
+2026-12-14,how does antibiotic resistance develop,1,4,www.amr.gov.au,ok,349
+2026-12-14,how does antibiotic resistance develop,1,5,www.bcm.edu,failed,0
+2026-12-14,how does antibiotic resistance develop,1,6,www.who.int,ok,1000
+2026-12-14,how does antibiotic resistance develop,1,7,health.mo.gov,ok,612
+2026-12-14,how does caffeine affect the body,1,1,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,how does caffeine affect the body,1,2,www.betterhealth.vic.gov.au,ok,1000
+2026-12-14,how does caffeine affect the body,1,3,www.healthline.com,ok,911
+2026-12-14,how does caffeine affect the body,1,5,patients.ama-assn.org,ok,1000
+2026-12-14,how does caffeine affect the body,1,6,www.visiblebody.com,ok,1000
+2026-12-14,how does caffeine affect the body,1,7,medlineplus.gov,failed,0
+2026-12-14,how does caffeine affect the body,1,8,www.webmd.com,ok,878
+2026-12-14,how does child custody work,1,1,selfhelp.courts.ca.gov,failed,0
+2026-12-14,how does child custody work,1,2,www.nycourts.gov,failed,0
+2026-12-14,how does child custody work,1,3,www.dfps.texas.gov,failed,0
+2026-12-14,how does child custody work,1,4,www.masslegalhelp.org,ok,1000
+2026-12-14,how does child custody work,1,5,michiganlegalhelp.org,ok,1000
+2026-12-14,how does child custody work,1,6,texaslawhelp.org,ok,845
+2026-12-14,how does child custody work,1,7,pasafelaw.org,ok,829
+2026-12-14,how does child custody work,1,8,www.ncbar.gov,failed,0
+2026-12-14,how does child custody work,1,9,www.metlife.com,ok,964
+2026-12-14,how does cloud storage work,1,1,cloud.google.com,short,22
+2026-12-14,how does cloud storage work,1,2,www.ibm.com,ok,1000
+2026-12-14,how does cloud storage work,1,4,www.quora.com,short,11
+2026-12-14,how does cloud storage work,1,5,www.reddit.com,ok,62
+2026-12-14,how does cloud storage work,1,6,www.reddit.com,short,43
+2026-12-14,how does cloud storage work,1,7,aws.amazon.com,empty,0
+2026-12-14,how does cloud storage work,1,8,www.dropbox.com,ok,1000
+2026-12-14,how does cloud storage work,1,10,en.wikipedia.org,ok,1000
+2026-12-14,how does cloud storage work,2,14,computer.howstuffworks.com,empty,0
+2026-12-14,how does cloud storage work,2,16,cloud.google.com,short,22
+2026-12-14,how does cloud storage work,2,18,www.geeksforgeeks.org,ok,1000
+2026-12-14,how does compound interest work,1,1,www.consumerfinance.gov,ok,248
+2026-12-14,how does compound interest work,1,2,www.fidelity.com,failed,0
+2026-12-14,how does compound interest work,1,3,www.investor.gov,failed,0
+2026-12-14,how does compound interest work,1,4,www.stlouisfed.org,ok,1000
+2026-12-14,how does compound interest work,1,5,harvardfcu.org,ok,1000
+2026-12-14,how does compound interest work,1,6,www.investopedia.com,ok,1000
+2026-12-14,how does compound interest work,2,12,www.securian.com,ok,917
+2026-12-14,how does copyright protect creators,1,1,www.copyright.gov,ok,1000
+2026-12-14,how does copyright protect creators,1,2,internationaloffice.berkeley.edu,failed,0
+2026-12-14,how does copyright protect creators,1,3,www.wipo.int,ok,1000
+2026-12-14,how does copyright protect creators,1,4,www.ipoi.gov.ie,ok,692
+2026-12-14,how does copyright protect creators,1,5,www.uspto.gov,ok,1000
+2026-12-14,how does copyright protect creators,1,6,practus.com,ok,964
+2026-12-14,how does dna replication work,1,1,www.genome.gov,ok,264
+2026-12-14,how does dna replication work,1,3,www.nature.com,ok,1000
+2026-12-14,how does dna replication work,1,4,www.khanacademy.org,empty,0
+2026-12-14,how does dna replication work,1,5,www.ncbi.nlm.nih.gov,short,18
+2026-12-14,how does dna replication work,1,7,en.wikipedia.org,ok,1000
+2026-12-14,how does dna replication work,1,8,teachmephysiology.com,ok,1000
+2026-12-14,how does dna replication work,1,10,www.yourgenome.org,ok,688
+2026-12-14,how does end-to-end encryption work,1,1,www.preveil.com,ok,1000
+2026-12-14,how does end-to-end encryption work,1,2,www.ibm.com,ok,1000
+2026-12-14,how does end-to-end encryption work,1,3,www.reddit.com,short,28
+2026-12-14,how does end-to-end encryption work,1,4,proton.me,ok,858
+2026-12-14,how does end-to-end encryption work,1,5,en.wikipedia.org,ok,1000
+2026-12-14,how does end-to-end encryption work,1,7,www.cloudflare.com,ok,1000
+2026-12-14,how does evolution by natural selection work,1,1,www.nhm.ac.uk,failed,0
+2026-12-14,how does evolution by natural selection work,1,2,evolution.berkeley.edu,failed,0
+2026-12-14,how does evolution by natural selection work,1,3,en.wikipedia.org,ok,1000
+2026-12-14,how does evolution by natural selection work,1,4,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,how does evolution by natural selection work,1,5,www.reddit.com,short,39
+2026-12-14,how does evolution by natural selection work,1,6,www.khanacademy.org,empty,0
+2026-12-14,how does evolution by natural selection work,1,8,education.nationalgeographic.org,ok,1000
+2026-12-14,how does evolution by natural selection work,1,9,www.livescience.com,short,22
+2026-12-14,how does evolution by natural selection work,1,10,manoa.hawaii.edu,failed,0
+2026-12-14,how does evolution by natural selection work,2,12,sites.lsa.umich.edu,failed,0
+2026-12-14,how does evolution by natural selection work,2,13,www.bbc.co.uk,ok,631
+2026-12-14,how does evolution by natural selection work,2,14,link.springer.com,short,35
+2026-12-14,how does evolution by natural selection work,2,16,www.pearson.com,short,21
+2026-12-14,how does evolution by natural selection work,2,17,www.dummies.com,ok,1000
+2026-12-14,how does evolution by natural selection work,2,18,www.nature.com,ok,1000
+2026-12-14,how does facial recognition work,1,1,www.csis.org,short,9
+2026-12-14,how does facial recognition work,1,2,www.innovatrics.com,ok,1000
+2026-12-14,how does facial recognition work,1,3,en.wikipedia.org,ok,1000
+2026-12-14,how does facial recognition work,1,4,www.envistaforensics.com,ok,1000
+2026-12-14,how does facial recognition work,1,6,www.ajl.org,ok,1000
+2026-12-14,how does facial recognition work,1,7,azure.microsoft.com,short,42
+2026-12-14,how does facial recognition work,1,8,www.dhs.gov,failed,0
+2026-12-14,how does facial recognition work,2,12,www.geeksforgeeks.org,ok,1000
+2026-12-14,how does gps work,1,1,spaceplace.nasa.gov,ok,548
+2026-12-14,how does gps work,1,2,www.faa.gov,ok,384
+2026-12-14,how does gps work,1,3,novatel.com,ok,1000
+2026-12-14,how does gps work,1,4,en.wikipedia.org,ok,1000
+2026-12-14,how does gps work,1,5,www.geotab.com,ok,1000
+2026-12-14,how does inflation affect your savings,1,1,www.investopedia.com,ok,1000
+2026-12-14,how does inflation affect your savings,1,2,www.pnc.com,failed,0
+2026-12-14,how does inflation affect your savings,1,3,www.westernsouthern.com,ok,1000
+2026-12-14,how does inflation affect your savings,1,4,www.moneyhelper.org.uk,failed,0
+2026-12-14,how does inflation affect your savings,1,5,www.usbank.com,failed,0
+2026-12-14,how does inflation affect your savings,1,6,www.reddit.com,short,30
+2026-12-14,how does inflation affect your savings,1,7,www.reddit.com,short,40
+2026-12-14,how does inflation affect your savings,1,8,www.quora.com,short,11
+2026-12-14,how does inflation affect your savings,1,9,finred.usalearning.gov,empty,0
+2026-12-14,how does inflation affect your savings,1,10,www.transcendcu.com,ok,959
+2026-12-14,how does inflation affect your savings,2,12,www.five-starbank.com,ok,641
+2026-12-14,how does inflation affect your savings,2,13,www.ccpc.ie,ok,466
+2026-12-14,how does nuclear fusion work,1,1,www.iaea.org,ok,1000
+2026-12-14,how does nuclear fusion work,1,2,www.energy.gov,failed,0
+2026-12-14,how does nuclear fusion work,1,3,www.reddit.com,ok,89
+2026-12-14,how does nuclear fusion work,1,5,www.shinefusion.com,short,9
+2026-12-14,how does nuclear fusion work,1,6,www.iter.org,ok,1000
+2026-12-14,how does nuclear fusion work,1,7,world-nuclear.org,ok,1000
+2026-12-14,how does nuclear fusion work,1,8,en.wikipedia.org,ok,1000
+2026-12-14,how does photosynthesis work,1,1,education.nationalgeographic.org,ok,1000
+2026-12-14,how does photosynthesis work,1,2,pmc.ncbi.nlm.nih.gov,ok,1000
+2026-12-14,how does photosynthesis work,1,3,www.monash.edu,failed,0
+2026-12-14,how does photosynthesis work,1,4,en.wikipedia.org,ok,1000
+2026-12-14,how does photosynthesis work,1,6,www.snexplores.org,ok,1000
+2026-12-14,how does photosynthesis work,1,7,www.britannica.com,ok,1000
+2026-12-14,how does refinancing a mortgage work,1,1,www.fidelity.com,failed,0
+2026-12-14,how does refinancing a mortgage work,1,2,www.rocketmortgage.com,ok,1000
+2026-12-14,how does refinancing a mortgage work,1,3,www.reddit.com,ok,130
+2026-12-14,how does refinancing a mortgage work,1,4,www.bankrate.com,ok,1000
+2026-12-14,how does refinancing a mortgage work,1,6,www.pnc.com,failed,0
+2026-12-14,how does refinancing a mortgage work,2,13,dfi.wa.gov,failed,0
+2026-12-14,how does refinancing a mortgage work,2,14,www.chase.com,failed,0
+2026-12-14,how does refinancing a mortgage work,2,15,www.freedommortgage.com,ok,1000
+2026-12-14,how does refinancing a mortgage work,2,16,www.britannica.com,empty,0
+2026-12-14,how does refinancing a mortgage work,2,17,www.federalreserve.gov,ok,1000
+2026-12-14,how does small claims court work,1,1,www.ncsc.org,ok,239
+2026-12-14,how does small claims court work,1,2,self-help.kscourts.gov,failed,0
+2026-12-14,how does small claims court work,1,3,selfhelp.courts.ca.gov,failed,0
+2026-12-14,how does small claims court work,1,4,www.facebook.com,empty,0
+2026-12-14,how does small claims court work,1,5,ksbar.org,ok,211
+2026-12-14,how does small claims court work,1,6,guides.sll.texas.gov,failed,0
+2026-12-14,how does small claims court work,1,7,michiganlegalhelp.org,ok,534
+2026-12-14,how does small claims court work,2,11,legalaidnyc.org,short,19
+2026-12-14,how does small claims court work,2,13,www.illinoislegalaid.org,ok,1000
+2026-12-14,how does small claims court work,2,14,www.reddit.com,ok,93
+2026-12-14,how does social security work,1,1,www.ssa.gov,pdf,0
+2026-12-14,how does social security work,1,2,investor.vanguard.com,failed,0
+2026-12-14,how does social security work,1,3,www.thrivent.com,ok,1000
+2026-12-14,how does social security work,1,4,www.ssa.gov,ok,733
+2026-12-14,how does social security work,1,5,www.pgpf.org,short,26
+2026-12-14,how does social security work,1,6,www.reddit.com,ok,292
+2026-12-14,how does social security work,1,7,en.wikipedia.org,ok,1000
+2026-12-14,how does social security work,1,8,www.citizensbank.com,ok,1000
+2026-12-14,how does the immune system fight infection,1,1,www.ncbi.nlm.nih.gov,short,18
+2026-12-14,how does the immune system fight infection,1,2,www.betterhealth.vic.gov.au,ok,1000
+2026-12-14,how does the immune system fight infection,1,3,my.clevelandclinic.org,ok,1000
+2026-12-14,how does the immune system fight infection,1,4,learn.hms.harvard.edu,failed,0
+2026-12-14,how does the immune system fight infection,1,5,www.biomerieux.com,ok,772
+2026-12-14,how does the immune system fight infection,1,7,medlineplus.gov,failed,0
+2026-12-14,how does the immune system fight infection,1,8,www.cancerresearch.org,ok,1000
+2026-12-14,how does the immune system fight infection,1,9,www.hopkinsmedicine.org,ok,848
+2026-12-14,how does the probate process work,1,1,www.saul.com,ok,1000
+2026-12-14,how does the probate process work,1,2,guides.sll.texas.gov,failed,0
+2026-12-14,how does the probate process work,1,3,www.fidelity.com,failed,0
+2026-12-14,how does the probate process work,1,4,www.investopedia.com,ok,1000
+2026-12-14,how does the probate process work,1,6,burch-law.com,ok,1000
+2026-12-14,how does the probate process work,1,7,www.metlife.com,ok,1000
+2026-12-14,how does the probate process work,1,8,www.floridabar.org,ok,1000
+2026-12-14,how does two factor authentication work,1,1,www.microsoft.com,short,29
+2026-12-14,how does two factor authentication work,1,2,en.wikipedia.org,ok,1000
+2026-12-14,how does two factor authentication work,1,4,consumer.ftc.gov,short,8
+2026-12-14,how does two factor authentication work,1,5,www.fortinet.com,ok,1000
+2026-12-14,how does two factor authentication work,1,6,www.geeksforgeeks.org,ok,1000
+2026-12-14,how does two factor authentication work,1,7,www.uschamber.com,ok,1000
+2026-12-14,how does two factor authentication work,1,9,www.ibm.com,ok,1000
+2026-12-14,how does wifi work,1,1,www.britannica.com,ok,642
+2026-12-14,how does wifi work,1,2,support.linksys.com,ok,1000
+2026-12-14,how does wifi work,1,4,www.reddit.com,short,25
+2026-12-14,how does wifi work,1,5,www.alliedtelesis.com,empty,0
+2026-12-14,how does wifi work,1,6,www.verizon.com,ok,1000
+2026-12-14,how does wifi work,1,7,www.xfinity.com,ok,817
+2026-12-14,how does wifi work,1,8,computer.howstuffworks.com,empty,0
+2026-12-14,how does wifi work,2,11,itp.nyu.edu,failed,0
+2026-12-14,how does wifi work,2,12,en.wikipedia.org,ok,1000
+2026-12-14,how much protein do you need per day,1,1,www.mayoclinichealthsystem.org,ok,1000
+2026-12-14,how much protein do you need per day,1,2,examine.com,ok,1000
+2026-12-14,how much protein do you need per day,1,3,www.mdanderson.org,ok,1000
+2026-12-14,how much protein do you need per day,1,4,www.heart.org,ok,543
+2026-12-14,how much protein do you need per day,1,5,www.harvardhealth.org,ok,1000
+2026-12-14,how much sleep do adults need,1,1,pmc.ncbi.nlm.nih.gov,ok,1000
+2026-12-14,how much sleep do adults need,1,2,www.mayoclinic.org,ok,702
+2026-12-14,how much sleep do adults need,1,3,www.cdc.gov,ok,607
+2026-12-14,how much sleep do adults need,1,4,www.thensf.org,ok,567
+2026-12-14,how much sleep do adults need,1,5,www.sleepfoundation.org,ok,1000
+2026-12-14,how much water should you drink a day,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,how much water should you drink a day,1,2,www.webmd.com,ok,1000
+2026-12-14,how much water should you drink a day,1,3,www.gigacalculator.com,ok,1000
+2026-12-14,how much water should you drink a day,1,4,health.clevelandclinic.org,ok,1000
+2026-12-14,how much water should you drink a day,1,5,www.eatingwell.com,ok,1000
+2026-12-14,how to build an emergency fund,1,1,www.consumerfinance.gov,ok,1000
+2026-12-14,how to build an emergency fund,1,2,investor.vanguard.com,failed,0
+2026-12-14,how to build an emergency fund,1,3,advisor.morganstanley.com,empty,0
+2026-12-14,how to build an emergency fund,1,4,www.hvcu.org,empty,0
+2026-12-14,how to build an emergency fund,1,5,www.investopedia.com,ok,1000
+2026-12-14,how to build an emergency fund,1,6,www.reddit.com,ok,233
+2026-12-14,how to build an emergency fund,1,8,www.securian.com,ok,1000
+2026-12-14,how to build an emergency fund,1,9,www.bankwithunited.com,ok,1000
+2026-12-14,how to lower blood pressure naturally,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,how to lower blood pressure naturally,1,2,www.nm.org,ok,1000
+2026-12-14,how to lower blood pressure naturally,1,3,healthcare.utah.edu,failed,0
+2026-12-14,how to lower blood pressure naturally,1,4,medlineplus.gov,failed,0
+2026-12-14,how to lower blood pressure naturally,1,5,www.ncoa.org,ok,1000
+2026-12-14,how to lower blood pressure naturally,1,6,www.torrancememorial.org,empty,0
+2026-12-14,how to lower blood pressure naturally,1,8,mycardiologist.net,ok,1000
+2026-12-14,how to lower blood pressure naturally,1,9,www.bhf.org.uk,short,12
+2026-12-14,how to lower blood pressure naturally,1,10,www.hopkinsmedicine.org,ok,380
+2026-12-14,how to treat a sprained ankle,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,how to treat a sprained ankle,1,2,www.hss.edu,failed,0
+2026-12-14,how to treat a sprained ankle,1,3,www.harvardhealth.org,ok,1000
+2026-12-14,how to treat a sprained ankle,1,4,my.clevelandclinic.org,ok,1000
+2026-12-14,how to treat a sprained ankle,1,5,corycalendinemd.com,ok,1000
+2026-12-14,how to treat a sprained ankle,1,7,www.footcaremd.org,ok,950
+2026-12-14,is ai going to replace jobs,1,1,www.reddit.com,ok,107
+2026-12-14,is ai going to replace jobs,1,2,siepr.stanford.edu,failed,0
+2026-12-14,is ai going to replace jobs,1,3,www.bcg.com,ok,1000
+2026-12-14,is ai going to replace jobs,1,4,insights.som.yale.edu,failed,0
+2026-12-14,is ai going to replace jobs,1,5,www.library.hbs.edu,failed,0
+2026-12-14,is ai going to replace jobs,1,6,www.forbes.com,ok,923
+2026-12-14,is ai going to replace jobs,1,7,www.bbc.com,ok,820
+2026-12-14,is ai going to replace jobs,1,8,www.captechu.edu,failed,0
+2026-12-14,is ai going to replace jobs,1,9,sparktoro.com,ok,1000
+2026-12-14,is intermittent fasting healthy,1,1,www.mayoclinic.org,ok,802
+2026-12-14,is intermittent fasting healthy,1,2,www.hopkinsmedicine.org,ok,1000
+2026-12-14,is intermittent fasting healthy,1,3,hsph.harvard.edu,failed,0
+2026-12-14,is intermittent fasting healthy,1,4,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,is intermittent fasting healthy,1,5,www.harvardhealth.org,ok,863
+2026-12-14,is intermittent fasting healthy,1,7,www.massgeneralbrigham.org,ok,1000
+2026-12-14,is intermittent fasting healthy,1,8,www.healthline.com,ok,1000
+2026-12-14,roth ira vs traditional ira,1,1,www.schwab.com,failed,0
+2026-12-14,roth ira vs traditional ira,1,2,www.reddit.com,ok,119
+2026-12-14,roth ira vs traditional ira,1,3,www.reddit.com,ok,100
+2026-12-14,roth ira vs traditional ira,1,4,investor.vanguard.com,failed,0
+2026-12-14,roth ira vs traditional ira,1,5,www.fidelity.com,failed,0
+2026-12-14,roth ira vs traditional ira,1,6,www.missionsquare.com,ok,749
+2026-12-14,roth ira vs traditional ira,1,7,www.troweprice.com,ok,922
+2026-12-14,roth ira vs traditional ira,1,8,www.investopedia.com,ok,1000
+2026-12-14,what are employee rights when fired,1,1,www.dol.gov,ok,371
+2026-12-14,what are employee rights when fired,1,2,legalaidatwork.org,ok,1000
+2026-12-14,what are employee rights when fired,1,3,www.usa.gov,ok,211
+2026-12-14,what are employee rights when fired,1,4,www.ncjustice.org,pdf,0
+2026-12-14,what are employee rights when fired,1,5,www.washingtonlawhelp.org,ok,513
+2026-12-14,what are employee rights when fired,1,6,www.thehartford.com,ok,266
+2026-12-14,what are tenant rights during eviction,1,1,crla.org,ok,504
+2026-12-14,what are tenant rights during eviction,1,2,oag.ca.gov,failed,0
+2026-12-14,what are tenant rights during eviction,1,3,hcr.ny.gov,failed,0
+2026-12-14,what are tenant rights during eviction,1,4,www.peoples-law.org,ok,1000
+2026-12-14,what are tenant rights during eviction,1,5,cohhio.org,ok,1000
+2026-12-14,what are tenant rights during eviction,1,6,www.coloradolegalservices.org,ok,1000
+2026-12-14,what are tenant rights during eviction,1,7,arkansasag.gov,failed,0
+2026-12-14,what are tenant rights during eviction,1,8,www.justice4all.org,ok,1000
+2026-12-14,what are the benefits of regular exercise,1,1,www.cdc.gov,ok,1000
+2026-12-14,what are the benefits of regular exercise,1,2,www.mayoclinic.org,ok,1000
+2026-12-14,what are the benefits of regular exercise,1,3,medlineplus.gov,failed,0
+2026-12-14,what are the benefits of regular exercise,1,4,www.nia.nih.gov,failed,0
+2026-12-14,what are the benefits of regular exercise,1,5,www.nhs.uk,failed,0
+2026-12-14,what are the benefits of regular exercise,1,6,www.harvardhealth.org,ok,1000
+2026-12-14,what are the benefits of regular exercise,1,7,www.healthyuclinics.com,short,20
+2026-12-14,what are the benefits of regular exercise,1,8,pmc.ncbi.nlm.nih.gov,short,14
+2026-12-14,what are the benefits of regular exercise,1,9,www.mynmchealth.org,ok,592
+2026-12-14,what are the benefits of regular exercise,2,11,www.helpguide.org,short,27
+2026-12-14,what are the benefits of regular exercise,2,12,www.heart.org,ok,463
+2026-12-14,what are the early signs of diabetes,1,1,www.cdc.gov,ok,414
+2026-12-14,what are the early signs of diabetes,1,2,diabetes.org,short,1
+2026-12-14,what are the early signs of diabetes,1,3,www.uhc.com,ok,923
+2026-12-14,what are the early signs of diabetes,1,5,www.mayoclinic.org,ok,1000
+2026-12-14,what are the early signs of diabetes,1,6,www.jackson-hospital.com,ok,988
+2026-12-14,what are the early signs of diabetes,1,7,www.osfhealthcare.org,ok,1000
+2026-12-14,what are the symptoms of iron deficiency,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,what are the symptoms of iron deficiency,1,2,www.hematology.org,ok,1000
+2026-12-14,what are the symptoms of iron deficiency,1,3,www.hopkinsmedicine.org,ok,952
+2026-12-14,what are the symptoms of iron deficiency,1,4,www.nhs.uk,failed,0
+2026-12-14,what are the symptoms of iron deficiency,1,5,stvincents.org,empty,0
+2026-12-14,what are the symptoms of iron deficiency,1,6,my.clevelandclinic.org,ok,1000
+2026-12-14,what are the symptoms of iron deficiency,1,8,www.healthline.com,ok,1000
+2026-12-14,what are the symptoms of vitamin d deficiency,1,1,my.clevelandclinic.org,ok,1000
+2026-12-14,what are the symptoms of vitamin d deficiency,1,2,www.yalemedicine.org,ok,1000
+2026-12-14,what are the symptoms of vitamin d deficiency,1,3,www.unitypoint.org,ok,1000
+2026-12-14,what are the symptoms of vitamin d deficiency,1,4,www.nebraskamed.com,ok,1000
+2026-12-14,what are the symptoms of vitamin d deficiency,1,6,medlineplus.gov,failed,0
+2026-12-14,what are the symptoms of vitamin d deficiency,1,7,www.boots.com,ok,102
+2026-12-14,what are your rights if arrested,1,1,www.aclu.org,ok,241
+2026-12-14,what are your rights if arrested,1,2,www.osbar.org,ok,1000
+2026-12-14,what are your rights if arrested,1,3,www.gov.uk,ok,272
+2026-12-14,what are your rights if arrested,1,4,www.georgiatrials.com,empty,0
+2026-12-14,what are your rights if arrested,1,5,www.glblaw.com,ok,1000
+2026-12-14,what are your rights if arrested,1,6,uwc.211ct.org,ok,362
+2026-12-14,what causes acid reflux,1,1,my.clevelandclinic.org,ok,1000
+2026-12-14,what causes acid reflux,1,2,www.mayoclinic.org,ok,1000
+2026-12-14,what causes acid reflux,1,3,www.nhs.uk,failed,0
+2026-12-14,what causes acid reflux,1,4,bgapc.com,ok,1000
+2026-12-14,what causes acid reflux,1,5,www.uclahealth.org,ok,693
+2026-12-14,what causes acid reflux,1,6,allieddigestivehealth.com,short,32
+2026-12-14,what causes acid reflux,1,8,www.medicalnewstoday.com,ok,1000
+2026-12-14,what causes anxiety,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,what causes anxiety,1,2,www.mentalhealth.org.uk,ok,1000
+2026-12-14,what causes anxiety,1,3,my.clevelandclinic.org,ok,1000
+2026-12-14,what causes anxiety,1,5,lonepeakpsychiatry.com,short,40
+2026-12-14,what causes anxiety,1,6,lindnercenterofhope.org,ok,328
+2026-12-14,what causes anxiety,1,7,www.who.int,ok,1000
+2026-12-14,what causes climate change,1,1,www.un.org,ok,1000
+2026-12-14,what causes climate change,1,2,science.nasa.gov,ok,1000
+2026-12-14,what causes climate change,1,3,www.epa.gov,ok,1000
+2026-12-14,what causes climate change,1,4,www.nrdc.org,ok,1000
+2026-12-14,what causes climate change,1,5,climateaging.bctr.cornell.edu,failed,0
+2026-12-14,what causes climate change,1,6,climate.ec.europa.eu,ok,581
+2026-12-14,what causes earthquakes,1,1,www.bgs.ac.uk,failed,0
+2026-12-14,what causes earthquakes,1,2,www.usgs.gov,empty,0
+2026-12-14,what causes earthquakes,1,4,www.mtu.edu,failed,0
+2026-12-14,what causes earthquakes,1,5,scienceexchange.caltech.edu,failed,0
+2026-12-14,what causes earthquakes,1,6,www.usgs.gov,ok,1000
+2026-12-14,what causes earthquakes,1,7,study.com,ok,205
+2026-12-14,what causes earthquakes,1,8,kids.nationalgeographic.com,ok,868
+2026-12-14,what causes earthquakes,1,9,www.bbc.co.uk,ok,188
+2026-12-14,what causes earthquakes,2,13,open.maricopa.edu,failed,0
+2026-12-14,what causes earthquakes,2,14,www.britannica.com,ok,1000
+2026-12-14,what causes high cholesterol,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,what causes high cholesterol,1,2,www.heart.org,ok,277
+2026-12-14,what causes high cholesterol,1,3,www.cdc.gov,ok,919
+2026-12-14,what causes high cholesterol,1,5,www.bhf.org.uk,short,36
+2026-12-14,what causes high cholesterol,1,6,www.nhlbi.nih.gov,failed,0
+2026-12-14,what causes high cholesterol,1,7,www.nhs.uk,failed,0
+2026-12-14,what causes high cholesterol,1,8,my.clevelandclinic.org,ok,1000
+2026-12-14,what causes high cholesterol,1,9,www.cedars-sinai.org,ok,1000
+2026-12-14,what causes lower back pain,1,1,my.clevelandclinic.org,ok,1000
+2026-12-14,what causes lower back pain,1,2,www.hopkinsmedicine.org,ok,1000
+2026-12-14,what causes lower back pain,1,3,med.stanford.edu,failed,0
+2026-12-14,what causes lower back pain,1,4,www.brownhealth.org,ok,1000
+2026-12-14,what causes lower back pain,1,5,www.houstonmethodist.org,ok,1000
+2026-12-14,what causes lower back pain,1,6,www.mayoclinic.org,ok,1000
+2026-12-14,what causes migraines,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,what causes migraines,1,2,my.clevelandclinic.org,ok,1000
+2026-12-14,what causes migraines,1,3,www.neurologyinstituteofhuntsville.com,ok,1000
+2026-12-14,what causes migraines,1,5,medlineplus.gov,failed,0
+2026-12-14,what causes migraines,1,6,migrainetrust.org,ok,1000
+2026-12-14,what causes migraines,1,7,www.migrainedisorders.org,ok,497
+2026-12-14,what causes the seasons,1,1,spaceplace.nasa.gov,ok,691
+2026-12-14,what causes the seasons,1,2,www.weather.gov,ok,1000
+2026-12-14,what causes the seasons,1,3,www.nesdis.noaa.gov,failed,0
+2026-12-14,what causes the seasons,1,5,education.nationalgeographic.org,ok,1000
+2026-12-14,what causes the seasons,1,7,www.weather.gov,ok,1000
+2026-12-14,what causes the seasons,1,8,www.britannica.com,ok,443
+2026-12-14,what causes volcanic eruptions,1,1,www.usgs.gov,empty,0
+2026-12-14,what causes volcanic eruptions,1,2,www.britannica.com,ok,567
+2026-12-14,what causes volcanic eruptions,1,4,www.amnh.org,ok,442
+2026-12-14,what causes volcanic eruptions,1,5,volcano.oregonstate.edu,failed,0
+2026-12-14,what causes volcanic eruptions,1,7,www.discovermagazine.com,ok,1000
+2026-12-14,what causes volcanic eruptions,1,8,www.nps.gov,pdf,0
+2026-12-14,what causes volcanic eruptions,2,11,www.abc.net.au,ok,853
+2026-12-14,what causes volcanic eruptions,2,13,www.weatherwizkids.com,ok,1000
+2026-12-14,what happens during a divorce proceeding,1,1,selfhelp.courts.ca.gov,failed,0
+2026-12-14,what happens during a divorce proceeding,1,2,www.lawhelp.org,ok,512
+2026-12-14,what happens during a divorce proceeding,1,3,memphisdivorce.com,failed,0
+2026-12-14,what happens during a divorce proceeding,1,4,www.womenslaw.org,ok,335
+2026-12-14,what happens during a divorce proceeding,1,5,ascentlegalgroup.com,ok,1000
+2026-12-14,what happens during a divorce proceeding,1,6,www.erislawgroup.com,ok,1000
+2026-12-14,what happens during a divorce proceeding,1,7,christinediorio.com,ok,1000
+2026-12-14,what is 5g technology,1,1,aws.amazon.com,empty,0
+2026-12-14,what is 5g technology,1,2,www.qualcomm.com,empty,0
+2026-12-14,what is 5g technology,1,3,www.cisco.com,ok,693
+2026-12-14,what is 5g technology,1,4,www.wpi.edu,failed,0
+2026-12-14,what is 5g technology,1,5,www.ericsson.com,ok,1000
+2026-12-14,what is 5g technology,1,6,en.wikipedia.org,ok,1000
+2026-12-14,what is 5g technology,1,7,www.ibm.com,ok,1000
+2026-12-14,what is 5g technology,1,8,www.gao.gov,failed,0
+2026-12-14,what is 5g technology,1,9,www.fortinet.com,ok,1000
+2026-12-14,what is a 401k and how does it work,1,1,www.schwab.com,failed,0
+2026-12-14,what is a 401k and how does it work,1,2,www.fidelity.com,failed,0
+2026-12-14,what is a 401k and how does it work,1,3,www.ameriprise.com,ok,1000
+2026-12-14,what is a 401k and how does it work,1,4,www.usbank.com,failed,0
+2026-12-14,what is a 401k and how does it work,1,5,www.ici.org,ok,1000
+2026-12-14,what is a 401k and how does it work,1,6,www.irs.gov,failed,0
+2026-12-14,what is a 401k and how does it work,1,8,www.blackrock.com,ok,1000
+2026-12-14,what is a 401k and how does it work,1,9,www.onemainfinancial.com,ok,1000
+2026-12-14,what is a 401k and how does it work,2,12,www.empower.com,ok,1000
+2026-12-14,what is a good credit score,1,1,www.experian.com,failed,0
+2026-12-14,what is a good credit score,1,2,www.quora.com,short,11
+2026-12-14,what is a good credit score,1,3,www.quora.com,short,11
+2026-12-14,what is a good credit score,1,4,www.equifax.com,failed,0
+2026-12-14,what is a good credit score,1,5,www.usbank.com,failed,0
+2026-12-14,what is a good credit score,1,6,www.broadviewfcu.com,ok,1000
+2026-12-14,what is a good credit score,1,7,www.chase.com,failed,0
+2026-12-14,what is a good credit score,1,8,www.myfico.com,ok,1000
+2026-12-14,what is a good credit score,2,11,www.creditkarma.com,failed,0
+2026-12-14,what is a good credit score,2,12,www.fidelity.com,failed,0
+2026-12-14,what is a good credit score,2,13,mycreditunion.gov,failed,0
+2026-12-14,what is a good credit score,2,14,www.citizensbank.com,ok,451
+2026-12-14,what is a good credit score,2,15,www.discover.com,short,8
+2026-12-14,what is a good credit score,2,17,www.ally.com,failed,0
+2026-12-14,what is a good credit score,2,18,www.bankrate.com,ok,1000
+2026-12-14,what is a good credit score,2,19,www.intuit.com,ok,1000
+2026-12-14,what is a health savings account,1,1,www.fidelity.com,failed,0
+2026-12-14,what is a health savings account,1,2,www.healthcare.gov,failed,0
+2026-12-14,what is a health savings account,1,3,www.cms.gov,pdf,0
+2026-12-14,what is a health savings account,1,4,www.healthequity.com,ok,1000
+2026-12-14,what is a health savings account,1,5,taxpolicycenter.org,ok,775
+2026-12-14,what is a health savings account,1,6,www.cigna.com,ok,1000
+2026-12-14,what is a health savings account,1,7,www.schwab.com,failed,0
+2026-12-14,what is a health savings account,1,8,www.healthinsurance.org,ok,1000
+2026-12-14,what is a health savings account,1,9,www.bluecrossmn.com,empty,0
+2026-12-14,what is a health savings account,2,12,www.ml.com,ok,1000
+2026-12-14,what is a large language model,1,1,www.ibm.com,ok,1000
+2026-12-14,what is a large language model,1,2,ask.library.arizona.edu,failed,0
+2026-12-14,what is a large language model,1,3,hai.stanford.edu,failed,0
+2026-12-14,what is a large language model,1,4,aws.amazon.com,empty,0
+2026-12-14,what is a large language model,1,5,en.wikipedia.org,ok,1000
+2026-12-14,what is a large language model,1,7,itlc.northwoodtech.edu,failed,0
+2026-12-14,what is a large language model,2,11,www.oracle.com,ok,1000
+2026-12-14,what is a large language model,2,12,developers.google.com,short,22
+2026-12-14,what is a large language model,2,13,www.databricks.com,ok,1000
+2026-12-14,what is a large language model,2,14,azure.microsoft.com,ok,157
+2026-12-14,what is a living will,1,1,www.mayoclinic.org,ok,1000
+2026-12-14,what is a living will,1,2,www.nia.nih.gov,failed,0
+2026-12-14,what is a living will,1,3,www.carolinafep.com,ok,1000
+2026-12-14,what is a living will,1,4,www.sju.edu,failed,0
+2026-12-14,what is a living will,1,5,www.cancer.gov,failed,0
+2026-12-14,what is a living will,1,6,www.nationwide.com,ok,1000
+2026-12-14,what is a living will,1,7,www.medicareinteractive.org,ok,418
+2026-12-14,what is a living will,1,8,www.brownhealth.org,ok,570
+2026-12-14,what is a mutual fund,1,1,www.investor.gov,failed,0
+2026-12-14,what is a mutual fund,1,2,www.schwab.com,failed,0
+2026-12-14,what is a mutual fund,1,3,investor.vanguard.com,failed,0
+2026-12-14,what is a mutual fund,1,4,www.finra.org,short,4
+2026-12-14,what is a mutual fund,1,5,www.fidelity.com,failed,0
+2026-12-14,what is a mutual fund,1,6,en.wikipedia.org,ok,1000
+2026-12-14,what is a mutual fund,1,7,ag.ny.gov,ok,1000
+2026-12-14,what is a mutual fund,1,8,us.etrade.com,failed,0
+2026-12-14,what is a mutual fund,1,9,www.citizensbank.com,ok,1000
+2026-12-14,what is a mutual fund,1,10,investor.vanguard.com,failed,0
+2026-12-14,what is a mutual fund,2,11,www.newyorklife.com,ok,1000
+2026-12-14,what is a mutual fund,2,12,www.edwardjones.com,ok,100
+2026-12-14,what is a password manager,1,1,www.hp.com,ok,1000
+2026-12-14,what is a password manager,1,3,en.wikipedia.org,ok,1000
+2026-12-14,what is a password manager,1,4,www.sophos.com,ok,1000
+2026-12-14,what is a password manager,1,5,www.staysafeonline.org,ok,1000
+2026-12-14,what is a password manager,1,6,www.dashlane.com,ok,1000
+2026-12-14,what is a power of attorney,1,1,www.consumerfinance.gov,ok,667
+2026-12-14,what is a power of attorney,1,2,www.ncoa.org,ok,1000
+2026-12-14,what is a power of attorney,1,3,www.cdcfoundation.org,ok,340
+2026-12-14,what is a power of attorney,1,4,www.caringinfo.org,ok,1000
+2026-12-14,what is a power of attorney,1,5,www.lawhelp.org,ok,1000
+2026-12-14,what is a trademark and how do you register one,1,1,www.uspto.gov,ok,1000
+2026-12-14,what is a trademark and how do you register one,1,2,www.uspto.gov,ok,1000
+2026-12-14,what is a trademark and how do you register one,1,3,trademarkcenter.uspto.gov,failed,0
+2026-12-14,what is a trademark and how do you register one,1,5,www.wipo.int,short,34
+2026-12-14,what is a trademark and how do you register one,1,6,www.rocketlawyer.com,short,36
+2026-12-14,what is a trademark and how do you register one,1,7,en.wikipedia.org,ok,1000
+2026-12-14,what is a trademark and how do you register one,1,8,www.uspto.gov,ok,65
+2026-12-14,what is a trademark and how do you register one,1,9,www.jaburgwilk.com,ok,868
+2026-12-14,what is a vpn and how does it work,1,2,www.fortinet.com,ok,1000
+2026-12-14,what is a vpn and how does it work,1,3,protonvpn.com,ok,1000
+2026-12-14,what is a vpn and how does it work,1,4,azure.microsoft.com,ok,55
+2026-12-14,what is a vpn and how does it work,1,5,www.webroot.com,ok,1000
+2026-12-14,what is a vpn and how does it work,1,6,www.netgear.com,ok,1000
+2026-12-14,what is an annuity,1,1,www.guardianlife.com,ok,1000
+2026-12-14,what is an annuity,1,2,www.fidelity.com,failed,0
+2026-12-14,what is an annuity,1,3,www.insurance.wa.gov,failed,0
+2026-12-14,what is an annuity,1,4,www.annuity.org,ok,100
+2026-12-14,what is an annuity,1,5,www.insurance.ca.gov,failed,0
+2026-12-14,what is an annuity,1,6,www.irs.gov,failed,0
+2026-12-14,what is an annuity,1,7,www.ncoa.org,ok,1000
+2026-12-14,what is an annuity,1,8,www.ameriprise.com,ok,1000
+2026-12-14,what is an annuity,1,9,www.schwab.com,failed,0
+2026-12-14,what is an annuity,2,12,www.finra.org,short,3
+2026-12-14,what is an annuity,2,14,www.investopedia.com,ok,1000
+2026-12-14,what is an api,1,1,aws.amazon.com,empty,0
+2026-12-14,what is an api,1,3,www.ibm.com,ok,1000
+2026-12-14,what is an api,1,4,en.wikipedia.org,ok,1000
+2026-12-14,what is an api,1,5,www.oracle.com,ok,1000
+2026-12-14,what is an api,1,6,www.coursera.org,ok,1000
+2026-12-14,what is an api,1,7,www.mulesoft.com,short,7
+2026-12-14,what is an api,1,8,www.geeksforgeeks.org,ok,1000
+2026-12-14,what is an llc and how is it taxed,1,1,www.irs.gov,failed,0
+2026-12-14,what is an llc and how is it taxed,1,2,tax.thomsonreuters.com,ok,1000
+2026-12-14,what is an llc and how is it taxed,1,3,www.blockadvisors.com,ok,1000
+2026-12-14,what is an llc and how is it taxed,1,5,stripe.com,failed,0
+2026-12-14,what is an llc and how is it taxed,1,6,turbotax.intuit.com,ok,1000
+2026-12-14,what is an llc and how is it taxed,1,7,carta.com,ok,769
+2026-12-14,what is an llc and how is it taxed,1,8,www.irs.gov,failed,0
+2026-12-14,what is an llc and how is it taxed,2,12,www.sbdc.duq.edu,failed,0
+2026-12-14,what is an llc and how is it taxed,2,13,www.investopedia.com,ok,1000
+2026-12-14,what is dark matter,1,1,science.nasa.gov,ok,1000
+2026-12-14,what is dark matter,1,2,en.wikipedia.org,ok,1000
+2026-12-14,what is dark matter,1,3,esahubble.org,ok,759
+2026-12-14,what is dark matter,1,4,home.cern,ok,527
+2026-12-14,what is dark matter,1,6,www.energy.gov,failed,0
+2026-12-14,what is dark matter,1,7,spaceplace.nasa.gov,ok,1000
+2026-12-14,what is dollar cost averaging,1,1,www.schwab.com,failed,0
+2026-12-14,what is dollar cost averaging,1,2,www.fidelity.com,failed,0
+2026-12-14,what is dollar cost averaging,1,3,www.investor.gov,failed,0
+2026-12-14,what is dollar cost averaging,1,4,www.finra.org,ok,617
+2026-12-14,what is dollar cost averaging,1,5,www.empower.com,ok,1000
+2026-12-14,what is dollar cost averaging,1,6,www.merrilledge.com,empty,0
+2026-12-14,what is dollar cost averaging,1,7,en.wikipedia.org,ok,1000
+2026-12-14,what is dollar cost averaging,1,8,www.voya.com,empty,0
+2026-12-14,what is dollar cost averaging,2,11,www.investopedia.com,ok,1000
+2026-12-14,what is dollar cost averaging,2,12,investor.vanguard.com,failed,0
+2026-12-14,what is dollar cost averaging,2,13,www.experian.com,failed,0
+2026-12-14,what is dollar cost averaging,2,14,www.morganstanley.com,ok,1000
+2026-12-14,what is fair use in copyright,1,1,www.copyright.gov,ok,1000
+2026-12-14,what is fair use in copyright,1,2,copyrightalliance.org,ok,686
+2026-12-14,what is fair use in copyright,1,3,copyright.psu.edu,failed,0
+2026-12-14,what is fair use in copyright,1,4,en.wikipedia.org,ok,1000
+2026-12-14,what is fair use in copyright,1,6,guides.mtholyoke.edu,failed,0
+2026-12-14,what is fair use in copyright,1,7,dmca.harvard.edu,failed,0
+2026-12-14,what is fair use in copyright,1,8,jefflibraries.libguides.com,ok,1000
+2026-12-14,what is fair use in copyright,2,11,www.copyright.gov,ok,1000
+2026-12-14,what is machine learning,1,1,www.ibm.com,ok,1000
+2026-12-14,what is machine learning,1,2,mitsloan.mit.edu,failed,0
+2026-12-14,what is machine learning,1,3,ischoolonline.berkeley.edu,failed,0
+2026-12-14,what is machine learning,1,4,developers.google.com,short,22
+2026-12-14,what is machine learning,1,5,www.energy.gov,failed,0
+2026-12-14,what is machine learning,1,6,aws.amazon.com,empty,0
+2026-12-14,what is machine learning,1,7,www.coursera.org,ok,1000
+2026-12-14,what is machine learning,1,8,www.databricks.com,ok,1000
+2026-12-14,what is machine learning,2,12,www.geeksforgeeks.org,ok,732
+2026-12-14,what is machine learning,2,14,www.microfocus.com,ok,1000
+2026-12-14,what is phishing and how to avoid it,1,1,www.occ.gov,ok,943
+2026-12-14,what is phishing and how to avoid it,1,2,consumer.ftc.gov,short,8
+2026-12-14,what is phishing and how to avoid it,1,3,www.cyber.gc.ca,ok,1000
+2026-12-14,what is phishing and how to avoid it,1,4,www.staysafeonline.org,ok,1000
+2026-12-14,what is phishing and how to avoid it,1,5,www.ibm.com,ok,1000
+2026-12-14,what is phishing and how to avoid it,1,6,learn.microsoft.com,ok,1000
+2026-12-14,what is quantum entanglement,1,1,science.nasa.gov,ok,612
+2026-12-14,what is quantum entanglement,1,3,scienceexchange.caltech.edu,failed,0
+2026-12-14,what is quantum entanglement,1,4,en.wikipedia.org,ok,1000
+2026-12-14,what is quantum entanglement,1,5,theconversation.com,ok,1000
+2026-12-14,what is quantum entanglement,1,6,www.space.com,ok,1000
+2026-12-14,what is quantum entanglement,1,7,quantum.microsoft.com,ok,671
+2026-12-14,what is retrieval augmented generation,1,1,aws.amazon.com,empty,0
+2026-12-14,what is retrieval augmented generation,1,2,en.wikipedia.org,ok,1000
+2026-12-14,what is retrieval augmented generation,1,3,www.ibm.com,ok,1000
+2026-12-14,what is retrieval augmented generation,1,4,blogs.nvidia.com,ok,1000
+2026-12-14,what is retrieval augmented generation,1,6,www.reddit.com,ok,121
+2026-12-14,what is retrieval augmented generation,1,7,cloud.google.com,short,22
+2026-12-14,what is retrieval augmented generation,1,8,research.ibm.com,short,26
+2026-12-14,what is retrieval augmented generation,2,11,www.redhat.com,ok,1000
+2026-12-14,what is the big bang theory,1,1,spaceplace.nasa.gov,ok,511
+2026-12-14,what is the big bang theory,1,2,www.iop.org,empty,0
+2026-12-14,what is the big bang theory,1,4,en.wikipedia.org,ok,1000
+2026-12-14,what is the big bang theory,1,5,www.reddit.com,short,22
+2026-12-14,what is the big bang theory,1,6,www.quora.com,short,11
+2026-12-14,what is the big bang theory,1,7,www.quora.com,short,11
+2026-12-14,what is the big bang theory,1,8,www.space.com,ok,1000
+2026-12-14,what is the big bang theory,1,9,www.atnf.csiro.au,ok,1000
+2026-12-14,what is the big bang theory,2,12,physics.mit.edu,failed,0
+2026-12-14,what is the big bang theory,2,13,study.com,ok,205
+2026-12-14,what is the difference between a cold and the flu,1,1,www.cdc.gov,ok,345
+2026-12-14,what is the difference between a cold and the flu,1,2,www.uclahealth.org,ok,684
+2026-12-14,what is the difference between a cold and the flu,1,3,www.trinityhealthmichigan.org,ok,341
+2026-12-14,what is the difference between a cold and the flu,1,4,www.tylenol.com,ok,1000
+2026-12-14,what is the difference between a cold and the flu,1,5,gfclinic.com,ok,979
+2026-12-14,what is the difference between a debit card and a credit card,1,1,www.huntington.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,1,2,www.usbank.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,1,3,www.santanderbank.com,ok,1000
+2026-12-14,what is the difference between a debit card and a credit card,1,4,www.sccu.com,ok,1000
+2026-12-14,what is the difference between a debit card and a credit card,1,5,www.td.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,1,6,www.reddit.com,short,34
+2026-12-14,what is the difference between a debit card and a credit card,1,7,www.investopedia.com,ok,1000
+2026-12-14,what is the difference between a debit card and a credit card,2,12,www.citi.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,2,13,www.barharbor.bank,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,2,15,www.regions.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,2,16,www.weareliberty.bank,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,2,17,cbna.com,ok,185
+2026-12-14,what is the difference between a debit card and a credit card,2,18,www.experian.com,failed,0
+2026-12-14,what is the difference between a debit card and a credit card,2,19,www.khanacademy.org,empty,0
+2026-12-14,what is the difference between a debit card and a credit card,2,20,dollar.bank,failed,0
+2026-12-14,what is the difference between a misdemeanor and a felony,1,1,www.grabellaw.com,ok,801
+2026-12-14,what is the difference between a misdemeanor and a felony,1,2,www.findlaw.com,ok,1000
+2026-12-14,what is the difference between a misdemeanor and a felony,1,4,www.flahertydefensefirm.com,ok,708
+2026-12-14,what is the difference between a misdemeanor and a felony,1,5,www.arnoldsmithlaw.com,ok,1000
+2026-12-14,what is the difference between a misdemeanor and a felony,1,6,www.melmslaw.com,ok,680
+2026-12-14,what is the difference between a will and a trust,1,1,www.usbank.com,failed,0
+2026-12-14,what is the difference between a will and a trust,1,2,www.becu.org,ok,621
+2026-12-14,what is the difference between a will and a trust,1,3,www.guardianlife.com,ok,1000
+2026-12-14,what is the difference between a will and a trust,1,4,www.metlife.com,ok,1000
+2026-12-14,what is the difference between a will and a trust,1,5,www.cunninghamlegal.com,short,24
+2026-12-14,what is the difference between a will and a trust,1,7,www.navyfederal.org,short,11
+2026-12-14,what is the difference between a will and a trust,2,11,www.reddit.com,ok,89
+2026-12-14,what is the difference between a will and a trust,2,12,www.gatesshields.com,ok,929
+2026-12-14,what is the difference between http and https,1,1,aws.amazon.com,empty,0
+2026-12-14,what is the difference between http and https,1,2,www.geeksforgeeks.org,ok,690
+2026-12-14,what is the difference between http and https,1,3,www.reddit.com,short,41
+2026-12-14,what is the difference between http and https,1,5,securityscorecard.com,ok,755
+2026-12-14,what is the difference between http and https,1,6,www.upguard.com,ok,1000
+2026-12-14,what is the difference between http and https,1,7,www.cloudflare.com,ok,991
+2026-12-14,what is the difference between http and https,1,8,silktide.com,ok,894
+2026-12-14,what is the difference between stocks and bonds,1,1,www.td.com,failed,0
+2026-12-14,what is the difference between stocks and bonds,1,2,www.fidelity.com,failed,0
+2026-12-14,what is the difference between stocks and bonds,1,3,www.reddit.com,ok,75
+2026-12-14,what is the difference between stocks and bonds,1,5,www.nerdwallet.com,ok,1000
+2026-12-14,what is the difference between stocks and bonds,1,6,www.investopedia.com,ok,1000
+2026-12-14,what is the difference between stocks and bonds,1,7,www.pimco.com,ok,587
+2026-12-14,what is the difference between stocks and bonds,1,8,www.financialprofessionals.org,ok,1000
+2026-12-14,what is the statute of limitations,1,1,en.wikipedia.org,ok,1000
+2026-12-14,what is the statute of limitations,1,2,www.law.cornell.edu,failed,0
+2026-12-14,what is the statute of limitations,1,3,bencrump.com,ok,1000
+2026-12-14,what is the statute of limitations,1,4,www.peoples-law.org,ok,1000
+2026-12-14,what is the statute of limitations,1,5,www.justice.gov,failed,0
+2026-12-14,what is the statute of limitations,1,6,www.investopedia.com,ok,1000
+2026-12-14,what is the statute of limitations,1,7,www.congress.gov,failed,0
+2026-12-14,what is the statute of limitations,1,8,www.britannica.com,ok,1000
+2026-12-14,why do leaves change color in the fall,1,1,www.britannica.com,ok,476
+2026-12-14,why do leaves change color in the fall,1,2,www.si.edu,failed,0
+2026-12-14,why do leaves change color in the fall,1,3,www.nps.gov,ok,459
+2026-12-14,why do leaves change color in the fall,1,4,www.almanac.com,ok,1000
+2026-12-14,why do leaves change color in the fall,1,5,www.nesdis.noaa.gov,failed,0
+2026-12-14,why do leaves change color in the fall,1,6,harvardforest.fas.harvard.edu,failed,0
+2026-12-14,why do leaves change color in the fall,1,7,www.rd.com,ok,1000
+2026-12-14,why do leaves change color in the fall,2,11,www.reddit.com,ok,80
+2026-12-14,why is the sky blue,1,1,spaceplace.nasa.gov,ok,708
+2026-12-14,why is the sky blue,1,2,math.ucr.edu,failed,0
+2026-12-14,why is the sky blue,1,3,www.weather.gov,ok,1000
+2026-12-14,why is the sky blue,1,4,www.nesdis.noaa.gov,failed,0
+2026-12-14,why is the sky blue,1,5,kids.nationalgeographic.com,ok,311
+2026-12-14,why is the sky blue,1,6,www.rmg.co.uk,ok,1000
+2026-12-14,why is the sky blue,2,11,www.reddit.com,ok,268

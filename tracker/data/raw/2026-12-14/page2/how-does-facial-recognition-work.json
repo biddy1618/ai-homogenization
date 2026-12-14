@@ -1,0 +1,58 @@
+[
+  {
+    "position": 11,
+    "title": "Spotlight - Facial Recognition Technology",
+    "link": "https://www.ajl.org/facial-recognition-technology",
+    "domain": "www.ajl.org",
+    "snippet": "Facial recognition relies on AI to learn the patterns of a human face, and it is a widely used technology by corporations and the government."
+  },
+  {
+    "position": 12,
+    "title": "How do facial recognition systems work?",
+    "link": "https://www.geeksforgeeks.org/computer-vision/how-do-facial-recognition-systems-work/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "Facial recognition systems utilize sophisticated algorithms to identify and verify individuals from digital images or video frames. They begin ..."
+  },
+  {
+    "position": 14,
+    "title": "Facial Recognition Technology",
+    "link": "https://www.dhs.gov/publication/facial-recognition-technology",
+    "domain": "www.dhs.gov",
+    "snippet": "Facial recognition technology is a contemporary security solution that automatically identifies and verifies the identity of an individual ..."
+  },
+  {
+    "position": 15,
+    "title": "What is Facial Recognition & How does it work?",
+    "link": "https://www.kaspersky.com/resource-center/definitions/what-is-facial-recognition",
+    "domain": "www.kaspersky.com",
+    "snippet": "The camera detects and locates the image of a face, either alone or in a crowd. The image may show the person looking straight ahead or in profile."
+  },
+  {
+    "position": 16,
+    "title": "How face recognition works and how to use it responsibly",
+    "link": "https://www.milestonesys.com/articles/face-recognition-how-briefcam?srsltid=AY6E960LHm-jx1Fv4CzSlPEuGOF1oHAZyPR0Q8DekNUfqlU2E5VuQ0aK",
+    "domain": "www.milestonesys.com",
+    "snippet": "At a technical level, face recognition works by detecting faces in video and encoding their visual characteristics into a mathematical ..."
+  },
+  {
+    "position": 18,
+    "title": "Facial Recognition: What It Is & How It Works |…",
+    "link": "https://www.signicat.com/blog/face-recognition",
+    "domain": "www.signicat.com",
+    "snippet": "Acting like a digital face scanner, this facial recognition software analyses and compares facial data to confirm a user's identity. Facial ..."
+  },
+  {
+    "position": 19,
+    "title": "Facial recognition explained | What is ...",
+    "link": "https://www.cdvi.co.uk/learn-about-access-control/what-is-access-control/biometric-access-control-explained/facial-recognition-explained/",
+    "domain": "www.cdvi.co.uk",
+    "snippet": "Facial recognition is a type of biometric identification technology that utilises the unique pattern of facial features to identify users."
+  },
+  {
+    "position": 20,
+    "title": "How Does Facial Recognition Work? - Technology",
+    "link": "https://www.scienceabc.com/innovation/facial-recognition-works",
+    "domain": "www.scienceabc.com",
+    "snippet": "A facial recognition system uses biometrics to map the unique features of a face, turns them into a string of numbers, and then compares that ..."
+  }
+]

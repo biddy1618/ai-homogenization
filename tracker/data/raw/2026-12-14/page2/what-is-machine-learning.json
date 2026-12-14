@@ -1,0 +1,65 @@
+[
+  {
+    "position": 11,
+    "title": "DOE Explains...Machine Learning",
+    "link": "https://www.energy.gov/science/doe-explainsmachine-learning",
+    "domain": "www.energy.gov",
+    "snippet": "Machine learning is the process of using computers to detect patterns in massive datasets and then make predictions based on what the ..."
+  },
+  {
+    "position": 12,
+    "title": "Introduction to Machine Learning",
+    "link": "https://www.geeksforgeeks.org/machine-learning/introduction-machine-learning/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "Machine Learning is a technique that allows computers to learn from data and make decisions without explicit programming."
+  },
+  {
+    "position": 13,
+    "title": "What is Machine Learning? How It Works, Types and Use Cases",
+    "link": "https://www.databricks.com/blog/machine-learning",
+    "domain": "www.databricks.com",
+    "snippet": "Machine learning is a broad category of algorithms and data to enable systems to learn and perform tasks with limited or no human intervention. Deep learning ( ..."
+  },
+  {
+    "position": 14,
+    "title": "Machine Learning - Micro Focus",
+    "link": "https://www.microfocus.com/en-us/what-is/machine-learning?utm_source=socialmedia&utm_medium=social&utm_campaign=00164297",
+    "domain": "www.microfocus.com",
+    "snippet": "No information is available for this page."
+  },
+  {
+    "position": 15,
+    "title": "What Is Machine Learning? Key Concepts and Real-World Uses",
+    "link": "https://ischool.syracuse.edu/what-is-machine-learning/",
+    "domain": "ischool.syracuse.edu",
+    "snippet": "Machine learning refers to the process by which computers are able to recognize patterns and improve their performance over time without needing ..."
+  },
+  {
+    "position": 16,
+    "title": "What is Machine Learning? Types and uses",
+    "link": "https://cloud.google.com/learn/what-is-machine-learning",
+    "domain": "cloud.google.com",
+    "snippet": "Machine learning is a subset of artificial intelligence that enables a system to autonomously learn and improve using neural networks and deep learning, without ..."
+  },
+  {
+    "position": 18,
+    "title": "What is Machine Learning (ML)? | Stanford HAI",
+    "link": "https://hai.stanford.edu/ai-definitions/what-is-machine-learning",
+    "domain": "hai.stanford.edu",
+    "snippet": "Machine Learning is a branch of artificial intelligence that enables computers to learn patterns and make decisions from data without being explicitly ..."
+  },
+  {
+    "position": 19,
+    "title": "What is machine learning? Guide, definition and examples",
+    "link": "https://www.techtarget.com/news/What-is-machine-learning-Guide-definition-and-examples/834715/",
+    "domain": "www.techtarget.com",
+    "snippet": "Machine learning is a branch of AI focused on building computer systems that learn from data. The breadth of ML techniques enables software ..."
+  },
+  {
+    "position": 20,
+    "title": "Machine Learning",
+    "link": "https://www.nnlm.gov/resources/data/data-glossary/machine-learning",
+    "domain": "www.nnlm.gov",
+    "snippet": "Machine Learning is a type of Artificial Intelligence. Machine Learning involves sophisticated algorithms which can be trained to sort information, identify ..."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "position": 11,
+    "title": "What is retrieval-augmented generation?",
+    "link": "https://www.redhat.com/en/topics/ai/what-is-retrieval-augmented-generation",
+    "domain": "www.redhat.com",
+    "snippet": "Retrieval-augmented generation (RAG) is a technique that improves the quality and relevance of answers from a generative AI application."
+  },
+  {
+    "position": 12,
+    "title": "An overview of how to Do Retrieval Augmented Generation | by Devansh",
+    "link": "https://machine-learning-made-simple.medium.com/an-overview-of-how-to-do-retrieval-augmented-generation-3075292c0bed",
+    "domain": "machine-learning-made-simple.medium.com",
+    "snippet": "Retrieval Augmented Generation involves using AI to search a pre-defined knowledge base to answer user queries. Press enter or click to view ..."
+  },
+  {
+    "position": 13,
+    "title": "What Is Retrieval-Augmented Generation (RAG)?",
+    "link": "https://bloomfire.com/resources/what-is-rag/",
+    "domain": "bloomfire.com",
+    "snippet": "Retrieval-augmented generation (RAG) is a hybrid AI framework that enhances large language models (LLMs) by integrating them with external, up- ..."
+  },
+  {
+    "position": 14,
+    "title": "What is Retrieval Augmented Generation (RAG)?",
+    "link": "https://www.databricks.com/blog/what-is-retrieval-augmented-generation",
+    "domain": "www.databricks.com",
+    "snippet": "Retrieval augmented generation (RAG) is a hybrid AI framework that bolsters large language models (LLMs) by combining them with external, up-to-date data ..."
+  },
+  {
+    "position": 15,
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "link": "https://arxiv.org/pdf/2312.10997",
+    "domain": "arxiv.org",
+    "snippet": "by Y Gao · 2023 · Cited by 9783 — To overcome challenges, Retrieval-Augmented Generation (RAG) enhances LLMs by retrieving relevant document chunks from external knowledge base ..."
+  },
+  {
+    "position": 16,
+    "title": "What is retrieval-augmented generation, and what does it do for ...",
+    "link": "https://github.blog/ai-and-ml/generative-ai/what-is-retrieval-augmented-generation-and-what-does-it-do-for-generative-ai/",
+    "domain": "github.blog",
+    "snippet": "Here's how retrieval-augmented generation, or RAG, uses a variety of data sources to keep AI models fresh with up-to-date information and ..."
+  },
+  {
+    "position": 17,
+    "title": "Retrieval Augmented Generation (RAG) for LLMs",
+    "link": "https://www.promptingguide.ai/research/rag",
+    "domain": "www.promptingguide.ai",
+    "snippet": "Retrieval Augmented Generation (RAG) provides a solution to mitigate some of these issues by augmenting LLMs with external knowledge such as ..."
+  },
+  {
+    "position": 18,
+    "title": "What Is RAG (Retrieval-Augmented Generation)?",
+    "link": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-retrieval-augmented-generation-rag",
+    "domain": "azure.microsoft.com",
+    "snippet": "Retrieval-augmented generation (RAG) is an AI framework that retrieves information from external sources to inform and enhance the generation of responses."
+  },
+  {
+    "position": 19,
+    "title": "What is retrieval-augmented generation (RAG)?",
+    "link": "https://github.com/resources/articles/software-development-with-retrieval-augmentation-generation-rag",
+    "domain": "github.com",
+    "snippet": "Retrieval-augmented generation, or RAG, is a hybrid technique in generative AI in which large language models (LLMs) are enhanced by connecting ..."
+  },
+  {
+    "position": 20,
+    "title": "What Is RAG (Retrieval-Augmented Generation)?",
+    "link": "https://www.cdw.com/content/cdw/en/articles/ai/what-is-rag-retrieval-augmented-generation.html",
+    "domain": "www.cdw.com",
+    "snippet": "Retrieval-augmented generation (RAG) combines a database with an LLM to improve accuracy, reduce hallucinations and deliver more reliable AI ..."
+  }
+]

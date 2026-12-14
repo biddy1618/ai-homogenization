@@ -1,0 +1,65 @@
+[
+  {
+    "position": 11,
+    "title": "ELI5: What is blockchain exactly - conceptually and practically ...",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/u67l1b/eli5_what_is_blockchain_exactly_conceptually_and/",
+    "domain": "www.reddit.com",
+    "snippet": "Sorry I know this may be an outdated question to ask but would love to understand the tech and concept in a practical way. I’ve found “Decentralised ..."
+  },
+  {
+    "position": 12,
+    "title": "Blockchain",
+    "link": "https://en.wikipedia.org/wiki/Blockchain",
+    "domain": "en.wikipedia.org",
+    "snippet": "A blockchain network is a decentralized group of connected computers that act as nodes and share a digital ledger of transactions organized into linked blocks."
+  },
+  {
+    "position": 13,
+    "title": "How Blockchain Works: Under the Hood (video)",
+    "link": "https://www.khanacademy.org/computing/code-org/x06130d92:blockchain-technology/x06130d92:how-blockchain-works/v/how-blockchain-works-under-the-hood",
+    "domain": "www.khanacademy.org",
+    "snippet": ""
+  },
+  {
+    "position": 14,
+    "title": "Blockchain: What It Is, How It Works, Why It Matters",
+    "link": "https://builtin.com/blockchain",
+    "domain": "builtin.com",
+    "snippet": "Blockchain technology is a decentralized ledger that is immutable by nature, allowing it to securely record, store and verify data."
+  },
+  {
+    "position": 15,
+    "title": "How does the Blockchain Work?",
+    "link": "https://www.geeksforgeeks.org/ethical-hacking/how-does-the-blockchain-work/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "A blockchain is a distributed database that stores information electronically in a digital format and is shared among the nodes of a ..."
+  },
+  {
+    "position": 17,
+    "title": "What Is Blockchain and How Does It Work?",
+    "link": "https://www.binance.com/en/academy/articles/what-is-blockchain-and-how-does-it-work",
+    "domain": "www.binance.com",
+    "snippet": "A blockchain is a distributed digital ledger that records transactions across a network of computers. Learn how it works, ..."
+  },
+  {
+    "position": 18,
+    "title": "What Is Blockchain and How Does It Work?",
+    "link": "https://www.blackduck.com/glossary/what-is-blockchain.html",
+    "domain": "www.blackduck.com",
+    "snippet": "A blockchain is a decentralized, distributed and public digital ledger that is used to record transactions across many computers so that the record cannot be ..."
+  },
+  {
+    "position": 19,
+    "title": "Blockchain | History & Explanation",
+    "link": "https://www.britannica.com/video/did-you-know-cryptocurrency-blockchain/-274583",
+    "domain": "www.britannica.com",
+    "snippet": ""
+  },
+  {
+    "position": 20,
+    "title": "How Does a Blockchain Work?",
+    "link": "https://consensys.com/knowledge-base/how-does-a-blockchain-work",
+    "domain": "consensys.com",
+    "snippet": "Learn how blockchain technology works, including mining, consensus algorithms, block times, wallets, nodes, and more."
+  }
+]
