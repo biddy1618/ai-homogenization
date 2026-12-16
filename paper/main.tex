@@ -375,6 +375,10 @@ The same question & 26 & 6$^{a}$ & n/a$^{b}$ & n/a$^{b}$ \\
 \par\smallskip\raggedright\footnotesize
 $^{a}$ 4 remain significant after the Benjamini--Hochberg correction.
 $^{b}$ Each question is asked once, so there is no mix of questions to compare across quarters.
+Placebo check: at fake pre-2022 dates the same test flags a significant change in 78--90\% of cases
+for subject mix and number of subjects, 29--47\% for same-subject convergence, and 8\% for the same
+question; after calibration against those dates at most 5 corpora per column remain and none survives
+the Benjamini--Hochberg correction. The counts show the direction of change, not a break at 2022Q4.
 \end{table}
 
 \begin{figure}[H]
@@ -388,9 +392,10 @@ $^{b}$ Each question is asked once, so there is no mix of questions to compare a
 
 Three findings follow:
 \begin{itemize}
-  \item \textbf{What people discuss changes almost everywhere.} The subject mix moves away from its
+  \item \textbf{What people discuss keeps drifting.} The subject mix moves further from its
   pre-ChatGPT shape in 24 of 26 sites by tags and 25 of 30 corpora by embedding topics, and the number
-  of distinct subjects falls in most (Figure~\ref{fig:tags}).
+  of distinct subjects falls in most (Figure~\ref{fig:tags}). This is a slow drift over many years,
+  not a turn at 2022Q4: the test flags as many fake pre-2022 dates as the real one.
   \item \textbf{Answers on the same subject become more similar} in about two thirds of the sites by
   tags.
   \item \textbf{Answers to the exact same question mostly do not.} Only 6 of 26 sites show
@@ -412,8 +417,13 @@ rise in answer similarity (Spearman $\rho=0.46$, $p=0.019$). Simple questions ap
 the harder ones that remain draw more similar answers.
 
 The counts in Table~\ref{tab:what} come from the same slope-change test as
-Section~\ref{sec:alike}, so, like those, they describe the direction of change around 2022Q4 rather
-than a break dated there.
+Section~\ref{sec:alike}, and the same placebo check applies. At fake pre-2022 dates the test reports a
+significant change in 78--90\% of cases for the subject-mix and number-of-subjects measures, and in
+29--47\% for same-subject convergence; calibrated against those dates, at most five corpora per measure
+remain and none survives the multiple-testing correction. The one exception is the same-question
+test, which flags only 8\% of fake dates, close to its nominal 5\%: its result---answers to the same
+question mostly do not converge---needs no correction. So the subject measures describe a direction
+of change that has been under way for years; they do not show a break at ChatGPT's release.
 
 Two cautions. Embedding topics are found in the same vector space in which similarity is measured,
 so they can mistake answers that converge in wording for ``fewer topics''. Tags, chosen by askers, do
@@ -471,7 +481,7 @@ Second encoder & BGE-small \citep{xiao2023cpack} on all 30 corpora: same verdict
 Number of topics & 25 and 100 instead of 50 topics: the same conclusions (within-topic convergence 9--12/14 high vs 3--5/12 low; diversity falls in 24--26/30). \\
 Sample size & Topic diversity and drift on fixed 100-text samples, as volumes fell after 2022: conclusions unchanged. \\
 Model answers & One versus three answers per question (Economics): mean similarity between answers 0.92, so one is enough. \\
-Placebo dates & Fake pre-2022 breaks: standard test finds a significant rise 57\% of the time (curved trend 10\%). Real change above all own placebos in 12/30; only Cross Validated passes every version; pooled SE $p=0.11$, high-load $p=0.08$ (Section~\ref{sec:timing}). \\
+Placebo dates & Fake pre-2022 breaks: standard test finds a significant rise 57\% of the time (curved trend 10\%). Real change above all own placebos in 12/30; only Cross Validated passes every version; pooled SE $p=0.11$, high-load $p=0.08$ (Section~\ref{sec:timing}). Subject measures (Table~\ref{tab:what}): 78--90\% false rate for mix and number of subjects, 8\% for same question; none survive calibration with BH. \\
 Objective load index & Text-complexity index agrees with our labels (AUC 0.86) and predicts the size of the rise ($\rho=0.51$, $p=0.007$). High vs low on curved-trend, placebo-scaled change: $p=0.013$. \\
 \bottomrule
 \end{tabularx}
@@ -528,8 +538,8 @@ by the timing analysis).
   no causal claim.
   \item \textbf{Counts use an over-sized test.} Per-site significance counts (Sections
   \ref{sec:alike}--\ref{sec:what}) come from a slope-change test that also flags most placebo dates;
-  read them as directions of change, not as dated breaks. Placebo calibration has been applied to
-  the main similarity measure only.
+  read them as directions of change, not as dated breaks. Placebo checks on every measure
+  (Sections~\ref{sec:timing} and \ref{sec:what}) leave almost no site with a change dated to 2022Q4.
   \item \textbf{Small effects.} Slope changes are on the order of $10^{-3}$ per quarter; with many
   quarters, small effects become significant. They accumulate to a meaningful share of the
   between-quarter variation, but they are not large.
