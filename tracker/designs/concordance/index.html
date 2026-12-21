@@ -8,202 +8,198 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Real-Time AI-Driven-Homogenization-Of-Ideas Tracker">
 <meta property="og:description" content="Google's top 5 answers to 100 everyday questions are 0.78 alike this week: 1.92 distinct answers out of 5.">
-<meta property="og:image" content="https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/assets/share.jpg">
+<meta property="og:image" content="https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/assets/share-robots.jpg">
 <meta property="og:url" content="https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b3b38">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/scene.webp" as="image" media="(min-width: 761px)">
-<link rel="preload" href="assets/scene-sm.webp" as="image" media="(max-width: 760px)">
 <style>
 @font-face { font-family: "Anybody"; src: url("fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
 @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
 :root {
-  --void: #061b1a;
-  --field: #0b3b38;
-  --field-2: #0f4a45;
-  --verdigris: #3d8a78;
-  --bone: #efe6d2;
-  --bone-2: #b3dccb;
-  --marigold: #f4b331;
-  --marigold-deep: #c98a12;
+  --bg: #ffffff;
+  --bg-2: #f6f7f8;
+  --fg: #202124;
+  --fg-2: #5f6368;
+  --accent: #d93025;
+  --rule: 32 33 36;
   --display: "Anybody", "Archivo", system-ui, sans-serif;
   --body: "Archivo", system-ui, sans-serif;
   --gut: clamp(18px, 3.4vw, 56px);
   --cut: 4.5vw;
-  color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { background: var(--field); scrollbar-color: var(--verdigris) var(--void); }
-body { margin: 0; color: var(--bone); font: 400 1.0625rem/1.55 var(--body); font-stretch: 100%;
+html { background: var(--bg-2); scrollbar-color: #bdc1c6 var(--bg); }
+body { margin: 0; color: var(--fg); font: 400 1.0625rem/1.55 var(--body); font-stretch: 100%;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-::selection { background: var(--marigold); color: var(--void); }
+::selection { background: var(--accent); color: var(--bg); }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
-a:hover { color: var(--marigold); }
-:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 img { display: block; max-width: 100%; }
 .wrap { padding-inline: var(--gut); max-width: 1680px; margin-inline: auto; }
+.top { background: var(--bg); }
 .num { font-variant-numeric: tabular-nums lining-nums; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- header strip */
-.strip { display: flex; align-items: center; gap: 24px; padding-block: 12px; border-bottom: 1px solid rgb(239 230 210 / .16);
+.strip { display: flex; align-items: center; gap: 24px; padding-block: 12px; border-bottom: 1px solid rgb(var(--rule) / .16);
   font: 600 .8125rem/1 var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }
 .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .mark svg { width: 18px; height: 22px; }
-.strip .week { color: var(--bone-2); font-weight: 500; }
+.strip .week { color: var(--fg-2); font-weight: 500; }
 .strip nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
 .strip nav a { text-decoration: none; }
-.btn { display: inline-flex; align-items: center; gap: .6em; background: var(--marigold); color: var(--void);
+.btn { display: inline-flex; align-items: center; gap: .6em; background: var(--accent); color: var(--bg);
   padding: .78em 1.1em .72em; text-decoration: none; font: 800 .8125rem/1 var(--display); font-stretch: 120%;
   letter-spacing: .08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   transition: background-color .2s cubic-bezier(.2,.7,.2,1); }
-.btn:hover { background: var(--bone); color: var(--void); }
+.btn:hover { background: var(--fg); color: var(--bg); }
 .btn svg { width: 14px; height: 10px; }
 
 /* ---------- title */
-.title { margin: 0; padding-top: clamp(16px, 1.8vw, 28px); white-space: nowrap; overflow: hidden; text-shadow: 0 1px 12px rgb(6 27 26 / .6);
+.title { margin: 0; padding-top: clamp(16px, 1.8vw, 28px); white-space: nowrap; overflow: hidden;
   font: 850 3vw/1 var(--display); font-stretch: 112%; letter-spacing: -.01em; text-transform: uppercase; }
 
 /* ---------- scene band */
 .scene { position: relative; z-index: 1; isolation: isolate; height: clamp(400px, 33vw, 620px); overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); margin-bottom: calc(var(--cut) * -1); }
 .scene picture { position: absolute; inset: 0; z-index: -1; }
-.scene img.bg { position: absolute; inset: -8% 0 0 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 58%; will-change: transform; }
-.scene::after { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgb(6 27 26 / .62) 0%, rgb(6 27 26 / 0) 22%, rgb(6 27 26 / 0) 40%, rgb(6 27 26 / .74) 90%),
-              linear-gradient(90deg, rgb(6 27 26 / 0) 40%, rgb(6 27 26 / .38) 100%); }
+.scene img.bg { position: absolute; inset: -8% 0 0 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 64%; will-change: transform; }
 .scene-inner { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: calc(var(--cut) + clamp(10px, 1.2vw, 22px)); }
 .verdict { position: relative; display: flex; align-items: flex-end; gap: clamp(18px, 2.2vw, 40px); align-self: flex-end; max-width: 60%; }
 .big { display: block; flex: none; margin-left: -.04em; font: 900 clamp(5rem, 10.5vw, 11.5rem)/.8 var(--display); font-stretch: 150%;
-  letter-spacing: -.04em; color: var(--marigold); }
-.verdict p { margin: 0 0 .2em; max-width: 31ch; background: rgb(6 27 26 / .94); border: 1px solid rgb(239 230 210 / .18); padding: .8em 1em .85em; font: 600 clamp(1.05rem, 1.45vw, 1.6rem)/1.28 var(--body); font-stretch: 96%; text-wrap: balance; }
-.verdict p strong { color: var(--marigold); font-weight: 750; }
+  letter-spacing: -.04em; color: var(--accent); }
+.verdict p { margin: 0 0 .2em; max-width: 31ch; background: rgb(0 0 0 / .94); border: 1px solid rgb(var(--rule) / .18); padding: .8em 1em .85em; font: 600 clamp(1.05rem, 1.45vw, 1.6rem)/1.28 var(--body); font-stretch: 96%; text-wrap: balance; }
+.verdict p strong { color: var(--accent); font-weight: 750; }
 
 /* ---------- chart panel */
-.panel { position: relative; background: var(--void); padding-top: calc(var(--cut) * .6); }
+.panel { position: relative; background: var(--bg); padding-top: calc(var(--cut) * .6); }
 .chart-wrap { position: relative; }
 .panel-top { padding-top: clamp(8px, 1.4vw, 20px); }
 .panel-top .title { text-shadow: none; padding-bottom: clamp(10px, 1.4vw, 22px); }
 @media (max-width: 760px) {
   .panel-top .title { white-space: normal; overflow: visible; font-size: clamp(1.7rem, 8.4vw, 2.6rem); line-height: 1.02; font-stretch: 75%; }
 }
-.method { margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(239 230 210 / .18); }
+.method { margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(var(--rule) / .18); }
 .method h2 { margin: 0 0 .7em; }
-.method ul { margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--bone); }
-.method li::marker { color: var(--marigold); }
-.method a { color: var(--marigold); }
-.scene-band { height: clamp(220px, 22vw, 380px); }
+.method ul { margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--fg); }
+.method li::marker { color: var(--accent); }
+.method a { color: var(--accent); }
+.scene.scene-band { height: clamp(260px, 30vw, 540px); background: var(--bg); clip-path: none; margin-bottom: 0; }
 .chart { display: block; width: 100%; height: auto; }
 .chart-m { display: none; }
-.chart .grid { stroke: rgb(239 230 210 / .09); stroke-width: 1; stroke-dasharray: 2 5; }
-.chart .axis { stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }
-.chart .tick-mark { stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }
-.chart .tick { fill: var(--bone-2); font: 500 13px var(--body); font-variant-numeric: tabular-nums; }
-.chart .axis-note { fill: var(--bone-2); font: 500 12px var(--body); }
-.chart .gap-label { fill: rgb(239 230 210 / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }
-.chart .line { fill: none; stroke: var(--marigold); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }
+.chart .grid { stroke: rgb(var(--rule) / .09); stroke-width: 1; stroke-dasharray: 2 5; }
+.chart .axis { stroke: rgb(var(--rule) / .55); stroke-width: 1.25; }
+.chart .tick-mark { stroke: rgb(var(--rule) / .55); stroke-width: 1.25; }
+.chart .tick { fill: var(--fg-2); font: 500 13px var(--body); font-variant-numeric: tabular-nums; }
+.chart .axis-note { fill: var(--fg-2); font: 500 12px var(--body); }
+.chart .gap-label { fill: rgb(var(--rule) / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.chart .fill-top { stop-color: var(--accent); stop-opacity: .28; }
+.chart .fill-bot { stop-color: var(--accent); stop-opacity: .03; }
 .chart .hit { fill: transparent; cursor: pointer; pointer-events: all; }
 .chart .pt { outline: none; cursor: pointer; }
-.chart .pt-dot { fill: var(--void); stroke: var(--marigold); stroke-width: 2; opacity: .28; transition: opacity .15s; pointer-events: none; }
-.chart .pt-val { fill: var(--bone); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
-  paint-order: stroke; stroke: var(--void); stroke-width: 4px; pointer-events: none; }
+.chart .pt-dot { fill: var(--bg); stroke: var(--accent); stroke-width: 2; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.chart .pt-val { fill: var(--fg); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 4px; pointer-events: none; }
 .chart .pt:hover .pt-dot, .chart .pt:focus-visible .pt-dot { opacity: 1; }
 .chart .pt:hover .pt-val, .chart .pt:focus-visible .pt-val { opacity: 1; }
 .chart .pt:focus-visible .pt-dot { stroke-width: 3; }
-.chart .live-dot { fill: var(--marigold); }
-.chart .live-ring { fill: none; stroke: var(--marigold); stroke-width: 1.5; opacity: 0; }
-.chart .end-val { fill: var(--marigold); font: 850 26px var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }
-.chart .end-chg { fill: var(--bone); font: 600 14px var(--body); }
-.chart .end-chg-n { fill: var(--marigold); font-weight: 800; }
-.chart .fig-label { fill: var(--bone); font: 700 12px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }
+.chart .live-dot { fill: var(--accent); }
+.chart .live-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
+.chart .end-val { fill: var(--accent); font: 850 26px var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }
+.chart .end-chg { fill: var(--fg); font: 600 14px var(--body); }
+.chart .end-chg-n { fill: var(--accent); font-weight: 800; }
+.chart .fig-label { fill: var(--fg); font: 700 12px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }
 .readout { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px;
-  padding-block: 14px 30px; border-top: 1px solid rgb(239 230 210 / .14); color: var(--bone-2); font-size: .95rem; }
-.readout .change { color: var(--bone); font-weight: 600; }
-.readout .change b { color: var(--marigold); font: 800 1.1em var(--body); font-variant-numeric: tabular-nums; }
+  padding-block: 14px 30px; border-top: 1px solid rgb(var(--rule) / .14); color: var(--fg-2); font-size: .95rem; }
+.readout .change { color: var(--fg); font-weight: 600; }
+.readout .change b { color: var(--accent); font: 800 1.1em var(--body); font-variant-numeric: tabular-nums; }
 
 /* ---------- this week, as a rolling crawl */
-.crawl-band { position: relative; background: var(--void); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); border-top: 1px solid rgb(239 230 210 / .1); }
+.crawl-band { position: relative; background: var(--bg); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); border-top: 1px solid rgb(var(--rule) / .1); }
 .crawl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.crawl-head .plate-label { color: var(--bone-2); }
-.crawl-toggle { font: 650 .75rem/1 var(--display); font-stretch: 115%; letter-spacing: .08em; text-transform: uppercase; color: var(--bone);
-  background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }
-.crawl-toggle:hover { border-color: var(--marigold); color: var(--marigold); }
+.crawl-head .plate-label { color: var(--fg-2); }
+.crawl-toggle { font: 650 .75rem/1 var(--display); font-stretch: 115%; letter-spacing: .08em; text-transform: uppercase; color: var(--fg);
+  background: transparent; border: 1px solid rgb(var(--rule) / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }
+.crawl-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .crawl { height: clamp(280px, 32vw, 400px); overflow: hidden; perspective: 560px; perspective-origin: 50% 0;
   mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
 .crawl-inner { max-width: 38ch; margin-inline: auto; padding-block: 0 8%;
   transform: rotateX(24deg) translateY(var(--crawl-start, 40%)); transform-origin: 50% 0; text-align: center;
-  font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--bone); text-wrap: pretty; }
+  font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--fg); text-wrap: pretty; }
 .crawl-inner p { margin: 0 0 1.05em; }
-.crawl-inner b { color: var(--marigold); font-weight: 850; font-variant-numeric: tabular-nums; }
+.crawl-inner b { color: var(--accent); font-weight: 850; font-variant-numeric: tabular-nums; }
 
 /* ---------- sections */
 section { position: relative; }
 .s-pad { padding-block: clamp(64px, 8vw, 128px); }
 h2 { margin: 0 0 .5em; font: 850 clamp(2.2rem, 4.6vw, 4.6rem)/.95 var(--display); font-stretch: 140%; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
-h2 em { font-style: normal; color: var(--marigold); }
-.lede { max-width: 62ch; color: var(--bone-2); font-size: 1.125rem; margin: 0 0 2.2em; }
-.lede strong { color: var(--bone); font-weight: 650; }
+h2 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 62ch; color: var(--fg-2); font-size: 1.125rem; margin: 0 0 2.2em; }
+.lede strong { color: var(--fg); font-weight: 650; }
 
 /* how it works: five slots */
 .how { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
 .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); }
-.slot { position: relative; aspect-ratio: 52 / 78; background: var(--void); overflow: hidden; border: 1px solid rgb(239 230 210 / .14); }
-.slot img { position: absolute; left: 50%; bottom: 6%; width: 78%; transform: translateX(-50%); height: auto; }
-.slot::before { content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--f) * 100%); background: var(--marigold); z-index: 1;
+.slot { position: relative; aspect-ratio: 52 / 78; background: var(--bg); overflow: hidden; border: 1px solid rgb(var(--rule) / .14); }
+.slot img { position: absolute; left: 50%; bottom: 6%; width: 62%; transform: translateX(-50%); height: auto; }
+.slot::before { content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--f) * 100%); background: var(--accent); z-index: 1;
   transition: height .7s cubic-bezier(.16,1,.3,1); }
-.slots-caption { display: flex; justify-content: space-between; margin-top: 12px; color: var(--bone-2); font-size: .875rem; }
-.slots-caption b { color: var(--marigold); font-weight: 700; }
-.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(239 230 210 / .16); border: 1px solid rgb(239 230 210 / .16); margin-top: 28px; }
-.plate { background: var(--field); padding: 16px 18px 18px; display: grid; gap: 6px; }
-.plate-label { font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--bone-2); }
-.plate-val { font: 850 clamp(2rem, 3.4vw, 3rem)/1 var(--display); font-stretch: 140%; color: var(--bone); }
-.plate p { margin: 0; font-size: .9375rem; color: var(--bone-2); }
+.slots-caption { display: flex; justify-content: space-between; margin-top: 12px; color: var(--fg-2); font-size: .875rem; }
+.slots-caption b { color: var(--accent); font-weight: 700; }
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(var(--rule) / .16); border: 1px solid rgb(var(--rule) / .16); margin-top: 28px; }
+.plate { background: var(--bg-2); padding: 16px 18px 18px; display: grid; gap: 6px; }
+.plate-label { font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
+.plate-val { font: 850 clamp(2rem, 3.4vw, 3rem)/1 var(--display); font-stretch: 140%; color: var(--fg); }
+.plate p { margin: 0; font-size: .9375rem; color: var(--fg-2); }
 
 /* scan the ranks: question slider */
-.scan { background: var(--void); }
+.scan { background: var(--bg); }
 .scan-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
-.dossier { border: 1px solid rgb(239 230 210 / .18); background: var(--field); }
-.dossier-head { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; border-bottom: 1px solid rgb(239 230 210 / .14); }
+.dossier { border: 1px solid rgb(var(--rule) / .18); background: var(--bg-2); }
+.dossier-head { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; border-bottom: 1px solid rgb(var(--rule) / .14); }
 .dossier-q { grid-column: 1 / -1; margin: 6px 0 0; min-height: 2.5em; font: 750 clamp(1.35rem, 2.2vw, 2rem)/1.15 var(--display); font-stretch: 105%; text-wrap: balance; }
 .dossier-body { display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: center; padding: 20px; }
-.dossier-sim { font: 900 clamp(3.2rem, 6vw, 5.4rem)/.85 var(--display); font-stretch: 150%; color: var(--marigold); letter-spacing: -.03em; }
-.scale { position: relative; height: 10px; background: rgb(239 230 210 / .12); margin-top: 6px; }
-.scale span { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--marigold); transition: width .5s cubic-bezier(.16,1,.3,1); }
-.scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--bone-2); }
+.dossier-sim { font: 900 clamp(3.2rem, 6vw, 5.4rem)/.85 var(--display); font-stretch: 150%; color: var(--accent); letter-spacing: -.03em; }
+.scale { position: relative; height: 10px; background: rgb(var(--rule) / .12); margin-top: 6px; }
+.scale span { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--accent); transition: width .5s cubic-bezier(.16,1,.3,1); }
+.scale-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--fg-2); }
 .dossier .slots { grid-column: 1 / -1; }
 .dossier .slots-caption { grid-column: 1 / -1; margin-top: -8px; }
 .picker { margin-top: 26px; }
 .picker label { display: block; margin-bottom: 10px; }
 .range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
-.range::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--bone-2), var(--marigold)); }
-.range::-moz-range-track { height: 4px; background: linear-gradient(90deg, var(--bone-2), var(--marigold)); }
-.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 30px; margin-top: -13px; background: var(--bone); border: 3px solid var(--void); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
-.range::-moz-range-thumb { width: 22px; height: 30px; background: var(--bone); border: 0; border-radius: 0; }
-.range-ends { display: flex; justify-content: space-between; gap: 16px; font-size: .875rem; color: var(--bone-2); }
+.range::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }
+.range::-moz-range-track { height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 30px; margin-top: -13px; background: var(--fg); border: 3px solid var(--bg); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
+.range::-moz-range-thumb { width: 22px; height: 30px; background: var(--fg); border: 0; border-radius: 0; }
+.range-ends { display: flex; justify-content: space-between; gap: 16px; font-size: .875rem; color: var(--fg-2); }
 .jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.jump { font: 650 .8125rem/1 var(--display); font-stretch: 115%; letter-spacing: .06em; text-transform: uppercase; color: var(--bone);
-  background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }
-.jump:hover { border-color: var(--marigold); color: var(--marigold); }
+.jump { font: 650 .8125rem/1 var(--display); font-stretch: 115%; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
+  background: transparent; border: 1px solid rgb(var(--rule) / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }
+.jump:hover { border-color: var(--accent); color: var(--accent); }
 
 /* sectors */
 .sectors { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.sector { display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgb(239 230 210 / .12); }
-.sector .plate-label { color: var(--bone); font-size: .875rem; }
-.bar { position: relative; height: 22px; background: rgb(239 230 210 / .08); }
-.bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--bone); }
-.sector:first-child .bar span { background: var(--marigold); }
+.sector { display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgb(var(--rule) / .12); }
+.sector .plate-label { color: var(--fg); font-size: .875rem; }
+.bar { position: relative; height: 22px; background: rgb(var(--rule) / .08); }
+.bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--fg); }
+.sector:first-child .bar span { background: var(--accent); }
 .sector-val { text-align: right; font: 800 1.5rem/1 var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }
-.sector-axis { display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; padding-top: 8px; font-size: .8125rem; color: var(--bone-2); }
+.sector-axis { display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; padding-top: 8px; font-size: .8125rem; color: var(--fg-2); }
 .sector-axis span:nth-child(2) { display: flex; justify-content: space-between; }
 
 /* massed ranks */
-.ranks { overflow: hidden; padding-block: clamp(36px, 5vw, 72px); background: var(--field); border-block: 1px solid rgb(239 230 210 / .12); }
+.ranks { overflow: hidden; padding-block: clamp(36px, 5vw, 72px); background: var(--bg-2); border-block: 1px solid rgb(var(--rule) / .12); }
 .rank { margin: 0; white-space: nowrap; font: 800 clamp(1.6rem, 3.6vw, 3.4rem)/1.02 var(--display); font-stretch: 50%; letter-spacing: .01em;
-  text-transform: uppercase; color: rgb(179 220 203 / .3); }
+  text-transform: uppercase; color: rgb(var(--rule) / .24); }
 .rank span { display: inline-block; }
-.rank-accent { color: var(--marigold); font-stretch: 150%; font-weight: 900; padding-left: var(--gut); }
+.rank-accent { color: var(--accent); font-stretch: 150%; font-weight: 900; padding-left: var(--gut); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .rank:not(.rank-accent) span { animation: march linear both; animation-timeline: view(); }
@@ -214,24 +210,24 @@ h2 em { font-style: normal; color: var(--marigold); }
 /* record */
 .record-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-caption { text-align: left; margin-bottom: 10px; color: var(--bone-2); font-size: .875rem; }
-th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid rgb(239 230 210 / .12); font-weight: 400; }
-thead th { font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--bone-2); }
+caption { text-align: left; margin-bottom: 10px; color: var(--fg-2); font-size: .875rem; }
+th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid rgb(var(--rule) / .12); font-weight: 400; }
+thead th { font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
 td:last-child, th:last-child { text-align: right; }
-td:nth-child(2), thead th:nth-child(2) { text-align: right; padding-right: 8%; color: var(--bone-2); }
-tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
+td:nth-child(2), thead th:nth-child(2) { text-align: right; padding-right: 8%; color: var(--fg-2); }
+tbody tr:last-child td:last-child { color: var(--accent); font-weight: 700; }
 
 /* close */
-.close { background: var(--void); text-align: left; overflow: hidden; }
+.close { background: var(--bg); text-align: left; overflow: hidden; }
 .close h2 { max-width: 16ch; }
 .close-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
-.legion { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgb(239 230 210 / .1); border: 1px solid rgb(239 230 210 / .1); }
-.unit { background: var(--void); padding: 10px 8px 8px; display: grid; justify-items: center; gap: 6px; }
-.unit img { width: 72%; height: auto; }
-.unit span { font: 600 .625rem/1 var(--display); font-stretch: 110%; letter-spacing: .12em; color: rgb(239 230 210 / .66); font-variant-numeric: tabular-nums; }
+.legion { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgb(var(--rule) / .1); border: 1px solid rgb(var(--rule) / .1); }
+.unit { background: var(--bg); padding: 10px 8px 8px; display: grid; justify-items: center; gap: 6px; }
+.unit img { width: 46%; height: auto; }
+.unit span { font: 600 .625rem/1 var(--display); font-stretch: 110%; letter-spacing: .12em; color: rgb(var(--rule) / .66); font-variant-numeric: tabular-nums; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 8px; }
 .actions .btn { font-size: .9375rem; padding: 1em 1.3em .95em; }
-.foot { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 22px 28px; border-top: 1px solid rgb(239 230 210 / .12); color: var(--bone-2); font-size: .8125rem; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 22px 28px; border-top: 1px solid rgb(var(--rule) / .12); color: var(--fg-2); font-size: .8125rem; }
 
 /* ---------- motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -286,9 +282,9 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
   .scene .verdict { padding-inline: var(--gut); max-width: none; align-self: stretch; }
   .scene picture { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; }
   .scene img.bg { inset: -6% 0 0 0; height: 112%; object-position: 24% 50%; }
-  .scene { background: var(--field); }
+  .scene { background: var(--bg-2); }
+  .scene.scene-band { height: auto; }
   .scene::after { display: none; }
-  .scene picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 59 56 / 0) 52%, var(--field) 100%); }
   .scene .verdict { display: block; margin-top: -16vw; padding-bottom: calc(var(--cut) + 34px); }
   .verdict p { background: none; border: 0; padding: 0; }
   .big { font-size: 29vw; margin-bottom: 14px; }
@@ -309,9 +305,10 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 </style>
 </head>
 <body>
+<div class="top">
 <header class="wrap strip">
   <a class="mark" href="./" aria-label="Homogenization Tracker, home">
-    <svg viewBox="0 0 18 22" aria-hidden="true"><ellipse cx="9" cy="8" rx="7.2" ry="7.6" fill="#efe6d2"/><rect x="8.2" y="1.2" width="1.6" height="5.2" fill="#e8a317"/><rect x="3.2" y="6.2" width="11.6" height="2.4" rx="0.6" fill="#1a3d36"/><path d="M4.2 10.2 Q9 13.2 13.8 10.2 L12.6 14.2 Q9 15.4 5.4 14.2 Z" fill="#efe6d2"/><rect x="4" y="16.2" width="10" height="2.2" fill="#1a3d36"/><rect x="2" y="18.8" width="14" height="2.4" fill="#efe6d2"/></svg>
+    <svg viewBox="0 0 18 22" aria-hidden="true"><rect x="8.2" y="0.5" width="1.6" height="4" fill="currentColor"/><rect x="2" y="4.5" width="14" height="11" fill="currentColor"/><circle cx="6" cy="9" r="1.9" style="fill:var(--accent)"/><circle cx="12" cy="9" r="1.9" style="fill:var(--accent)"/><rect x="5.5" y="12" width="7" height="1.6" style="fill:var(--bg)"/><rect x="0.5" y="7.5" width="1.5" height="4" style="fill:var(--accent)"/><rect x="16" y="7.5" width="1.5" height="4" style="fill:var(--accent)"/><rect x="4" y="17" width="10" height="4.5" fill="currentColor"/></svg>
     <span>Homogenization Tracker</span>
   </a>
   <span class="week num"><span class="wk">Week 13 · </span>21 Dec 2026</span>
@@ -320,118 +317,113 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
     <a class="btn" href="../../dashboard/">All 100 questions <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="panel panel-top" aria-labelledby="page-title">
   <div class="wrap">
     <h1 class="title" id="page-title" data-fit>Real-Time AI-Driven-Homogenization-Of-Ideas Tracker</h1>
     <figure class="chart-wrap" style="margin:0">
-      <svg class="chart chart-d" viewBox="0 0 1200 380" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-d" preserveAspectRatio="xMidYMid meet">
+      <svg class="chart chart-d" viewBox="0 0 1200 500" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-d" preserveAspectRatio="xMidYMid meet">
 <desc id="chart-desc-d">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770; 14 Dec 2026: 0.780; 21 Dec 2026: 0.784.</desc>
-<text class="tick" x="48" y="346.0" text-anchor="end">0.65</text>
-<line class="grid" x1="58" x2="1182" y1="278.0" y2="278.0"/>
-<text class="tick" x="48" y="282.0" text-anchor="end">0.70</text>
-<line class="grid" x1="58" x2="1182" y1="214.0" y2="214.0"/>
-<text class="tick" x="48" y="218.0" text-anchor="end">0.75</text>
-<line class="grid" x1="58" x2="1182" y1="150.0" y2="150.0"/>
-<text class="tick" x="48" y="154.0" text-anchor="end">0.80</text>
-<line class="grid" x1="58" x2="1182" y1="86.0" y2="86.0"/>
-<text class="tick" x="48" y="90.0" text-anchor="end">0.85</text>
-<line class="axis" x1="58" x2="58" y1="80.0" y2="342.0"/>
-<line class="axis" x1="58" x2="1182" y1="342.0" y2="342.0"/>
-<line class="tick-mark" x1="105.8" x2="105.8" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="105.8" y="364.0" text-anchor="middle">10/04/26</text>
-<line class="tick-mark" x1="201.5" x2="201.5" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="201.5" y="364.0" text-anchor="middle">10/12/26</text>
-<line class="tick-mark" x1="285.2" x2="285.2" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="285.2" y="364.0" text-anchor="middle">10/19/26</text>
-<line class="tick-mark" x1="368.9" x2="368.9" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="368.9" y="364.0" text-anchor="middle">10/26/26</text>
-<line class="tick-mark" x1="452.6" x2="452.6" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="452.6" y="364.0" text-anchor="middle">11/02/26</text>
-<line class="tick-mark" x1="536.3" x2="536.3" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="536.3" y="364.0" text-anchor="middle">11/09/26</text>
-<line class="tick-mark" x1="620.0" x2="620.0" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="620.0" y="364.0" text-anchor="middle">11/16/26</text>
-<line class="tick-mark" x1="703.7" x2="703.7" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="703.7" y="364.0" text-anchor="middle">11/23/26</text>
-<line class="tick-mark" x1="787.4" x2="787.4" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="787.4" y="364.0" text-anchor="middle">11/30/26</text>
-<line class="tick-mark" x1="871.1" x2="871.1" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="871.1" y="364.0" text-anchor="middle">12/07/26</text>
-<line class="tick-mark" x1="954.8" x2="954.8" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="954.8" y="364.0" text-anchor="middle">12/14/26</text>
-<line class="tick-mark" x1="1038.5" x2="1038.5" y1="342.0" y2="347.0"/>
-<text class="tick tick-x" x="1038.5" y="364.0" text-anchor="middle">12/21/26</text>
-<text class="fig-label" x="1182.0" y="29.5" text-anchor="end">Where AI is leading - homogenization of ideas</text>
-<g class="fig fig-units">
-<image href="assets/clone-unit.webp" x="1023.0" y="37.5" width="36" height="40.5"/>
-<image href="assets/clone-unit.webp" x="1064.0" y="37.5" width="36" height="40.5"/>
-<image href="assets/clone-unit.webp" x="1105.0" y="37.5" width="36" height="40.5"/>
-<image href="assets/clone-unit.webp" x="1146.0" y="37.5" width="36" height="40.5"/>
-</g>
-<path class="line" d="M105.8,275.9 L117.8,237.5 L201.5,222.5 L285.2,165.5 L368.9,175.6 L452.6,184.7 L536.3,178.8 L620.0,175.7 L703.7,163.3 L787.4,166.8 L871.1,188.9 L954.8,175.7 L1038.5,170.8" pathLength="1"/>
-<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="105.8" cy="275.9" r="18"/><circle class="pt-dot" cx="105.8" cy="275.9" r="4.5"/><text class="pt-val" x="105.8" y="263.9" text-anchor="middle">0.70 · 10/04/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="117.8" cy="237.5" r="18"/><circle class="pt-dot" cx="117.8" cy="237.5" r="4.5"/><text class="pt-val" x="117.8" y="225.5" text-anchor="middle">0.73 · 10/05/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="201.5" cy="222.5" r="18"/><circle class="pt-dot" cx="201.5" cy="222.5" r="4.5"/><text class="pt-val" x="201.5" y="210.5" text-anchor="middle">0.74 · 10/12/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="285.2" cy="165.5" r="18"/><circle class="pt-dot" cx="285.2" cy="165.5" r="4.5"/><text class="pt-val" x="285.2" y="153.5" text-anchor="middle">0.79 · 10/19/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="368.9" cy="175.6" r="18"/><circle class="pt-dot" cx="368.9" cy="175.6" r="4.5"/><text class="pt-val" x="368.9" y="163.6" text-anchor="middle">0.78 · 10/26/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="452.6" cy="184.7" r="18"/><circle class="pt-dot" cx="452.6" cy="184.7" r="4.5"/><text class="pt-val" x="452.6" y="172.7" text-anchor="middle">0.77 · 11/02/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="536.3" cy="178.8" r="18"/><circle class="pt-dot" cx="536.3" cy="178.8" r="4.5"/><text class="pt-val" x="536.3" y="166.8" text-anchor="middle">0.78 · 11/09/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="620.0" cy="175.7" r="18"/><circle class="pt-dot" cx="620.0" cy="175.7" r="4.5"/><text class="pt-val" x="620.0" y="163.7" text-anchor="middle">0.78 · 11/16/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="703.7" cy="163.3" r="18"/><circle class="pt-dot" cx="703.7" cy="163.3" r="4.5"/><text class="pt-val" x="703.7" y="151.3" text-anchor="middle">0.79 · 11/23/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="787.4" cy="166.8" r="18"/><circle class="pt-dot" cx="787.4" cy="166.8" r="4.5"/><text class="pt-val" x="787.4" y="154.8" text-anchor="middle">0.79 · 11/30/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="7 Dec 2026: 0.770"><circle class="hit" cx="871.1" cy="188.9" r="18"/><circle class="pt-dot" cx="871.1" cy="188.9" r="4.5"/><text class="pt-val" x="871.1" y="176.9" text-anchor="middle">0.77 · 12/07/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="14 Dec 2026: 0.780"><circle class="hit" cx="954.8" cy="175.7" r="18"/><circle class="pt-dot" cx="954.8" cy="175.7" r="4.5"/><text class="pt-val" x="954.8" y="163.7" text-anchor="middle">0.78 · 12/14/26</text></g>
-<circle class="live-ring" cx="1038.5" cy="170.8" r="13"/>
-<circle class="live-dot" cx="1038.5" cy="170.8" r="6"/>
-<text class="end-val" x="1052.5" y="178.8">0.78</text>
+<text class="tick" x="48" y="466.0" text-anchor="end">0.65</text>
+<line class="grid" x1="58" x2="1182" y1="403.2" y2="403.2"/>
+<text class="tick" x="48" y="407.2" text-anchor="end">0.70</text>
+<line class="grid" x1="58" x2="1182" y1="344.5" y2="344.5"/>
+<text class="tick" x="48" y="348.5" text-anchor="end">0.75</text>
+<line class="grid" x1="58" x2="1182" y1="285.7" y2="285.7"/>
+<text class="tick" x="48" y="289.7" text-anchor="end">0.80</text>
+<line class="grid" x1="58" x2="1182" y1="227.0" y2="227.0"/>
+<text class="tick" x="48" y="231.0" text-anchor="end">0.85</text>
+<line class="axis" x1="58" x2="58" y1="221.0" y2="462.0"/>
+<line class="axis" x1="58" x2="1182" y1="462.0" y2="462.0"/>
+<line class="tick-mark" x1="105.8" x2="105.8" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="105.8" y="484.0" text-anchor="middle">10/04/26</text>
+<line class="tick-mark" x1="201.5" x2="201.5" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="201.5" y="484.0" text-anchor="middle">10/12/26</text>
+<line class="tick-mark" x1="285.2" x2="285.2" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="285.2" y="484.0" text-anchor="middle">10/19/26</text>
+<line class="tick-mark" x1="368.9" x2="368.9" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="368.9" y="484.0" text-anchor="middle">10/26/26</text>
+<line class="tick-mark" x1="452.6" x2="452.6" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="452.6" y="484.0" text-anchor="middle">11/02/26</text>
+<line class="tick-mark" x1="536.3" x2="536.3" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="536.3" y="484.0" text-anchor="middle">11/09/26</text>
+<line class="tick-mark" x1="620.0" x2="620.0" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="620.0" y="484.0" text-anchor="middle">11/16/26</text>
+<line class="tick-mark" x1="703.7" x2="703.7" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="703.7" y="484.0" text-anchor="middle">11/23/26</text>
+<line class="tick-mark" x1="787.4" x2="787.4" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="787.4" y="484.0" text-anchor="middle">11/30/26</text>
+<line class="tick-mark" x1="871.1" x2="871.1" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="871.1" y="484.0" text-anchor="middle">12/07/26</text>
+<line class="tick-mark" x1="954.8" x2="954.8" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="954.8" y="484.0" text-anchor="middle">12/14/26</text>
+<line class="tick-mark" x1="1038.5" x2="1038.5" y1="462.0" y2="467.0"/>
+<text class="tick tick-x" x="1038.5" y="484.0" text-anchor="middle">12/21/26</text>
+<text class="fig-label" x="826.0" y="213.0" text-anchor="end">Where AI is leading - homogenization of ideas</text>
+<image class="fig" href="assets/robots.webp" x="842.0" y="10.2" width="340" height="210.8"/>
+<defs><linearGradient id="fill-d" x1="0" x2="0" y1="0" y2="1"><stop class="fill-top" offset="0"/><stop class="fill-bot" offset="1"/></linearGradient></defs>
+<path class="area" d="M105.8,462.0 L105.8,401.3 L117.8,366.1 L201.5,352.3 L285.2,300.0 L368.9,309.2 L452.6,317.6 L536.3,312.2 L620.0,309.4 L703.7,297.9 L787.4,301.1 L871.1,321.5 L954.8,309.3 L1038.5,304.9 L1038.5,462.0 Z" fill="url(#fill-d)"/>
+<path class="line" d="M105.8,401.3 L117.8,366.1 L201.5,352.3 L285.2,300.0 L368.9,309.2 L452.6,317.6 L536.3,312.2 L620.0,309.4 L703.7,297.9 L787.4,301.1 L871.1,321.5 L954.8,309.3 L1038.5,304.9" pathLength="1"/>
+<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="105.8" cy="401.3" r="18"/><circle class="pt-dot" cx="105.8" cy="401.3" r="4.5"/><text class="pt-val" x="105.8" y="389.3" text-anchor="middle">0.70 · 10/04/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="117.8" cy="366.1" r="18"/><circle class="pt-dot" cx="117.8" cy="366.1" r="4.5"/><text class="pt-val" x="117.8" y="354.1" text-anchor="middle">0.73 · 10/05/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="201.5" cy="352.3" r="18"/><circle class="pt-dot" cx="201.5" cy="352.3" r="4.5"/><text class="pt-val" x="201.5" y="340.3" text-anchor="middle">0.74 · 10/12/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="285.2" cy="300.0" r="18"/><circle class="pt-dot" cx="285.2" cy="300.0" r="4.5"/><text class="pt-val" x="285.2" y="288.0" text-anchor="middle">0.79 · 10/19/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="368.9" cy="309.2" r="18"/><circle class="pt-dot" cx="368.9" cy="309.2" r="4.5"/><text class="pt-val" x="368.9" y="297.2" text-anchor="middle">0.78 · 10/26/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="452.6" cy="317.6" r="18"/><circle class="pt-dot" cx="452.6" cy="317.6" r="4.5"/><text class="pt-val" x="452.6" y="305.6" text-anchor="middle">0.77 · 11/02/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="536.3" cy="312.2" r="18"/><circle class="pt-dot" cx="536.3" cy="312.2" r="4.5"/><text class="pt-val" x="536.3" y="300.2" text-anchor="middle">0.78 · 11/09/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="620.0" cy="309.4" r="18"/><circle class="pt-dot" cx="620.0" cy="309.4" r="4.5"/><text class="pt-val" x="620.0" y="297.4" text-anchor="middle">0.78 · 11/16/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="703.7" cy="297.9" r="18"/><circle class="pt-dot" cx="703.7" cy="297.9" r="4.5"/><text class="pt-val" x="703.7" y="285.9" text-anchor="middle">0.79 · 11/23/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="787.4" cy="301.1" r="18"/><circle class="pt-dot" cx="787.4" cy="301.1" r="4.5"/><text class="pt-val" x="787.4" y="289.1" text-anchor="middle">0.79 · 11/30/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="7 Dec 2026: 0.770"><circle class="hit" cx="871.1" cy="321.5" r="18"/><circle class="pt-dot" cx="871.1" cy="321.5" r="4.5"/><text class="pt-val" x="871.1" y="309.5" text-anchor="middle">0.77 · 12/07/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="14 Dec 2026: 0.780"><circle class="hit" cx="954.8" cy="309.3" r="18"/><circle class="pt-dot" cx="954.8" cy="309.3" r="4.5"/><text class="pt-val" x="954.8" y="297.3" text-anchor="middle">0.78 · 12/14/26</text></g>
+<circle class="live-ring" cx="1038.5" cy="304.9" r="13"/>
+<circle class="live-dot" cx="1038.5" cy="304.9" r="6"/>
+<text class="end-val" x="1052.5" y="312.9">0.78</text>
 </svg>
-      <svg class="chart chart-m" viewBox="0 0 420 440" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-m" preserveAspectRatio="xMidYMid meet">
+      <svg class="chart chart-m" viewBox="0 0 420 560" aria-label="Average similarity of Google's top 5 answers, week by week" aria-describedby="chart-desc-m" preserveAspectRatio="xMidYMid meet">
 <desc id="chart-desc-m">Line chart; the vertical axis is zoomed to 0.65–0.85 of a scale where 0 means all five answers differ and 1 means they are identical. 4 Oct 2026: 0.702; 5 Oct 2026: 0.732; 12 Oct 2026: 0.743; 19 Oct 2026: 0.788; 26 Oct 2026: 0.780; 2 Nov 2026: 0.773; 9 Nov 2026: 0.778; 16 Nov 2026: 0.780; 23 Nov 2026: 0.790; 30 Nov 2026: 0.787; 7 Dec 2026: 0.770; 14 Dec 2026: 0.780; 21 Dec 2026: 0.784.</desc>
-<text class="tick" x="34" y="404.0" text-anchor="end">0.65</text>
-<line class="grid" x1="44" x2="406" y1="322.0" y2="322.0"/>
-<text class="tick" x="34" y="326.0" text-anchor="end">0.70</text>
-<line class="grid" x1="44" x2="406" y1="244.0" y2="244.0"/>
-<text class="tick" x="34" y="248.0" text-anchor="end">0.75</text>
-<line class="grid" x1="44" x2="406" y1="166.0" y2="166.0"/>
-<text class="tick" x="34" y="170.0" text-anchor="end">0.80</text>
-<line class="grid" x1="44" x2="406" y1="88.0" y2="88.0"/>
-<text class="tick" x="34" y="92.0" text-anchor="end">0.85</text>
-<line class="axis" x1="44" x2="44" y1="82.0" y2="400.0"/>
-<line class="axis" x1="44" x2="406" y1="400.0" y2="400.0"/>
-<line class="tick-mark" x1="63.1" x2="63.1" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="63.1" y="422.0" text-anchor="middle">10/04/26</text>
-<line class="tick-mark" x1="132.9" x2="132.9" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="132.9" y="422.0" text-anchor="middle">10/26/26</text>
-<line class="tick-mark" x1="199.6" x2="199.6" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="199.6" y="422.0" text-anchor="middle">11/16/26</text>
-<line class="tick-mark" x1="310.7" x2="310.7" y1="400.0" y2="405.0"/>
-<text class="tick tick-x" x="310.7" y="422.0" text-anchor="middle">12/21/26</text>
-<text class="fig-label" x="406.0" y="33.0" text-anchor="end">Where AI is leading -</text>
-<text class="fig-label" x="406.0" y="49.0" text-anchor="end">homogenization of ideas</text>
-<g class="fig fig-units">
-<image href="assets/clone-unit.webp" x="304.0" y="57.0" width="24" height="27.0"/>
-<image href="assets/clone-unit.webp" x="330.0" y="57.0" width="24" height="27.0"/>
-<image href="assets/clone-unit.webp" x="356.0" y="57.0" width="24" height="27.0"/>
-<image href="assets/clone-unit.webp" x="382.0" y="57.0" width="24" height="27.0"/>
-</g>
-<path class="line" d="M63.1,319.4 L66.2,272.7 L88.5,254.4 L110.7,184.9 L132.9,197.2 L155.1,208.2 L177.4,201.1 L199.6,197.3 L221.8,182.2 L244.1,186.4 L266.3,213.4 L288.5,197.3 L310.7,191.4" pathLength="1"/>
-<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="63.1" cy="319.4" r="18"/><circle class="pt-dot" cx="63.1" cy="319.4" r="4.5"/><text class="pt-val" x="63.1" y="307.4" text-anchor="middle">0.70 · 10/04/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="66.2" cy="272.7" r="18"/><circle class="pt-dot" cx="66.2" cy="272.7" r="4.5"/><text class="pt-val" x="66.2" y="260.7" text-anchor="middle">0.73 · 10/05/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="88.5" cy="254.4" r="18"/><circle class="pt-dot" cx="88.5" cy="254.4" r="4.5"/><text class="pt-val" x="88.5" y="242.4" text-anchor="middle">0.74 · 10/12/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="110.7" cy="184.9" r="18"/><circle class="pt-dot" cx="110.7" cy="184.9" r="4.5"/><text class="pt-val" x="110.7" y="172.9" text-anchor="middle">0.79 · 10/19/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="132.9" cy="197.2" r="18"/><circle class="pt-dot" cx="132.9" cy="197.2" r="4.5"/><text class="pt-val" x="132.9" y="185.2" text-anchor="middle">0.78 · 10/26/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="155.1" cy="208.2" r="18"/><circle class="pt-dot" cx="155.1" cy="208.2" r="4.5"/><text class="pt-val" x="155.1" y="196.2" text-anchor="middle">0.77 · 11/02/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="177.4" cy="201.1" r="18"/><circle class="pt-dot" cx="177.4" cy="201.1" r="4.5"/><text class="pt-val" x="177.4" y="189.1" text-anchor="middle">0.78 · 11/09/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="199.6" cy="197.3" r="18"/><circle class="pt-dot" cx="199.6" cy="197.3" r="4.5"/><text class="pt-val" x="199.6" y="185.3" text-anchor="middle">0.78 · 11/16/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="221.8" cy="182.2" r="18"/><circle class="pt-dot" cx="221.8" cy="182.2" r="4.5"/><text class="pt-val" x="221.8" y="170.2" text-anchor="middle">0.79 · 11/23/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="244.1" cy="186.4" r="18"/><circle class="pt-dot" cx="244.1" cy="186.4" r="4.5"/><text class="pt-val" x="244.1" y="174.4" text-anchor="middle">0.79 · 11/30/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="7 Dec 2026: 0.770"><circle class="hit" cx="266.3" cy="213.4" r="18"/><circle class="pt-dot" cx="266.3" cy="213.4" r="4.5"/><text class="pt-val" x="266.3" y="201.4" text-anchor="middle">0.77 · 12/07/26</text></g>
-<g class="pt" tabindex="0" role="img" aria-label="14 Dec 2026: 0.780"><circle class="hit" cx="288.5" cy="197.3" r="18"/><circle class="pt-dot" cx="288.5" cy="197.3" r="4.5"/><text class="pt-val" x="288.5" y="185.3" text-anchor="middle">0.78 · 12/14/26</text></g>
-<circle class="live-ring" cx="310.7" cy="191.4" r="13"/>
-<circle class="live-dot" cx="310.7" cy="191.4" r="6"/>
-<text class="end-val" x="324.7" y="199.4">0.78</text>
+<text class="tick" x="34" y="524.0" text-anchor="end">0.65</text>
+<line class="grid" x1="44" x2="406" y1="435.5" y2="435.5"/>
+<text class="tick" x="34" y="439.5" text-anchor="end">0.70</text>
+<line class="grid" x1="44" x2="406" y1="351.0" y2="351.0"/>
+<text class="tick" x="34" y="355.0" text-anchor="end">0.75</text>
+<line class="grid" x1="44" x2="406" y1="266.5" y2="266.5"/>
+<text class="tick" x="34" y="270.5" text-anchor="end">0.80</text>
+<line class="grid" x1="44" x2="406" y1="182.0" y2="182.0"/>
+<text class="tick" x="34" y="186.0" text-anchor="end">0.85</text>
+<line class="axis" x1="44" x2="44" y1="176.0" y2="520.0"/>
+<line class="axis" x1="44" x2="406" y1="520.0" y2="520.0"/>
+<line class="tick-mark" x1="63.1" x2="63.1" y1="520.0" y2="525.0"/>
+<text class="tick tick-x" x="63.1" y="542.0" text-anchor="middle">10/04/26</text>
+<line class="tick-mark" x1="132.9" x2="132.9" y1="520.0" y2="525.0"/>
+<text class="tick tick-x" x="132.9" y="542.0" text-anchor="middle">10/26/26</text>
+<line class="tick-mark" x1="199.6" x2="199.6" y1="520.0" y2="525.0"/>
+<text class="tick tick-x" x="199.6" y="542.0" text-anchor="middle">11/16/26</text>
+<line class="tick-mark" x1="310.7" x2="310.7" y1="520.0" y2="525.0"/>
+<text class="tick tick-x" x="310.7" y="542.0" text-anchor="middle">12/21/26</text>
+<text class="fig-label" x="406.0" y="15.6" text-anchor="end">Where AI is leading -</text>
+<text class="fig-label" x="406.0" y="31.6" text-anchor="end">homogenization of ideas</text>
+<image class="fig" href="assets/robots.webp" x="186.0" y="39.6" width="220" height="136.4"/>
+<defs><linearGradient id="fill-m" x1="0" x2="0" y1="0" y2="1"><stop class="fill-top" offset="0"/><stop class="fill-bot" offset="1"/></linearGradient></defs>
+<path class="area" d="M63.1,520.0 L63.1,432.7 L66.2,382.1 L88.5,362.3 L110.7,287.0 L132.9,300.3 L155.1,312.3 L177.4,304.5 L199.6,300.4 L221.8,284.0 L244.1,288.6 L266.3,317.9 L288.5,300.4 L310.7,294.0 L310.7,520.0 Z" fill="url(#fill-m)"/>
+<path class="line" d="M63.1,432.7 L66.2,382.1 L88.5,362.3 L110.7,287.0 L132.9,300.3 L155.1,312.3 L177.4,304.5 L199.6,300.4 L221.8,284.0 L244.1,288.6 L266.3,317.9 L288.5,300.4 L310.7,294.0" pathLength="1"/>
+<g class="pt" tabindex="0" role="img" aria-label="4 Oct 2026: 0.702"><circle class="hit" cx="63.1" cy="432.7" r="18"/><circle class="pt-dot" cx="63.1" cy="432.7" r="4.5"/><text class="pt-val" x="63.1" y="420.7" text-anchor="middle">0.70 · 10/04/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="5 Oct 2026: 0.732"><circle class="hit" cx="66.2" cy="382.1" r="18"/><circle class="pt-dot" cx="66.2" cy="382.1" r="4.5"/><text class="pt-val" x="66.2" y="370.1" text-anchor="middle">0.73 · 10/05/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="12 Oct 2026: 0.743"><circle class="hit" cx="88.5" cy="362.3" r="18"/><circle class="pt-dot" cx="88.5" cy="362.3" r="4.5"/><text class="pt-val" x="88.5" y="350.3" text-anchor="middle">0.74 · 10/12/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="19 Oct 2026: 0.788"><circle class="hit" cx="110.7" cy="287.0" r="18"/><circle class="pt-dot" cx="110.7" cy="287.0" r="4.5"/><text class="pt-val" x="110.7" y="275.0" text-anchor="middle">0.79 · 10/19/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="26 Oct 2026: 0.780"><circle class="hit" cx="132.9" cy="300.3" r="18"/><circle class="pt-dot" cx="132.9" cy="300.3" r="4.5"/><text class="pt-val" x="132.9" y="288.3" text-anchor="middle">0.78 · 10/26/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="2 Nov 2026: 0.773"><circle class="hit" cx="155.1" cy="312.3" r="18"/><circle class="pt-dot" cx="155.1" cy="312.3" r="4.5"/><text class="pt-val" x="155.1" y="300.3" text-anchor="middle">0.77 · 11/02/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="9 Nov 2026: 0.778"><circle class="hit" cx="177.4" cy="304.5" r="18"/><circle class="pt-dot" cx="177.4" cy="304.5" r="4.5"/><text class="pt-val" x="177.4" y="292.5" text-anchor="middle">0.78 · 11/09/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="16 Nov 2026: 0.780"><circle class="hit" cx="199.6" cy="300.4" r="18"/><circle class="pt-dot" cx="199.6" cy="300.4" r="4.5"/><text class="pt-val" x="199.6" y="288.4" text-anchor="middle">0.78 · 11/16/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="23 Nov 2026: 0.790"><circle class="hit" cx="221.8" cy="284.0" r="18"/><circle class="pt-dot" cx="221.8" cy="284.0" r="4.5"/><text class="pt-val" x="221.8" y="272.0" text-anchor="middle">0.79 · 11/23/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="30 Nov 2026: 0.787"><circle class="hit" cx="244.1" cy="288.6" r="18"/><circle class="pt-dot" cx="244.1" cy="288.6" r="4.5"/><text class="pt-val" x="244.1" y="276.6" text-anchor="middle">0.79 · 11/30/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="7 Dec 2026: 0.770"><circle class="hit" cx="266.3" cy="317.9" r="18"/><circle class="pt-dot" cx="266.3" cy="317.9" r="4.5"/><text class="pt-val" x="266.3" y="305.9" text-anchor="middle">0.77 · 12/07/26</text></g>
+<g class="pt" tabindex="0" role="img" aria-label="14 Dec 2026: 0.780"><circle class="hit" cx="288.5" cy="300.4" r="18"/><circle class="pt-dot" cx="288.5" cy="300.4" r="4.5"/><text class="pt-val" x="288.5" y="288.4" text-anchor="middle">0.78 · 12/14/26</text></g>
+<circle class="live-ring" cx="310.7" cy="294.0" r="13"/>
+<circle class="live-dot" cx="310.7" cy="294.0" r="6"/>
+<text class="end-val" x="324.7" y="302.0">0.78</text>
 </svg>
     </figure>
     <div class="method" aria-labelledby="method-h">
@@ -451,8 +443,8 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 
 <section class="scene scene-band" aria-hidden="true">
   <picture>
-    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
-    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" loading="lazy">
+    <source media="(max-width: 760px)" srcset="assets/robot-scene-sm.webp">
+    <img class="bg" src="assets/robot-scene.webp" alt="" width="2048" height="1152" loading="lazy">
   </picture>
 </section>
 
@@ -486,8 +478,8 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
       </div>
     </div>
     <div>
-      <span class="slots slots-hero" aria-hidden="true"><span class="slot" style="--f:1.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.925"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span></span>
-      <p class="slots-caption num"><span>Top 5 pages this week: marigold is distinct, a helmet is a repeat</span><span><b>1.92</b> of 5 distinct</span></p>
+      <span class="slots slots-hero" aria-hidden="true"><span class="slot" style="--f:1.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.925"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span></span>
+      <p class="slots-caption num"><span>Top 5 pages this week: red is distinct, a robot is a repeat</span><span><b>1.92</b> of 5 distinct</span></p>
     </div>
   </div>
 </section>
@@ -520,7 +512,7 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
           <div class="scale" id="q-scale" style="--v:0.808"><span></span></div>
           <div class="scale-ends"><span>0 all different</span><span>1 identical</span></div>
         </div>
-        <span class="slots q-slots" aria-hidden="true"><span class="slot" style="--f:1.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.854"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span><span class="slot" style="--f:0.000"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span></span>
+        <span class="slots q-slots" aria-hidden="true"><span class="slot" style="--f:1.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.854"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span><span class="slot" style="--f:0.000"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span></span>
         <p class="slots-caption num"><span>Distinct pages</span><span><b id="q-distinct">1.85</b> of 5</span></p>
       </div>
     </article>
@@ -593,24 +585,24 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
     </div>
     </div>
     <div class="legion" aria-hidden="true">
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0001</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0002</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0003</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0004</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0005</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0006</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0007</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0008</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0009</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0010</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0011</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0012</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0013</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0014</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0015</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0016</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0017</span></span>
-<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async"><span>TU-0018</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0001</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0002</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0003</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0004</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0005</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0006</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0007</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0008</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0009</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0010</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0011</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0012</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0013</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0014</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0015</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0016</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0017</span></span>
+<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async"><span>RB-0018</span></span>
     </div>
   </div>
 </section>
@@ -618,7 +610,7 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
 
 <footer class="wrap foot">
   <span class="num">Built from the run of 21 Dec 2026. Updated weekly.</span>
-  <span>Illustrations are generated artwork; the helmeted trooper is an original design, not a franchise character.</span>
+  <span>The robot scene and the robot drawing are generated artwork.</span>
 </footer>
 
 <script>
@@ -672,19 +664,24 @@ tbody tr:last-child td:last-child { color: var(--marigold); font-weight: 700; }
   }, { threshold: .4 });
   lines.forEach(l => lo.observe(l));
 
-  // scene parallax
+  // scene parallax: zero when the band is centred in the viewport, within the image's 6-8% overscan
   const bg = document.querySelector('.scene img.bg');
   if (!reduced && bg) {
     let ticking = false;
+    const band = bg.closest('.scene');
+    const move = () => {
+      const r = band.getBoundingClientRect();
+      const off = (innerHeight / 2 - (r.top + r.height / 2)) * 0.06;
+      const max = r.height * 0.05;
+      bg.style.transform = `translate3d(0, ${Math.max(-max, Math.min(max, off))}px, 0)`;
+      ticking = false;
+    };
     addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(scrollY, innerHeight);
-        bg.style.transform = `translate3d(0, ${y * 0.18}px, 0) scale(${1 + y * 0.00008})`;
-        ticking = false;
-      });
+      requestAnimationFrame(move);
     }, { passive: true });
+    move();
   }
 
   // crawl: start only when on screen, so the first lines are readable on load

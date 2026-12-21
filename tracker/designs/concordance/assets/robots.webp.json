@@ -1,0 +1,6 @@
+{
+  "source": "Photograph of a row of tin toy robots, sent by Mark Nomellini by email on 2026-12-17 ('let's put this image in the top right'). Taken from a screenshot of that email (photo area ~707x436 px); the original attachment and the photographer/licence are not yet known.",
+  "processing": "Cropped to the photo; white background removed with a luminance/saturation matte flood-filled from the top, bottom and left edges (lum > 226, saturation < 12; soft alpha for floor shadows, 0.7 px feather). The right edge is left as cut in the original photo. No retouching or recolouring of the robots. Saved as WebP q90, 708x439.",
+  "licence": "UNCLEARED - find the source and licence before the page goes public; replace with the original attachment for a sharper image.",
+  "createdAt": "2026-12-21"
+}

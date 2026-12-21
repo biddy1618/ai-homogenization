@@ -24,6 +24,7 @@ REPO_URL = "https://github.com/biddy1618/ai-homogenization"
 PAGE_URL = "https://biddy1618.github.io/ai-homogenization/tracker/designs/concordance/"
 
 TITLE = "Real-Time AI-Driven-Homogenization-Of-Ideas Tracker"
+ROBOTS_SIZE = (708, 439)  # assets/robots.webp
 
 e = html.escape
 
@@ -148,14 +149,16 @@ def y_range(series, step=0.05):
 
 
 def chart_svg(data, w, h, variant):
-    """A plain stock-ticker chart: x and y axes, one thin line, a blinking dot on the latest run.
+    """A plain stock-ticker chart: x and y axes, one thin line filled down to the x-axis, a blinking dot on the latest run.
 
     The y-axis is zoomed to the data range so weekly moves are visible; the page states the zoom.
-    One anchor only: the identical units top right.
+    One anchor only: Mark's robot photo top right.
     """
     mobile = variant == "m"
     pad_l, pad_r = (44, 14) if mobile else (58, 18)
-    pad_t, pad_b = (88, 40) if mobile else (86, 38)
+    rw = 220 if mobile else 340
+    rh = rw * ROBOTS_SIZE[1] / ROBOTS_SIZE[0]
+    pad_t, pad_b = (round(rh + 46), 40) if mobile else (round(rh + 16), 38)
     x0, x1 = pad_l, w - pad_r
     y0, y1 = h - pad_b, pad_t
     lo, hi = data["y_range"]
@@ -210,26 +213,21 @@ def chart_svg(data, w, h, variant):
         out.append(f'<text class="tick tick-x" x="{x:.1f}" y="{y0 + 22:.1f}" text-anchor="middle">{d_short(d)}</text>')
 
 
-    # identical units, top right, under their label
-    cw = 24 if mobile else 36
-    ch = cw * 585 / 520
-    gapc = 2 if mobile else 5
-    group_w = 4 * cw + 3 * gapc
-    cx = x1 - group_w
-    cy = y1 - ch - (4 if mobile else 8)
-    if mobile:  # two lines so the label stays inside the plot on a phone
-        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 24:.1f}" text-anchor="end">Where AI is leading -</text>')
-        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">homogenization of ideas</text>')
+    # the robots, top right, above the plot; their label beside them (above them on a phone)
+    rx, ry = x1 - rw, y1 - rh - 6
+    if mobile:
+        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{ry - 24:.1f}" text-anchor="end">Where AI is leading -</text>')
+        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{ry - 8:.1f}" text-anchor="end">homogenization of ideas</text>')
     else:
-        out.append(f'<text class="fig-label" x="{x1:.1f}" y="{cy - 8:.1f}" text-anchor="end">Where AI is leading - homogenization of ideas</text>')
-    out.append('<g class="fig fig-units">')
-    for k in range(4):
-        out.append(f'<image href="assets/clone-unit.webp" x="{cx + k * (cw + gapc):.1f}" y="{cy:.1f}" width="{cw}" height="{ch:.1f}"/>')
-    out.append('</g>')
+        out.append(f'<text class="fig-label" x="{rx - 16:.1f}" y="{y1 - 14:.1f}" text-anchor="end">Where AI is leading - homogenization of ideas</text>')
+    out.append(f'<image class="fig" href="assets/robots.webp" x="{rx:.1f}" y="{ry:.1f}" width="{rw}" height="{rh:.1f}"/>')
 
-    # the line, with invisible hover targets carrying each run's value
+    # the line, filled down to the x-axis, with invisible hover targets carrying each run's value
     pts = [(X(p["date"]), Y(p["sim"])) for p in data["series"]]
     path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    out.append(f'<defs><linearGradient id="fill-{variant}" x1="0" x2="0" y1="0" y2="1">'
+               f'<stop class="fill-top" offset="0"/><stop class="fill-bot" offset="1"/></linearGradient></defs>')
+    out.append(f'<path class="area" d="M{pts[0][0]:.1f},{y0:.1f} L{path[1:]} L{pts[-1][0]:.1f},{y0:.1f} Z" fill="url(#fill-{variant})"/>')
     out.append(f'<path class="line" d="{path}" pathLength="1"/>')
     for i, ((x, y), p) in enumerate(zip(pts, data["series"])):
         if i == len(pts) - 1:
@@ -281,15 +279,15 @@ def slots_html(distinct, cls=""):
     cells = []
     for i in range(5):
         f = max(0.0, min(1.0, distinct - i))
-        cells.append(f'<span class="slot" style="--f:{f:.3f}"><img src="assets/clone-unit.webp" alt="" width="52" height="59"></span>')
+        cells.append(f'<span class="slot" style="--f:{f:.3f}"><img src="assets/robot-unit.webp" alt="" width="36" height="63"></span>')
     return f'<span class="slots {cls}" aria-hidden="true">{"".join(cells)}</span>'
 
 
 def legion_html(cols=6, rows=3):
     cells = []
     for i in range(cols * rows):
-        cells.append(f'<span class="unit"><img src="assets/clone-unit.webp" alt="" width="52" height="59" loading="lazy" decoding="async">'
-                     f'<span>TU-{i + 1:04d}</span></span>')
+        cells.append(f'<span class="unit"><img src="assets/robot-unit.webp" alt="" width="36" height="63" loading="lazy" decoding="async">'
+                     f'<span>RB-{i + 1:04d}</span></span>')
     return "\n".join(cells)
 
 
@@ -366,202 +364,198 @@ def render(d):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="Google's top 5 answers to 100 everyday questions are {f2(d['sim'])} alike this week: {d['distinct']:.2f} distinct answers out of 5.">
-<meta property="og:image" content="{PAGE_URL}assets/share.jpg">
+<meta property="og:image" content="{PAGE_URL}assets/share-robots.jpg">
 <meta property="og:url" content="{PAGE_URL}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b3b38">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/scene.webp" as="image" media="(min-width: 761px)">
-<link rel="preload" href="assets/scene-sm.webp" as="image" media="(max-width: 760px)">
 <style>
 @font-face {{ font-family: "Anybody"; src: url("fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }}
 @font-face {{ font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }}
 
 :root {{
-  --void: #061b1a;
-  --field: #0b3b38;
-  --field-2: #0f4a45;
-  --verdigris: #3d8a78;
-  --bone: #efe6d2;
-  --bone-2: #b3dccb;
-  --marigold: #f4b331;
-  --marigold-deep: #c98a12;
+  --bg: #ffffff;
+  --bg-2: #f6f7f8;
+  --fg: #202124;
+  --fg-2: #5f6368;
+  --accent: #d93025;
+  --rule: 32 33 36;
   --display: "Anybody", "Archivo", system-ui, sans-serif;
   --body: "Archivo", system-ui, sans-serif;
   --gut: clamp(18px, 3.4vw, 56px);
   --cut: 4.5vw;
-  color-scheme: dark;
+  color-scheme: light;
 }}
 * {{ box-sizing: border-box; }}
-html {{ background: var(--field); scrollbar-color: var(--verdigris) var(--void); }}
-body {{ margin: 0; color: var(--bone); font: 400 1.0625rem/1.55 var(--body); font-stretch: 100%;
+html {{ background: var(--bg-2); scrollbar-color: #bdc1c6 var(--bg); }}
+body {{ margin: 0; color: var(--fg); font: 400 1.0625rem/1.55 var(--body); font-stretch: 100%;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }}
-::selection {{ background: var(--marigold); color: var(--void); }}
+::selection {{ background: var(--accent); color: var(--bg); }}
 a {{ color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }}
-a:hover {{ color: var(--marigold); }}
-:focus-visible {{ outline: 3px solid var(--marigold); outline-offset: 3px; }}
+a:hover {{ color: var(--accent); }}
+:focus-visible {{ outline: 3px solid var(--accent); outline-offset: 3px; }}
 img {{ display: block; max-width: 100%; }}
 .wrap {{ padding-inline: var(--gut); max-width: 1680px; margin-inline: auto; }}
+.top {{ background: var(--bg); }}
 .num {{ font-variant-numeric: tabular-nums lining-nums; }}
 .sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}
 
 /* ---------- header strip */
-.strip {{ display: flex; align-items: center; gap: 24px; padding-block: 12px; border-bottom: 1px solid rgb(239 230 210 / .16);
+.strip {{ display: flex; align-items: center; gap: 24px; padding-block: 12px; border-bottom: 1px solid rgb(var(--rule) / .16);
   font: 600 .8125rem/1 var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
 .mark {{ display: flex; align-items: center; gap: 10px; text-decoration: none; }}
 .mark svg {{ width: 18px; height: 22px; }}
-.strip .week {{ color: var(--bone-2); font-weight: 500; }}
+.strip .week {{ color: var(--fg-2); font-weight: 500; }}
 .strip nav {{ margin-left: auto; display: flex; align-items: center; gap: 22px; }}
 .strip nav a {{ text-decoration: none; }}
-.btn {{ display: inline-flex; align-items: center; gap: .6em; background: var(--marigold); color: var(--void);
+.btn {{ display: inline-flex; align-items: center; gap: .6em; background: var(--accent); color: var(--bg);
   padding: .78em 1.1em .72em; text-decoration: none; font: 800 .8125rem/1 var(--display); font-stretch: 120%;
   letter-spacing: .08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   transition: background-color .2s cubic-bezier(.2,.7,.2,1); }}
-.btn:hover {{ background: var(--bone); color: var(--void); }}
+.btn:hover {{ background: var(--fg); color: var(--bg); }}
 .btn svg {{ width: 14px; height: 10px; }}
 
 /* ---------- title */
-.title {{ margin: 0; padding-top: clamp(16px, 1.8vw, 28px); white-space: nowrap; overflow: hidden; text-shadow: 0 1px 12px rgb(6 27 26 / .6);
+.title {{ margin: 0; padding-top: clamp(16px, 1.8vw, 28px); white-space: nowrap; overflow: hidden;
   font: 850 3vw/1 var(--display); font-stretch: 112%; letter-spacing: -.01em; text-transform: uppercase; }}
 
 /* ---------- scene band */
 .scene {{ position: relative; z-index: 1; isolation: isolate; height: clamp(400px, 33vw, 620px); overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); margin-bottom: calc(var(--cut) * -1); }}
 .scene picture {{ position: absolute; inset: 0; z-index: -1; }}
-.scene img.bg {{ position: absolute; inset: -8% 0 0 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 58%; will-change: transform; }}
-.scene::after {{ content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgb(6 27 26 / .62) 0%, rgb(6 27 26 / 0) 22%, rgb(6 27 26 / 0) 40%, rgb(6 27 26 / .74) 90%),
-              linear-gradient(90deg, rgb(6 27 26 / 0) 40%, rgb(6 27 26 / .38) 100%); }}
+.scene img.bg {{ position: absolute; inset: -8% 0 0 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 64%; will-change: transform; }}
 .scene-inner {{ height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: calc(var(--cut) + clamp(10px, 1.2vw, 22px)); }}
 .verdict {{ position: relative; display: flex; align-items: flex-end; gap: clamp(18px, 2.2vw, 40px); align-self: flex-end; max-width: 60%; }}
 .big {{ display: block; flex: none; margin-left: -.04em; font: 900 clamp(5rem, 10.5vw, 11.5rem)/.8 var(--display); font-stretch: 150%;
-  letter-spacing: -.04em; color: var(--marigold); }}
-.verdict p {{ margin: 0 0 .2em; max-width: 31ch; background: rgb(6 27 26 / .94); border: 1px solid rgb(239 230 210 / .18); padding: .8em 1em .85em; font: 600 clamp(1.05rem, 1.45vw, 1.6rem)/1.28 var(--body); font-stretch: 96%; text-wrap: balance; }}
-.verdict p strong {{ color: var(--marigold); font-weight: 750; }}
+  letter-spacing: -.04em; color: var(--accent); }}
+.verdict p {{ margin: 0 0 .2em; max-width: 31ch; background: rgb(0 0 0 / .94); border: 1px solid rgb(var(--rule) / .18); padding: .8em 1em .85em; font: 600 clamp(1.05rem, 1.45vw, 1.6rem)/1.28 var(--body); font-stretch: 96%; text-wrap: balance; }}
+.verdict p strong {{ color: var(--accent); font-weight: 750; }}
 
 /* ---------- chart panel */
-.panel {{ position: relative; background: var(--void); padding-top: calc(var(--cut) * .6); }}
+.panel {{ position: relative; background: var(--bg); padding-top: calc(var(--cut) * .6); }}
 .chart-wrap {{ position: relative; }}
 .panel-top {{ padding-top: clamp(8px, 1.4vw, 20px); }}
 .panel-top .title {{ text-shadow: none; padding-bottom: clamp(10px, 1.4vw, 22px); }}
 @media (max-width: 760px) {{
   .panel-top .title {{ white-space: normal; overflow: visible; font-size: clamp(1.7rem, 8.4vw, 2.6rem); line-height: 1.02; font-stretch: 75%; }}
 }}
-.method {{ margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(239 230 210 / .18); }}
+.method {{ margin: clamp(18px, 2vw, 30px) 0 0; padding: clamp(16px, 1.8vw, 26px) 0 clamp(28px, 3vw, 44px); border-top: 1px solid rgb(var(--rule) / .18); }}
 .method h2 {{ margin: 0 0 .7em; }}
-.method ul {{ margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--bone); }}
-.method li::marker {{ color: var(--marigold); }}
-.method a {{ color: var(--marigold); }}
-.scene-band {{ height: clamp(220px, 22vw, 380px); }}
+.method ul {{ margin: 0; padding-left: 1.2em; display: grid; gap: .45em; max-width: 78ch; color: var(--fg); }}
+.method li::marker {{ color: var(--accent); }}
+.method a {{ color: var(--accent); }}
+.scene.scene-band {{ height: clamp(260px, 30vw, 540px); background: var(--bg); clip-path: none; margin-bottom: 0; }}
 .chart {{ display: block; width: 100%; height: auto; }}
 .chart-m {{ display: none; }}
-.chart .grid {{ stroke: rgb(239 230 210 / .09); stroke-width: 1; stroke-dasharray: 2 5; }}
-.chart .axis {{ stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }}
-.chart .tick-mark {{ stroke: rgb(239 230 210 / .55); stroke-width: 1.25; }}
-.chart .tick {{ fill: var(--bone-2); font: 500 13px var(--body); font-variant-numeric: tabular-nums; }}
-.chart .axis-note {{ fill: var(--bone-2); font: 500 12px var(--body); }}
-.chart .gap-label {{ fill: rgb(239 230 210 / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
-.chart .line {{ fill: none; stroke: var(--marigold); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }}
+.chart .grid {{ stroke: rgb(var(--rule) / .09); stroke-width: 1; stroke-dasharray: 2 5; }}
+.chart .axis {{ stroke: rgb(var(--rule) / .55); stroke-width: 1.25; }}
+.chart .tick-mark {{ stroke: rgb(var(--rule) / .55); stroke-width: 1.25; }}
+.chart .tick {{ fill: var(--fg-2); font: 500 13px var(--body); font-variant-numeric: tabular-nums; }}
+.chart .axis-note {{ fill: var(--fg-2); font: 500 12px var(--body); }}
+.chart .gap-label {{ fill: rgb(var(--rule) / .55); font: 600 11px var(--display); font-stretch: 120%; letter-spacing: .08em; text-transform: uppercase; }}
+.chart .line {{ fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }}
+.chart .fill-top {{ stop-color: var(--accent); stop-opacity: .28; }}
+.chart .fill-bot {{ stop-color: var(--accent); stop-opacity: .03; }}
 .chart .hit {{ fill: transparent; cursor: pointer; pointer-events: all; }}
 .chart .pt {{ outline: none; cursor: pointer; }}
-.chart .pt-dot {{ fill: var(--void); stroke: var(--marigold); stroke-width: 2; opacity: .28; transition: opacity .15s; pointer-events: none; }}
-.chart .pt-val {{ fill: var(--bone); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
-  paint-order: stroke; stroke: var(--void); stroke-width: 4px; pointer-events: none; }}
+.chart .pt-dot {{ fill: var(--bg); stroke: var(--accent); stroke-width: 2; opacity: 0; transition: opacity .15s; pointer-events: none; }}
+.chart .pt-val {{ fill: var(--fg); font: 700 13px var(--body); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 4px; pointer-events: none; }}
 .chart .pt:hover .pt-dot, .chart .pt:focus-visible .pt-dot {{ opacity: 1; }}
 .chart .pt:hover .pt-val, .chart .pt:focus-visible .pt-val {{ opacity: 1; }}
 .chart .pt:focus-visible .pt-dot {{ stroke-width: 3; }}
-.chart .live-dot {{ fill: var(--marigold); }}
-.chart .live-ring {{ fill: none; stroke: var(--marigold); stroke-width: 1.5; opacity: 0; }}
-.chart .end-val {{ fill: var(--marigold); font: 850 26px var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }}
-.chart .end-chg {{ fill: var(--bone); font: 600 14px var(--body); }}
-.chart .end-chg-n {{ fill: var(--marigold); font-weight: 800; }}
-.chart .fig-label {{ fill: var(--bone); font: 700 12px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }}
+.chart .live-dot {{ fill: var(--accent); }}
+.chart .live-ring {{ fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; }}
+.chart .end-val {{ fill: var(--accent); font: 850 26px var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }}
+.chart .end-chg {{ fill: var(--fg); font: 600 14px var(--body); }}
+.chart .end-chg-n {{ fill: var(--accent); font-weight: 800; }}
+.chart .fig-label {{ fill: var(--fg); font: 700 12px var(--display); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; }}
 .readout {{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px;
-  padding-block: 14px 30px; border-top: 1px solid rgb(239 230 210 / .14); color: var(--bone-2); font-size: .95rem; }}
-.readout .change {{ color: var(--bone); font-weight: 600; }}
-.readout .change b {{ color: var(--marigold); font: 800 1.1em var(--body); font-variant-numeric: tabular-nums; }}
+  padding-block: 14px 30px; border-top: 1px solid rgb(var(--rule) / .14); color: var(--fg-2); font-size: .95rem; }}
+.readout .change {{ color: var(--fg); font-weight: 600; }}
+.readout .change b {{ color: var(--accent); font: 800 1.1em var(--body); font-variant-numeric: tabular-nums; }}
 
 /* ---------- this week, as a rolling crawl */
-.crawl-band {{ position: relative; background: var(--void); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); border-top: 1px solid rgb(239 230 210 / .1); }}
+.crawl-band {{ position: relative; background: var(--bg); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); border-top: 1px solid rgb(var(--rule) / .1); }}
 .crawl-head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }}
-.crawl-head .plate-label {{ color: var(--bone-2); }}
-.crawl-toggle {{ font: 650 .75rem/1 var(--display); font-stretch: 115%; letter-spacing: .08em; text-transform: uppercase; color: var(--bone);
-  background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }}
-.crawl-toggle:hover {{ border-color: var(--marigold); color: var(--marigold); }}
+.crawl-head .plate-label {{ color: var(--fg-2); }}
+.crawl-toggle {{ font: 650 .75rem/1 var(--display); font-stretch: 115%; letter-spacing: .08em; text-transform: uppercase; color: var(--fg);
+  background: transparent; border: 1px solid rgb(var(--rule) / .35); padding: .8em 1em; min-height: 36px; cursor: pointer; transition: border-color .2s, color .2s; }}
+.crawl-toggle:hover {{ border-color: var(--accent); color: var(--accent); }}
 .crawl {{ height: clamp(280px, 32vw, 400px); overflow: hidden; perspective: 560px; perspective-origin: 50% 0;
   mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); }}
 .crawl-inner {{ max-width: 38ch; margin-inline: auto; padding-block: 0 8%;
   transform: rotateX(24deg) translateY(var(--crawl-start, 40%)); transform-origin: 50% 0; text-align: center;
-  font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--bone); text-wrap: pretty; }}
+  font: 760 clamp(1.2rem, 2.2vw, 1.75rem)/1.4 var(--display); font-stretch: 92%; letter-spacing: .01em; color: var(--fg); text-wrap: pretty; }}
 .crawl-inner p {{ margin: 0 0 1.05em; }}
-.crawl-inner b {{ color: var(--marigold); font-weight: 850; font-variant-numeric: tabular-nums; }}
+.crawl-inner b {{ color: var(--accent); font-weight: 850; font-variant-numeric: tabular-nums; }}
 
 /* ---------- sections */
 section {{ position: relative; }}
 .s-pad {{ padding-block: clamp(64px, 8vw, 128px); }}
 h2 {{ margin: 0 0 .5em; font: 850 clamp(2.2rem, 4.6vw, 4.6rem)/.95 var(--display); font-stretch: 140%; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }}
-h2 em {{ font-style: normal; color: var(--marigold); }}
-.lede {{ max-width: 62ch; color: var(--bone-2); font-size: 1.125rem; margin: 0 0 2.2em; }}
-.lede strong {{ color: var(--bone); font-weight: 650; }}
+h2 em {{ font-style: normal; color: var(--accent); }}
+.lede {{ max-width: 62ch; color: var(--fg-2); font-size: 1.125rem; margin: 0 0 2.2em; }}
+.lede strong {{ color: var(--fg); font-weight: 650; }}
 
 /* how it works: five slots */
 .how {{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }}
 .slots {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); }}
-.slot {{ position: relative; aspect-ratio: 52 / 78; background: var(--void); overflow: hidden; border: 1px solid rgb(239 230 210 / .14); }}
-.slot img {{ position: absolute; left: 50%; bottom: 6%; width: 78%; transform: translateX(-50%); height: auto; }}
-.slot::before {{ content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--f) * 100%); background: var(--marigold); z-index: 1;
+.slot {{ position: relative; aspect-ratio: 52 / 78; background: var(--bg); overflow: hidden; border: 1px solid rgb(var(--rule) / .14); }}
+.slot img {{ position: absolute; left: 50%; bottom: 6%; width: 62%; transform: translateX(-50%); height: auto; }}
+.slot::before {{ content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--f) * 100%); background: var(--accent); z-index: 1;
   transition: height .7s cubic-bezier(.16,1,.3,1); }}
-.slots-caption {{ display: flex; justify-content: space-between; margin-top: 12px; color: var(--bone-2); font-size: .875rem; }}
-.slots-caption b {{ color: var(--marigold); font-weight: 700; }}
-.plates {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(239 230 210 / .16); border: 1px solid rgb(239 230 210 / .16); margin-top: 28px; }}
-.plate {{ background: var(--field); padding: 16px 18px 18px; display: grid; gap: 6px; }}
-.plate-label {{ font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--bone-2); }}
-.plate-val {{ font: 850 clamp(2rem, 3.4vw, 3rem)/1 var(--display); font-stretch: 140%; color: var(--bone); }}
-.plate p {{ margin: 0; font-size: .9375rem; color: var(--bone-2); }}
+.slots-caption {{ display: flex; justify-content: space-between; margin-top: 12px; color: var(--fg-2); font-size: .875rem; }}
+.slots-caption b {{ color: var(--accent); font-weight: 700; }}
+.plates {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(var(--rule) / .16); border: 1px solid rgb(var(--rule) / .16); margin-top: 28px; }}
+.plate {{ background: var(--bg-2); padding: 16px 18px 18px; display: grid; gap: 6px; }}
+.plate-label {{ font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }}
+.plate-val {{ font: 850 clamp(2rem, 3.4vw, 3rem)/1 var(--display); font-stretch: 140%; color: var(--fg); }}
+.plate p {{ margin: 0; font-size: .9375rem; color: var(--fg-2); }}
 
 /* scan the ranks: question slider */
-.scan {{ background: var(--void); }}
+.scan {{ background: var(--bg); }}
 .scan-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 88px); align-items: start; }}
-.dossier {{ border: 1px solid rgb(239 230 210 / .18); background: var(--field); }}
-.dossier-head {{ display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; border-bottom: 1px solid rgb(239 230 210 / .14); }}
+.dossier {{ border: 1px solid rgb(var(--rule) / .18); background: var(--bg-2); }}
+.dossier-head {{ display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; border-bottom: 1px solid rgb(var(--rule) / .14); }}
 .dossier-q {{ grid-column: 1 / -1; margin: 6px 0 0; min-height: 2.5em; font: 750 clamp(1.35rem, 2.2vw, 2rem)/1.15 var(--display); font-stretch: 105%; text-wrap: balance; }}
 .dossier-body {{ display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: center; padding: 20px; }}
-.dossier-sim {{ font: 900 clamp(3.2rem, 6vw, 5.4rem)/.85 var(--display); font-stretch: 150%; color: var(--marigold); letter-spacing: -.03em; }}
-.scale {{ position: relative; height: 10px; background: rgb(239 230 210 / .12); margin-top: 6px; }}
-.scale span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--marigold); transition: width .5s cubic-bezier(.16,1,.3,1); }}
-.scale-ends {{ display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--bone-2); }}
+.dossier-sim {{ font: 900 clamp(3.2rem, 6vw, 5.4rem)/.85 var(--display); font-stretch: 150%; color: var(--accent); letter-spacing: -.03em; }}
+.scale {{ position: relative; height: 10px; background: rgb(var(--rule) / .12); margin-top: 6px; }}
+.scale span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--accent); transition: width .5s cubic-bezier(.16,1,.3,1); }}
+.scale-ends {{ display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--fg-2); }}
 .dossier .slots {{ grid-column: 1 / -1; }}
 .dossier .slots-caption {{ grid-column: 1 / -1; margin-top: -8px; }}
 .picker {{ margin-top: 26px; }}
 .picker label {{ display: block; margin-bottom: 10px; }}
 .range {{ -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }}
-.range::-webkit-slider-runnable-track {{ height: 4px; background: linear-gradient(90deg, var(--bone-2), var(--marigold)); }}
-.range::-moz-range-track {{ height: 4px; background: linear-gradient(90deg, var(--bone-2), var(--marigold)); }}
-.range::-webkit-slider-thumb {{ -webkit-appearance: none; width: 22px; height: 30px; margin-top: -13px; background: var(--bone); border: 3px solid var(--void); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }}
-.range::-moz-range-thumb {{ width: 22px; height: 30px; background: var(--bone); border: 0; border-radius: 0; }}
-.range-ends {{ display: flex; justify-content: space-between; gap: 16px; font-size: .875rem; color: var(--bone-2); }}
+.range::-webkit-slider-runnable-track {{ height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
+.range::-moz-range-track {{ height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
+.range::-webkit-slider-thumb {{ -webkit-appearance: none; width: 22px; height: 30px; margin-top: -13px; background: var(--fg); border: 3px solid var(--bg); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }}
+.range::-moz-range-thumb {{ width: 22px; height: 30px; background: var(--fg); border: 0; border-radius: 0; }}
+.range-ends {{ display: flex; justify-content: space-between; gap: 16px; font-size: .875rem; color: var(--fg-2); }}
 .jumps {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }}
-.jump {{ font: 650 .8125rem/1 var(--display); font-stretch: 115%; letter-spacing: .06em; text-transform: uppercase; color: var(--bone);
-  background: transparent; border: 1px solid rgb(239 230 210 / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }}
-.jump:hover {{ border-color: var(--marigold); color: var(--marigold); }}
+.jump {{ font: 650 .8125rem/1 var(--display); font-stretch: 115%; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
+  background: transparent; border: 1px solid rgb(var(--rule) / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }}
+.jump:hover {{ border-color: var(--accent); color: var(--accent); }}
 
 /* sectors */
 .sectors {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }}
-.sector {{ display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgb(239 230 210 / .12); }}
-.sector .plate-label {{ color: var(--bone); font-size: .875rem; }}
-.bar {{ position: relative; height: 22px; background: rgb(239 230 210 / .08); }}
-.bar span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--bone); }}
-.sector:first-child .bar span {{ background: var(--marigold); }}
+.sector {{ display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgb(var(--rule) / .12); }}
+.sector .plate-label {{ color: var(--fg); font-size: .875rem; }}
+.bar {{ position: relative; height: 22px; background: rgb(var(--rule) / .08); }}
+.bar span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--fg); }}
+.sector:first-child .bar span {{ background: var(--accent); }}
 .sector-val {{ text-align: right; font: 800 1.5rem/1 var(--display); font-stretch: 130%; font-variant-numeric: tabular-nums; }}
-.sector-axis {{ display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; padding-top: 8px; font-size: .8125rem; color: var(--bone-2); }}
+.sector-axis {{ display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; padding-top: 8px; font-size: .8125rem; color: var(--fg-2); }}
 .sector-axis span:nth-child(2) {{ display: flex; justify-content: space-between; }}
 
 /* massed ranks */
-.ranks {{ overflow: hidden; padding-block: clamp(36px, 5vw, 72px); background: var(--field); border-block: 1px solid rgb(239 230 210 / .12); }}
+.ranks {{ overflow: hidden; padding-block: clamp(36px, 5vw, 72px); background: var(--bg-2); border-block: 1px solid rgb(var(--rule) / .12); }}
 .rank {{ margin: 0; white-space: nowrap; font: 800 clamp(1.6rem, 3.6vw, 3.4rem)/1.02 var(--display); font-stretch: 50%; letter-spacing: .01em;
-  text-transform: uppercase; color: rgb(179 220 203 / .3); }}
+  text-transform: uppercase; color: rgb(var(--rule) / .24); }}
 .rank span {{ display: inline-block; }}
-.rank-accent {{ color: var(--marigold); font-stretch: 150%; font-weight: 900; padding-left: var(--gut); }}
+.rank-accent {{ color: var(--accent); font-stretch: 150%; font-weight: 900; padding-left: var(--gut); }}
 @supports (animation-timeline: view()) {{
   @media (prefers-reduced-motion: no-preference) {{
     .rank:not(.rank-accent) span {{ animation: march linear both; animation-timeline: view(); }}
@@ -572,24 +566,24 @@ h2 em {{ font-style: normal; color: var(--marigold); }}
 /* record */
 .record-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 88px); align-items: start; }}
 table {{ width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }}
-caption {{ text-align: left; margin-bottom: 10px; color: var(--bone-2); font-size: .875rem; }}
-th, td {{ text-align: left; padding: 10px 0; border-bottom: 1px solid rgb(239 230 210 / .12); font-weight: 400; }}
-thead th {{ font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--bone-2); }}
+caption {{ text-align: left; margin-bottom: 10px; color: var(--fg-2); font-size: .875rem; }}
+th, td {{ text-align: left; padding: 10px 0; border-bottom: 1px solid rgb(var(--rule) / .12); font-weight: 400; }}
+thead th {{ font: 650 .75rem/1.2 var(--display); font-stretch: 120%; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }}
 td:last-child, th:last-child {{ text-align: right; }}
-td:nth-child(2), thead th:nth-child(2) {{ text-align: right; padding-right: 8%; color: var(--bone-2); }}
-tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }}
+td:nth-child(2), thead th:nth-child(2) {{ text-align: right; padding-right: 8%; color: var(--fg-2); }}
+tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
 
 /* close */
-.close {{ background: var(--void); text-align: left; overflow: hidden; }}
+.close {{ background: var(--bg); text-align: left; overflow: hidden; }}
 .close h2 {{ max-width: 16ch; }}
 .close-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }}
-.legion {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgb(239 230 210 / .1); border: 1px solid rgb(239 230 210 / .1); }}
-.unit {{ background: var(--void); padding: 10px 8px 8px; display: grid; justify-items: center; gap: 6px; }}
-.unit img {{ width: 72%; height: auto; }}
-.unit span {{ font: 600 .625rem/1 var(--display); font-stretch: 110%; letter-spacing: .12em; color: rgb(239 230 210 / .66); font-variant-numeric: tabular-nums; }}
+.legion {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgb(var(--rule) / .1); border: 1px solid rgb(var(--rule) / .1); }}
+.unit {{ background: var(--bg); padding: 10px 8px 8px; display: grid; justify-items: center; gap: 6px; }}
+.unit img {{ width: 46%; height: auto; }}
+.unit span {{ font: 600 .625rem/1 var(--display); font-stretch: 110%; letter-spacing: .12em; color: rgb(var(--rule) / .66); font-variant-numeric: tabular-nums; }}
 .actions {{ display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 8px; }}
 .actions .btn {{ font-size: .9375rem; padding: 1em 1.3em .95em; }}
-.foot {{ display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 22px 28px; border-top: 1px solid rgb(239 230 210 / .12); color: var(--bone-2); font-size: .8125rem; }}
+.foot {{ display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 22px 28px; border-top: 1px solid rgb(var(--rule) / .12); color: var(--fg-2); font-size: .8125rem; }}
 
 /* ---------- motion */
 @media (prefers-reduced-motion: no-preference) {{
@@ -644,9 +638,9 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
   .scene .verdict {{ padding-inline: var(--gut); max-width: none; align-self: stretch; }}
   .scene picture {{ position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; }}
   .scene img.bg {{ inset: -6% 0 0 0; height: 112%; object-position: 24% 50%; }}
-  .scene {{ background: var(--field); }}
+  .scene {{ background: var(--bg-2); }}
+  .scene.scene-band {{ height: auto; }}
   .scene::after {{ display: none; }}
-  .scene picture::after {{ content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 59 56 / 0) 52%, var(--field) 100%); }}
   .scene .verdict {{ display: block; margin-top: -16vw; padding-bottom: calc(var(--cut) + 34px); }}
   .verdict p {{ background: none; border: 0; padding: 0; }}
   .big {{ font-size: 29vw; margin-bottom: 14px; }}
@@ -667,9 +661,10 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 </style>
 </head>
 <body>
+<div class="top">
 <header class="wrap strip">
   <a class="mark" href="./" aria-label="Homogenization Tracker, home">
-    <svg viewBox="0 0 18 22" aria-hidden="true"><ellipse cx="9" cy="8" rx="7.2" ry="7.6" fill="#efe6d2"/><rect x="8.2" y="1.2" width="1.6" height="5.2" fill="#e8a317"/><rect x="3.2" y="6.2" width="11.6" height="2.4" rx="0.6" fill="#1a3d36"/><path d="M4.2 10.2 Q9 13.2 13.8 10.2 L12.6 14.2 Q9 15.4 5.4 14.2 Z" fill="#efe6d2"/><rect x="4" y="16.2" width="10" height="2.2" fill="#1a3d36"/><rect x="2" y="18.8" width="14" height="2.4" fill="#efe6d2"/></svg>
+    <svg viewBox="0 0 18 22" aria-hidden="true"><rect x="8.2" y="0.5" width="1.6" height="4" fill="currentColor"/><rect x="2" y="4.5" width="14" height="11" fill="currentColor"/><circle cx="6" cy="9" r="1.9" style="fill:var(--accent)"/><circle cx="12" cy="9" r="1.9" style="fill:var(--accent)"/><rect x="5.5" y="12" width="7" height="1.6" style="fill:var(--bg)"/><rect x="0.5" y="7.5" width="1.5" height="4" style="fill:var(--accent)"/><rect x="16" y="7.5" width="1.5" height="4" style="fill:var(--accent)"/><rect x="4" y="17" width="10" height="4.5" fill="currentColor"/></svg>
     <span>Homogenization Tracker</span>
   </a>
   <span class="week num"><span class="wk">Week {d['week']} · </span>{d_long(d['latest'])}</span>
@@ -678,14 +673,15 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
     <a class="btn" href="{DASHBOARD_URL}">All {d['n_queries']} questions <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="panel panel-top" aria-labelledby="page-title">
   <div class="wrap">
     <h1 class="title" id="page-title" data-fit>{e(TITLE)}</h1>
     <figure class="chart-wrap" style="margin:0">
-      {chart_svg(d, 1200, 380, "d")}
-      {chart_svg(d, 420, 440, "m")}
+      {chart_svg(d, 1200, 500, "d")}
+      {chart_svg(d, 420, 560, "m")}
     </figure>
     <div class="method" aria-labelledby="method-h">
       <h2 id="method-h" class="plate-label">Methodology</h2>
@@ -698,8 +694,8 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 
 <section class="scene scene-band" aria-hidden="true">
   <picture>
-    <source media="(max-width: 760px)" srcset="assets/scene-sm.webp">
-    <img class="bg" src="assets/scene.webp" alt="" width="2048" height="1152" loading="lazy">
+    <source media="(max-width: 760px)" srcset="assets/robot-scene-sm.webp">
+    <img class="bg" src="assets/robot-scene.webp" alt="" width="2048" height="1152" loading="lazy">
   </picture>
 </section>
 
@@ -729,7 +725,7 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
     </div>
     <div>
       {slots_html(d['distinct'], 'slots-hero')}
-      <p class="slots-caption num"><span>Top 5 pages this week: marigold is distinct, a helmet is a repeat</span><span><b>{d['distinct']:.2f}</b> of 5 distinct</span></p>
+      <p class="slots-caption num"><span>Top 5 pages this week: red is distinct, a robot is a repeat</span><span><b>{d['distinct']:.2f}</b> of 5 distinct</span></p>
     </div>
   </div>
 </section>
@@ -821,7 +817,7 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
 
 <footer class="wrap foot">
   <span class="num">Built from the run of {d_long(d['latest'])}. Updated weekly.</span>
-  <span>Illustrations are generated artwork; the helmeted trooper is an original design, not a franchise character.</span>
+  <span>The robot scene and the robot drawing are generated artwork.</span>
 </footer>
 
 <script>
@@ -875,19 +871,24 @@ tbody tr:last-child td:last-child {{ color: var(--marigold); font-weight: 700; }
   }}, {{ threshold: .4 }});
   lines.forEach(l => lo.observe(l));
 
-  // scene parallax
+  // scene parallax: zero when the band is centred in the viewport, within the image's 6-8% overscan
   const bg = document.querySelector('.scene img.bg');
   if (!reduced && bg) {{
     let ticking = false;
+    const band = bg.closest('.scene');
+    const move = () => {{
+      const r = band.getBoundingClientRect();
+      const off = (innerHeight / 2 - (r.top + r.height / 2)) * 0.06;
+      const max = r.height * 0.05;
+      bg.style.transform = `translate3d(0, ${{Math.max(-max, Math.min(max, off))}}px, 0)`;
+      ticking = false;
+    }};
     addEventListener('scroll', () => {{
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {{
-        const y = Math.min(scrollY, innerHeight);
-        bg.style.transform = `translate3d(0, ${{y * 0.18}}px, 0) scale(${{1 + y * 0.00008}})`;
-        ticking = false;
-      }});
+      requestAnimationFrame(move);
     }}, {{ passive: true }});
+    move();
   }}
 
   // crawl: start only when on screen, so the first lines are readable on load

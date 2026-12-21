@@ -1,0 +1,5 @@
+{
+  "prompt": "Wide cinematic studio photograph on a seamless pure white background and white floor, bright soft even lighting, shallow depth of field. On the right two thirds: a vast army of identical vintage tin toy robots in perfect straight rows, receding far into the distance and dissolving into soft white blur; every robot exactly the same: boxy light-blue painted tin body, square head, round dial eyes, red feet, small coiled antenna. On the left third, a generous empty white area with one single small wooden artist's mannequin figure (a human figure, natural light wood) standing alone, facing the robot army. Colours limited to white, light grey shadows, the robots' pale blue tin, red accents and the natural wood of the single figure. Minimal, calm, editorial, lots of white space at the top. No text, no logos. [cursor GenerateImage 16:9 at 1280x720 with assets/robots.webp (Mark's photo) as style reference; Lanczos resize to 2048x1152]",
+  "note": "The generated robots follow the design in Mark's reference photo, so this image shares that photo's open licence question.",
+  "createdAt": "2026-12-21"
+}

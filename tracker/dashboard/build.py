@@ -85,8 +85,8 @@ SOURCES = [
 ORG = ("Other non-profits (.org)", (".org", ".org.uk"))   # fallback, after the "~" rules
 OTHER = "Other sites"
 # One colour per group in SOURCES order, then ORG and OTHER (greys: residual groups).
-MIX_COLOURS = ["#8fb8de", "#e59a7a", "#d9c7a0", "#9fd3a8", "#c9b6e4", "#e7a0b8", "#7fd1d1", "#b7c98a",
-               "#a7b4c2", "#5f7f78", "#8fa39d"]
+MIX_COLOURS = ["#4f7fd1", "#e3913b", "#c9a227", "#3f9d63", "#8d6cc4", "#c75a93", "#1f9aa6", "#8aa63a",
+               "#7d8a99", "#a7adb4", "#cfd3d8"]
 
 
 def source_group(domain: str) -> str:
@@ -211,7 +211,7 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All 100 questions — Homogenization Tracker</title>
-<meta name="theme-color" content="#0b3b38">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="../designs/concordance/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
@@ -219,11 +219,11 @@ TEMPLATE = """<!doctype html>
                font-weight:100 900; font-stretch:50% 150%; font-display:swap; }
   @font-face { font-family:"Archivo"; src:url("../designs/concordance/fonts/archivo.woff2") format("woff2");
                font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-  :root { --void:#061b1a; --field:#0b3b38; --bone:#efe6d2; --bone-2:#b3dccb; --marigold:#f4b331;
-          --rule:rgb(239 230 210 / .14); --display:"Anybody","Archivo",system-ui,sans-serif;
-          --body:"Archivo",system-ui,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:dark; }
+  :root { --void:#ffffff; --field:#f6f7f8; --bone:#202124; --bone-2:#5f6368; --marigold:#d93025;
+          --rule:rgb(32 33 36 / .14); --display:"Anybody","Archivo",system-ui,sans-serif;
+          --body:"Archivo",system-ui,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
   * { box-sizing:border-box; }
-  html { background:var(--field); scrollbar-color:#3d8a78 var(--void); }
+  html { background:var(--field); scrollbar-color:#bdc1c6 var(--void); }
   body { margin:0; color:var(--bone); font:400 1rem/1.55 var(--body); -webkit-font-smoothing:antialiased; }
   ::selection { background:var(--marigold); color:var(--void); }
   a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px; }
@@ -286,7 +286,7 @@ TEMPLATE = """<!doctype html>
 
   <div class="card">
     <h2>How alike are Google's top 5 pages? (over time)</h2>
-    <p>Average similarity per run. The marigold line covers all questions (100 since 2026-10-26); the bone
+    <p>Average similarity per run. The red line covers all questions (100 since 2026-10-26); the black
        dashed line follows the original 45 questions from 2026-10-04 until the panel grew. Read trends
        only after several weeks from the same search provider.</p>
     <canvas id="sim"></canvas>
@@ -327,15 +327,18 @@ TEMPLATE = """<!doctype html>
 
 <script>
 const DATA = __DATA__;
-// Muted series colours tuned to the viridian ground; marigold is reserved for the headline line.
-const PALETTE = ["#8fb8de","#e59a7a","#c9b6e4","#9fd3a8","#7fd1d1","#d9c7a0","#e7a0b8","#a7b4c2"];
+// Muted series colours for a white ground; red is reserved for the headline line.
+const PALETTE = ["#4f7fd1","#e3913b","#8d6cc4","#3f9d63","#1f9aa6","#b08d57","#c75a93","#7d8a99"];
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
-const BONE = "#efe6d2", BONE2 = "#b3dccb", MARIGOLD = "#f4b331";
-const grid = {color:"rgba(239,230,210,0.09)"}, tick = {color:BONE2};
+const BONE = "#202124", BONE2 = "#5f6368", MARIGOLD = "#d93025";
+const grid = {color:"rgba(32,33,36,0.08)"}, tick = {color:BONE2};
+// Phones: taller charts, so desktop proportions don't flatten the lines.
+const narrow = matchMedia("(max-width: 640px)").matches;
+const ar = (desktop, phone) => narrow ? phone : desktop;
 Chart.defaults.font.family = '"Archivo", system-ui, sans-serif';
 Chart.defaults.color = BONE2;
-Chart.defaults.plugins.tooltip.backgroundColor = "rgba(6,27,26,0.95)";
-Chart.defaults.plugins.tooltip.borderColor = "rgba(239,230,210,0.25)";
+Chart.defaults.plugins.tooltip.backgroundColor = "rgba(255,255,255,0.97)";
+Chart.defaults.plugins.tooltip.borderColor = "rgba(32,33,36,0.2)";
 Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.titleColor = BONE;
 Chart.defaults.plugins.tooltip.bodyColor = BONE;
@@ -360,12 +363,12 @@ const markerPlugin = { id:"markers", afterDatasetsDraw(chart) {
   const {ctx, chartArea:a, scales:{x}} = chart;
   DATA.markers.forEach((m, j) => {
     const xp = (x.getPixelForValue(m.index - 1) + x.getPixelForValue(m.index)) / 2;
-    ctx.save(); ctx.strokeStyle = "rgba(239,230,210,0.45)"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
+    ctx.save(); ctx.strokeStyle = "rgba(32,33,36,0.4)"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(xp, a.top); ctx.lineTo(xp, a.bottom); ctx.stroke();
     ctx.setLineDash([]); ctx.font = '600 11px "Archivo", sans-serif'; ctx.textAlign = "center";
-    // Dark box behind the label keeps it readable over any bar or line colour.
+    // White box behind the label keeps it readable over any bar or line colour.
     const y = a.top + 12 + 16 * j, w = ctx.measureText(m.label).width + 10;
-    ctx.fillStyle = "rgba(6,27,26,0.92)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
+    ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
     ctx.fillStyle = BONE; ctx.fillText(m.label, xp, y); ctx.restore();
   });
 }};
@@ -390,7 +393,7 @@ function timeChart(id, s, label, cats, ratio) {
      backgroundColor:catColor[c], borderWidth:1.5, tension:0, pointRadius:2})));
   new Chart(document.getElementById(id), { type:"line", data:{labels:DATA.dates, datasets:ds},
     plugins:[markerPlugin],
-    options:{ aspectRatio:ratio, plugins:{legend:{labels:{color:BONE,font:{size:11},
+    options:{ aspectRatio:ar(ratio, 0.95), plugins:{legend:{labels:{color:BONE,font:{size:11},
         boxWidth:28, boxHeight:0, generateLabels:lineLegend}}},
       scales:{x:{grid, ticks:tick}, y:{grid, ticks:tick, title:{display:true, text:label, color:BONE2}}}}});
 }
@@ -400,7 +403,7 @@ timeChart("ven", DATA.ven, `distinct pages out of ${DATA.k}`, DATA.ven_cat, 2.4)
 new Chart(document.getElementById("domains"), { type:"bar",
   data:{ labels:DATA.domains.map(d=>d.cat), datasets:[{ data:DATA.domains.map(d=>d.cos),
     backgroundColor:DATA.domains.map(d=>catColor[d.cat]) }] },
-  options:{ aspectRatio:3.4, plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel:(c)=>
+  options:{ aspectRatio:ar(3.4, 1.4), plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel:(c)=>
       `distinct pages: ${DATA.domains[c.dataIndex].vendi} of ${DATA.k}`}}},
     scales:{ x:{grid:{display:false}, ticks:{color:BONE}},
       y:{grid, ticks:tick, title:{display:true, text:"average similarity", color:BONE2}} } } });
@@ -409,7 +412,7 @@ new Chart(document.getElementById("mix"), { type:"bar",
   data:{ labels:DATA.dates, datasets:DATA.mix.groups.map((g,i)=>({ label:g, data:DATA.mix.values[g],
     backgroundColor:DATA.mix.colours[i] })) },
   plugins:[markerPlugin],
-  options:{ aspectRatio:2.6, plugins:{legend:{labels:{color:BONE,boxWidth:12,font:{size:11}}}},
+  options:{ aspectRatio:ar(2.6, 0.9), plugins:{legend:{labels:{color:BONE,boxWidth:12,font:{size:11}}}},
     scales:{ x:{stacked:true, grid:{display:false}, ticks:tick},
       y:{stacked:true, max:100, grid, ticks:tick, title:{display:true, text:"% of results", color:BONE2}} } } });
 
