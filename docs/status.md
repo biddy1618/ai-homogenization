@@ -2,7 +2,31 @@
 
 *Running "what's done / current state / open threads" tracker. Newest state at top.*
 
-## Current state (2026-11-19)
+## Current state (2026-12-21)
+
+**Tracker page and dashboard redesigned and live (commits `1b79fd9`, `962351c`)** after the 2026-12-18 call
+with Mark (`docs/meetings.md`): red/white/black like Google's stock chart, red line filled to the x-axis,
+Mark's robot photo top right, robot scene and a drawn robot replace the sci-fi imagery, same palette on
+the dashboard, new share card. Design notes: `DESIGN.md` (local, gitignored), `PRODUCT.md`. Run of
+2026-12-21: 0.784, 100/100 questions read (the 12-14 page-1 fetch failures did not repeat). Robot photo
+used as supplied by Mark; act only if a claim arrives.
+
+Open, in order:
+1. Send Mark the update: live link + `deliverables/2026-12-21-mark/` screenshots; ask for the original
+   robot photo (current cutout is from a screenshot, ~700 px).
+2. Paper (`paper/main.tex`, edit only after Mark's answers): Emmett Nomellini as co-author (author order
+   and Dauren's place not confirmed), headline box a/b/c, affiliations, P5 wording; research the
+   submission path (arXiv needs an endorser; SSRN does not).
+3. Domain: aihomogenization.com is taken (registered 2026-12-02, GoDaddy, private) - ask Mark/Emmett if
+   it is theirs. Free on 2026-12-18: aihomogenization.org/.ai, marknomellini.com/.ai,
+   homogenizationtracker.com. Any can point to GitHub Pages.
+4. Link the site to Emmett in search: visible credit line + schema.org JSON-LD (creator/contributor,
+   sameAs); meta tags alone do not do it. Needs Mark's OK on the wording.
+5. Verify Mark's Google AI Mode stats (SparkToro 68% zero-click, DataForSEO 61% AI Overviews, etc.)
+   against primary sources before using them anywhere.
+6. Control-group design (`docs/control-group-design.md`): Dauren's review, then Mark.
+
+## Earlier state (2026-11-19)
 
 **Paper v0.3 (2026-11-19)** reframed after the placebo tests (rows P1-P4): answers are becoming more
 alike in recent years, more on high-load sites (now also by an objective index), through a change in

@@ -56,8 +56,9 @@ toy robots (email 2026-12-17, to me and Emmett: "let's put this image in the top
   goes into the paper or onto the page.
 
 ### Note to self
-- The robot photo looks like a stock photo. Find the source and licence before the page goes
-  public (same issue as the Stormtroopers and Einstein, 2026-11-09).
+- The robot photo looks like a stock photo. Decision 2026-12-21: Mark sent it himself, so use it
+  as supplied and deal with it only if a claim or takedown request arrives (fallback: the drawn
+  robot, `robot-unit.webp`).
 - aihomogenization.com is already registered (2026-12-02, GoDaddy, private, points to Vercel).
   Check whether Mark or Emmett bought it before suggesting other names.
 - Headline (a/b/c) and affiliation from the 12-14 questions: not in my notes. Confirm with Mark.
