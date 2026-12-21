@@ -8,7 +8,7 @@ Placebo checks (status rows P1-P5) show the rise in answer similarity cannot be 
 from the treated sites alone: they bend slowly, and other forces act on them in the same years.
 A comparison group that AI tools reached **later or less** separates "AI" from "everything else
 that happened to Stack Exchange". This is the design del Rio-Chanona et al. used for Stack Overflow
-activity (to cite after checking the reference). Without it the paper can only say "consistent
+activity (reference verified, see below). Without it the paper can only say "consistent
 with, not specific to" ChatGPT.
 
 ## Idea
@@ -26,19 +26,43 @@ If similarity rises on both, the rise is not about ChatGPT. If it rises on treat
 |---|---|---|
 | **Control A: restricted access** | ru.stackoverflow.com (Russian Stack Overflow) | ChatGPT was not officially offered in Russia (OpenAI unsupported country; access via VPN only). Strongest "less treated" group. |
 | **Control B: other languages, later quality** | es.stackoverflow, pt.stackoverflow, ja.stackoverflow | ChatGPT was available but weaker in these languages early on; a dose-response check (some treatment, later). |
-| **Treated, matched** | English Stack Overflow (random sample of answers), plus our Software Engineering / Computer Science sites | Same subject (programming) as the controls, so the comparison is like with like. |
+| **Treated, matched** | Our Software Engineering and Computer Science sites (already embedded) | Same subject (programming) as the controls, so the comparison is like with like. English Stack Overflow itself is a 66 GB archive: optional later. |
+| **Control C: maths** (as del Rio-Chanona et al.) | mathoverflow.net (+ math.stackexchange) | ChatGPT was weak at maths early on; an English-language control. |
 
 Our 26 English sites stay in the paper as they are; this is an extra, focused comparison on
 programming Q&A, where matched non-English sites exist.
 
-## Data
+## Data (verified 2026-12-21)
 
-- Stack Exchange data dumps (Posts.xml) for ru/es/pt/ja Stack Overflow: each a few GB. To verify:
-  where the current dumps are hosted and whether they need a login (Stack Exchange moved dumps off
-  archive.org in 2024; our June 2026 dump came from somewhere, check `src/sync_data.py` / notes).
-- English Stack Overflow is very large; stream Posts.xml and sample up to 800 answers per quarter,
-  same as the other sites.
-- Same parser (`src/parse_posts.py`), same cleaning, same quarters, up to 2026Q2.
+All sites are in the same release we already use, `archive.org/download/stackexchange_20260630/`
+(`src/add_sites.py` downloads from it; no login):
+
+| Site | .7z size |
+|---|---|
+| ru.stackoverflow.com | 1,062 MB |
+| es.stackoverflow.com | 523 MB |
+| pt.stackoverflow.com | 444 MB |
+| ja.stackoverflow.com | 81 MB (likely too few answers per quarter; check before use) |
+| mathoverflow.net | 541 MB |
+| stackoverflow.com (English) | **65,753 MB**, one file |
+
+- English Stack Overflow is one 66 GB archive. Proposal: **don't use it**; the treated group is our
+  existing English programming sites (Software Engineering, Computer Science), already embedded.
+  If a reviewer asks for SO itself, stream the .7z and sample later.
+- Same parser (`src/parse_posts.py` via `add_sites.py`), same cleaning, same quarters, up to 2026Q2.
+
+## Reference (verified)
+
+del Rio-Chanona, Laurentsyeva, Wachs (2024), "Large language models reduce public knowledge sharing
+on online Q&A platforms", *PNAS Nexus* 3(9), pgae400 (arXiv 2307.07367). Difference-in-differences on
+weekly posting volume: Stack Overflow fell ~25% relative to controls within 6 months of ChatGPT.
+Their controls: **Russian Stack Overflow and SegmentFault** (Chinese; ChatGPT officially unavailable)
+and **Mathematics SE and MathOverflow** (ChatGPT less capable at maths). They read 25% as a lower
+bound because the controls were also somewhat affected.
+
+Two lessons for us: (1) their maths controls suggest a **within-English** control too: our
+corpora include high-load sites where ChatGPT was weaker early on; (2) they measured volume, we
+measure similarity, so this extends their design to a new outcome.
 
 ## Encoder (the main technical change)
 
@@ -73,7 +97,7 @@ each site's pre-2022 SD** (as in family 9), never raw levels.
 
 | Step | Time |
 |---|---|
-| Find and download dumps, parse | 0.5-1 day |
+| Download dumps (~2.6 GB, archive.org), parse | 0.5 day |
 | Pick encoder, check on English sites | 0.5 day |
 | Embed (Mac, overnight) | 1-2 days of machine time |
 | Analysis (reuse panel/placebo code) | 1 day |
@@ -81,6 +105,6 @@ each site's pre-2022 SD** (as in family 9), never raw levels.
 
 ## Decisions needed
 
-1. OK to add a programming-only comparison (Stack Overflow EN vs RU/ES/PT/JA)?
+1. OK to add a programming comparison (our SE/CS vs RU/ES/PT Stack Overflow) plus a maths control (MathOverflow)?
 2. Encoder choice after the small test.
 3. Mention to Mark on the call: this is what could let the paper make a stronger claim.
