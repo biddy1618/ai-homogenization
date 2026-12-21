@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "What Is a Computer Virus and How Does It Work?",
+    "link": "https://www.avast.com/c-computer-virus",
+    "domain": "www.avast.com",
+    "snippet": "Typically, viruses spread through malicious online downloads, infected email attachments, or compromised hardware like an external flash drive."
+  },
+  {
+    "position": 2,
+    "title": "Computer virus",
+    "link": "https://en.wikipedia.org/wiki/Computer_virus",
+    "domain": "en.wikipedia.org",
+    "snippet": "Infection mechanism Also called the infection vector, this is how the virus spreads. Some viruses have a search routine, which locate and infect files on disk."
+  },
+  {
+    "position": 3,
+    "title": "Computer Virus: Understanding the Threat & How to Protect Your Systems",
+    "link": "https://www.fortinet.com/resources/cyberglossary/computer-virus",
+    "domain": "www.fortinet.com",
+    "snippet": "Computer viruses are commonly spread via email. Hackers can use other people's email accounts to spread malware and carry out wider cyberattacks. Therefore, if ..."
+  },
+  {
+    "position": 4,
+    "title": "ELI5 how are computer viruses even a thing ? : r/explainlikeimfive",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/1l8zu6e/eli5_how_are_computer_viruses_even_a_thing/",
+    "domain": "www.reddit.com",
+    "snippet": "The earliest computer viruses spread by floppy disk! Viruses enter a PC by finding a hole in the way the OS gives instructions to the computer. ..."
+  },
+  {
+    "position": 5,
+    "title": "How Does a Computer Get Infected with a Virus or Spyware?",
+    "link": "https://www.computerhope.com/issues/ch001045.htm",
+    "domain": "www.computerhope.com",
+    "snippet": "One of the most common ways a computer becomes infected is when a user accepts what they see on the screen without reading or understanding the ..."
+  },
+  {
+    "position": 6,
+    "title": "Computer Virus Fact Sheet",
+    "link": "https://www.uhd.edu/computing/uss/computer-virus-fact-sheet.html",
+    "domain": "www.uhd.edu",
+    "snippet": "How Do Viruses Spread? Downloading infected files from the internet Sharing infected media or programs Email attachments and malicious links Signs of Infection"
+  },
+  {
+    "position": 7,
+    "title": "What is a computer virus? Types and how to avoid them",
+    "link": "https://us.norton.com/blog/malware/what-is-a-computer-virus",
+    "domain": "us.norton.com",
+    "snippet": "Computer viruses spread digitally from host to host, infecting systems and replicating as they go, similar to how a flu virus spreads through a population. Just ..."
+  },
+  {
+    "position": 8,
+    "title": "Virus and Malware - Office of Information Technology",
+    "link": "https://oit.byuh.edu/cybersafe/virus-malware",
+    "domain": "oit.byuh.edu",
+    "snippet": "Viruses generally self-replicate and may spread through networks, downloads, email, and removable media(USB flash drives, CDs, DVDs, etc). Viruses interfere ..."
+  }
+]

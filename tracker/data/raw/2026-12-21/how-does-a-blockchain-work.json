@@ -1,0 +1,37 @@
+[
+  {
+    "position": 1,
+    "title": "Blockchain Facts: What Is It, How It Works, and How It Can Be Used",
+    "link": "https://www.investopedia.com/terms/b/blockchain.asp",
+    "domain": "www.investopedia.com",
+    "snippet": "Blockchain is a decentralized digital database or ledger that securely stores records across a network of computers in a way that is transparent, immutable, ..."
+  },
+  {
+    "position": 2,
+    "title": "How does blockchain work? - Stanford Online",
+    "link": "https://online.stanford.edu/how-does-blockchain-work",
+    "domain": "online.stanford.edu",
+    "snippet": "Blocks are the ledgers that are being updated and added to, filled with permanently recorded data. Transactions are added to this database and synced ..."
+  },
+  {
+    "position": 3,
+    "title": "How does the Blockchain Work?",
+    "link": "https://www.geeksforgeeks.org/ethical-hacking/how-does-the-blockchain-work/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "A blockchain is a distributed database that stores information electronically in a digital format and is shared among the nodes of a computer ..."
+  },
+  {
+    "position": 4,
+    "title": "What is Blockchain Technology? - AWS",
+    "link": "https://aws.amazon.com/what-is/blockchain/",
+    "domain": "aws.amazon.com",
+    "snippet": "Blockchain technology is an advanced database mechanism that allows transparent information sharing within a business network. A blockchain database stores ..."
+  },
+  {
+    "position": 5,
+    "title": "How Does a Blockchain Work? A Plain-English Guide",
+    "link": "https://www.mmerge.io/blog/how-does-a-blockchain-work",
+    "domain": "www.mmerge.io",
+    "snippet": "A blockchain works by recording transactions in time-stamped \"blocks\" that are cryptographically linked and copied across thousands of ..."
+  }
+]

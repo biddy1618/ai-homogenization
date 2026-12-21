@@ -1,0 +1,65 @@
+[
+  {
+    "position": 1,
+    "title": "How Search Engines Rank Pages",
+    "link": "https://www.searchenginejournal.com/search-engines/ranking/",
+    "domain": "www.searchenginejournal.com",
+    "snippet": "Learn how search engines rank webpages – from the classification of a query, to assigning context, and determining which signals are most ..."
+  },
+  {
+    "position": 2,
+    "title": "How do Search Engine rank web pages?",
+    "link": "https://www.rankwatch.com/learning/content/13-how-do-search-engine-rank-web-pages",
+    "domain": "www.rankwatch.com",
+    "snippet": "Basically, every Search Engine uses its own algorithm to rank webpages making sure that only relevant results are returned for the query entered by the user."
+  },
+  {
+    "position": 3,
+    "title": "ELI5: How do Google and other search engines provide me with results so ...",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/1plb35a/eli5_how_do_google_and_other_search_engines/",
+    "domain": "www.reddit.com",
+    "snippet": "Even if they analyze what I write and filter where to search based on that, there should still be a huge list of sites to search, so I don't understand ..."
+  },
+  {
+    "position": 4,
+    "title": "How Search Engines Work: Crawling, Indexing, and Ranking",
+    "link": "https://moz.com/beginners-guide-to-seo/how-search-engines-operate",
+    "domain": "moz.com",
+    "snippet": "Indexing: How do search engines interpret and store your pages? Tell search engines how to index your site; Ranking: How do search engines rank URLs?"
+  },
+  {
+    "position": 5,
+    "title": "How Do Search Engines Rank Websites? | Realtor SEO Guide",
+    "link": "https://www.realestatewebmasters.com/seo-guide/seo-guide-search-engines/",
+    "domain": "www.realestatewebmasters.com",
+    "snippet": "Search engines use complex mix of overlapping, automated systems to rank websites based on a variety of factors."
+  },
+  {
+    "position": 6,
+    "title": "How does a search engine rank millions of pages within 1 second?",
+    "link": "https://stackoverflow.com/questions/19162020/how-does-a-search-engine-rank-millions-of-pages-within-1-second",
+    "domain": "stackoverflow.com",
+    "snippet": "I understand the basics of search engine ranking, including the ideas of \"reverse index\", \"vector space model\", \"cosine similarity\", \"PageRank\", etc. ..."
+  },
+  {
+    "position": 7,
+    "title": "How do search engines rank pages?",
+    "link": "https://www.etnainteractive.com/blog/how-do-search-engines-rank-pages-2/",
+    "domain": "www.etnainteractive.com",
+    "snippet": "Every search engine uses a unique set of criteria to rank the pages of your site in their search results. Some of these criteria are common knowledge, others ..."
+  },
+  {
+    "position": 8,
+    "title": "Search engine results page",
+    "link": "https://en.wikipedia.org/wiki/Search_engine_results_page",
+    "domain": "en.wikipedia.org",
+    "snippet": "The results are normally ranked by relevance to the query. Each result displayed on the SERP normally includes a title, a link that points to the actual page ..."
+  },
+  {
+    "position": 9,
+    "title": "How Search Engines Rank Pages: Signals and Algorithms",
+    "link": "https://www.searchenginebasics.dev/ranking/",
+    "domain": "www.searchenginebasics.dev",
+    "snippet": "Discover how search algorithms rank web pages using PageRank, BM25 lexical scoring, neural embeddings, helpful content signals, and quality raters."
+  }
+]

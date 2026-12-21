@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "What is an API? - Application Programming Interfaces Explained - AWS - Amazon.com",
+    "link": "https://aws.amazon.com/what-is/api/",
+    "domain": "aws.amazon.com",
+    "snippet": "What is an API? APIs are mechanisms that enable two software components to communicate with each other using a set of definitions and protocols. For example, ..."
+  },
+  {
+    "position": 2,
+    "title": "What is an API? (Application Programming Interface)",
+    "link": "https://www.mulesoft.com/api/what-is-an-api",
+    "domain": "www.mulesoft.com",
+    "snippet": "API stands for Application Programming Interface. You can think of it as a common language that lets different software systems communicate smoothly, without ..."
+  },
+  {
+    "position": 3,
+    "title": "What is an API really? Need deeper explanation. : r/cybersecurity",
+    "link": "https://www.reddit.com/r/cybersecurity/comments/1elnz4j/what_is_an_api_really_need_deeper_explanation/",
+    "domain": "www.reddit.com",
+    "snippet": "I've read all the textbook descriptions of what an API is. But I've never \"seen\" one so to speak. I learn better by seeing and doing. What are some tools ..."
+  },
+  {
+    "position": 4,
+    "title": "What is an API (Application Programming Interface)?",
+    "link": "https://www.oracle.com/cloud/cloud-native/api-management/what-is-api/",
+    "domain": "www.oracle.com",
+    "snippet": "An API is a middleman that allows two software programs to talk to each other and defines how they request and receive data or functionality."
+  },
+  {
+    "position": 5,
+    "title": "Introduction to API (Application Programming Interface)",
+    "link": "https://www.geeksforgeeks.org/software-testing/what-is-an-api/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "An API (Application Programming Interface) is a set of rules that enables software components to communicate and access each other's data or ..."
+  },
+  {
+    "position": 6,
+    "title": "What Is an API? (+ How Do They Work?)",
+    "link": "https://www.coursera.org/articles/what-is-an-api",
+    "domain": "www.coursera.org",
+    "snippet": "An API is a set of protocols and instructions that govern how two software components communicate. The four common types of APIs are open, ..."
+  },
+  {
+    "position": 7,
+    "title": "APIs",
+    "link": "https://en.wikipedia.org/wiki/API",
+    "domain": "en.wikipedia.org",
+    "snippet": "An application programming interface (API) is a connection between computers or between computer programs. It is a type of software interface, ..."
+  },
+  {
+    "position": 8,
+    "title": "Beginnings — What is an API?. It's APIs all the way down. | by Lucas Marinho Dias",
+    "link": "https://medium.com/@lhollowwizard/beginnings-what-is-an-api-2b107b6963ee",
+    "domain": "medium.com",
+    "snippet": "If you search for it, you will see that it means “Application Programming Interface”. It used to sound vague to me until I started working with ..."
+  }
+]

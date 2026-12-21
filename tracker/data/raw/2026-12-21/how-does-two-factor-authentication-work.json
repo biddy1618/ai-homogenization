@@ -1,0 +1,65 @@
+[
+  {
+    "position": 1,
+    "title": "What Is Two-Factor Authentication (2FA)? - Security",
+    "link": "https://www.microsoft.com/en-us/security/business/security-101/what-is-two-factor-authentication-2fa",
+    "domain": "www.microsoft.com",
+    "snippet": "Two-factor authentication strengthens account security by requiring two forms of identity verification. It helps prevent unauthorized access ..."
+  },
+  {
+    "position": 2,
+    "title": "How Does Two-Factor Authentication (2FA) Work?",
+    "link": "https://www.geeksforgeeks.org/ethical-hacking/how-does-two-factor-authentication-2fa-work/",
+    "domain": "www.geeksforgeeks.org",
+    "snippet": "Two-factor authentication (2FA) is a security system that requires two distinct forms of identification in order to access something."
+  },
+  {
+    "position": 3,
+    "title": "Two-factor authentication: How and why to use it",
+    "link": "https://www.cnet.com/tech/mobile/how-and-why-to-use-two-factor-authentication/",
+    "domain": "www.cnet.com",
+    "snippet": "Find out how two-factor authentication works, why you should use it and how to set it up."
+  },
+  {
+    "position": 4,
+    "title": "What Is Two-Factor Authentication (2FA)",
+    "link": "https://www.rsa.com/resources/glossary/what-is-two-factor-authentication/",
+    "domain": "www.rsa.com",
+    "snippet": "Two-factor authentication, or 2FA, is a security process that verifies a user's identity using two different types of authentication factors. Table of Contents."
+  },
+  {
+    "position": 5,
+    "title": "ELI5: How do Two-factor authentication (2FA) work? Why does it not work for all online purchase transactions?",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/13m13j6/eli5_how_do_twofactor_authentication_2fa_work_why/",
+    "domain": "www.reddit.com",
+    "snippet": "Two factor authentication means that, in order to access a website, you need your password and a key texted to your phone(or a device that ..."
+  },
+  {
+    "position": 6,
+    "title": "What is two-factor authentication? | 2-step verification explained",
+    "link": "https://www.cloudflare.com/learning/access-management/what-is-two-factor-authentication/",
+    "domain": "www.cloudflare.com",
+    "snippet": "With two-factor authentication (2FA), a user must use prove their identity through two different means before being granted access. In a nutshell, it means ..."
+  },
+  {
+    "position": 7,
+    "title": "How Does Two-Factor Authentication (2FA) Work?",
+    "link": "https://www.avast.com/c-how-does-two-factor-authentication-work",
+    "domain": "www.avast.com",
+    "snippet": "Two-factor identification works by using two unrelated authentication methods to secure an account. The second authentication method usually ..."
+  },
+  {
+    "position": 8,
+    "title": "How does two-factor authentication work & why to set it - Cubbit Blog",
+    "link": "https://blog.cubbit.io/how-does-two-factor-authentication-work/",
+    "domain": "blog.cubbit.io",
+    "snippet": "Two-factor authentication protects access to your account (and your private data), from outsiders who know your key and hacker attacks (i.e. ..."
+  },
+  {
+    "position": 9,
+    "title": "What is two-factor authentication (2FA)?",
+    "link": "https://www.techtarget.com/news/What-is-two-factor-authentication-2FA/836899/",
+    "domain": "www.techtarget.com",
+    "snippet": "How does two-factor authentication work? · The user is prompted to log in by the application or the website. · The user enters what they know, ..."
+  }
+]

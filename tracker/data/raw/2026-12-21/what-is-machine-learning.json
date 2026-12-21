@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "Machine learning",
+    "link": "https://en.wikipedia.org/wiki/Machine_learning",
+    "domain": "en.wikipedia.org",
+    "snippet": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, ..."
+  },
+  {
+    "position": 2,
+    "title": "What is Machine Learning? | IBM",
+    "link": "https://www.ibm.com/think/topics/machine-learning",
+    "domain": "www.ibm.com",
+    "snippet": "Machine learning is the subset of AI focused on algorithms that analyze and “learn” the patterns of training data in order to make accurate ..."
+  },
+  {
+    "position": 3,
+    "title": "What is Machine Learning?",
+    "link": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+    "domain": "developers.google.com",
+    "snippet": "Machine learning (ML) is a way to train software, called a model, to make predictions or generate content using data. · ML systems can be ..."
+  },
+  {
+    "position": 4,
+    "title": "Machine learning, explained",
+    "link": "https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained",
+    "domain": "mitsloan.mit.edu",
+    "snippet": "Machine learning is a subfield of artificial intelligence that gives computers the ability to learn without explicitly being programmed. “In ..."
+  },
+  {
+    "position": 5,
+    "title": "Machine Learning: What it is and why it matters | SAS",
+    "link": "https://www.sas.com/en_us/insights/analytics/machine-learning.html",
+    "domain": "www.sas.com",
+    "snippet": "Machine learning is a method of data analysis that automates analytical model building. It is a branch of artificial intelligence (AI) & based on the idea ..."
+  },
+  {
+    "position": 6,
+    "title": "AI vs. Machine Learning: How Do They Differ?",
+    "link": "https://cloud.google.com/learn/artificial-intelligence-vs-machine-learning",
+    "domain": "cloud.google.com",
+    "snippet": "What is machine learning? ... Machine learning is a subset of artificial intelligence that automatically enables a machine or system to learn and improve from ..."
+  },
+  {
+    "position": 7,
+    "title": "ELI5 - What is a machine learning model exactly? what does it really do? : r/explainlikeimfive",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/1oewngm/eli5_what_is_a_machine_learning_model_exactly/",
+    "domain": "www.reddit.com",
+    "snippet": "A machine learning model is an algorithm that “trains” on data with labels—like the answers for the math problems. It learns a set of rules (or ..."
+  },
+  {
+    "position": 8,
+    "title": "What Are Machine Learning Algorithms?",
+    "link": "https://www.ibm.com/think/topics/machine-learning-algorithms",
+    "domain": "www.ibm.com",
+    "snippet": "A machine learning algorithm is the procedure and mathematical logic through which an AI model learns patterns in training data and applies ..."
+  }
+]

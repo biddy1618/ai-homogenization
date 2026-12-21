@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "Black Hole Basics",
+    "link": "https://science.nasa.gov/universe/black-holes/",
+    "domain": "science.nasa.gov",
+    "snippet": "Black holes are among the most mysterious cosmic objects, much studied but not fully understood. These objects aren't really holes."
+  },
+  {
+    "position": 2,
+    "title": "Black holes, explained - UChicago News - The University of Chicago",
+    "link": "https://news.uchicago.edu/explainer/black-holes-explained",
+    "domain": "news.uchicago.edu",
+    "snippet": "Black holes are regions in space where an enormous amount of mass is packed into a tiny volume. This creates a gravitational pull so strong that not even ..."
+  },
+  {
+    "position": 3,
+    "title": "Black hole",
+    "link": "https://en.wikipedia.org/wiki/Black_hole",
+    "domain": "en.wikipedia.org",
+    "snippet": "Supermassive black holes of millions of solar masses may form by absorbing stars and merging with other black holes, or via direct collapse of gas clouds. There ..."
+  },
+  {
+    "position": 4,
+    "title": "HubbleSite: Black Holes: Gravity's Relentless Pull interactive: Encyclopedia",
+    "link": "https://www.stsci.edu/~marel/black_holes/encyc_mod3_q8.html",
+    "domain": "www.stsci.edu",
+    "snippet": "A black hole is born when an object becomes unable to withstand the compressing force of its own gravity. Many objects (including our Earth and Sun) will ..."
+  },
+  {
+    "position": 6,
+    "title": "How do black holes form?",
+    "link": "https://www.astronomy.com/science/how-do-black-holes-form/",
+    "domain": "www.astronomy.com",
+    "snippet": "The most well-understood black holes are created when a massive star reaches the end of its life and implodes, collapsing in on itself."
+  },
+  {
+    "position": 7,
+    "title": "ELI5: Black holes. What causes them to form, how do they work, what do they do, is there an exit point? : r/explainlikeimfive",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/40mrfh/eli5_black_holes_what_causes_them_to_form_how_do/",
+    "domain": "www.reddit.com",
+    "snippet": "Always been interested in them but never got a full understanding from what I've read."
+  },
+  {
+    "position": 8,
+    "title": "Black holes",
+    "link": "https://www.esa.int/articles/about-us/directorates/science/black-holes",
+    "domain": "www.esa.int",
+    "snippet": "A black hole is an extremely dense object whose gravity is so strong that nothing, not even light, can escape it."
+  },
+  {
+    "position": 9,
+    "title": "How do black holes form?",
+    "link": "https://medium.com/@deep.space/how-do-black-holes-form-14ff43494dc7",
+    "domain": "medium.com",
+    "snippet": "The simple answer is that black holes originate from dying stars, provided the mass of the star is large enough. It is believed that the mass of ..."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "What causes earthquakes?",
+    "link": "https://www.bgs.ac.uk/discovering-geology/earth-hazards/earthquakes/what-causes-earthquakes/",
+    "domain": "www.bgs.ac.uk",
+    "snippet": "Earthquakes occur when the ground is subjected to so much force that it fractures or breaks. Most earthquakes are associated with tectonic plate boundaries."
+  },
+  {
+    "position": 2,
+    "title": "What is an earthquake and what causes them to happen?",
+    "link": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen",
+    "domain": "www.usgs.gov",
+    "snippet": "An earthquake is caused by a sudden slip on a fault. The tectonic plates are always slowly moving, but they get stuck at their edges due to friction."
+  },
+  {
+    "position": 3,
+    "title": "Why Do Earthquakes Happen?",
+    "link": "https://www.mtu.edu/geo/community/seismology/learn/earthquake-cause/",
+    "domain": "www.mtu.edu",
+    "snippet": "Earthquakes are usually caused when underground rock suddenly breaks and there is rapid motion along a fault. This sudden release of energy causes the seismic ..."
+  },
+  {
+    "position": 4,
+    "title": "What Causes an Earthquake, and What Happens During a Quake?",
+    "link": "https://scienceexchange.caltech.edu/topics/earthquakes/what-causes-earthquakes",
+    "domain": "scienceexchange.caltech.edu",
+    "snippet": "What causes earthquakes? The tectonic plates that make up the earth's crust are moving constantly. As the edges of these plates slide against each other in ..."
+  },
+  {
+    "position": 5,
+    "title": "The Science of Earthquakes | U.S. Geological Survey",
+    "link": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+    "domain": "www.usgs.gov",
+    "snippet": "An earthquake is what happens when two blocks of the earth suddenly slip past one another. The surface where they slip is called the fault or fault plane."
+  },
+  {
+    "position": 6,
+    "title": "FAQ for Earthquake-1. What are the causes of earthquakes? - Central Weather Administration Seismological Center",
+    "link": "https://scweb.cwa.gov.tw/en-us/guidance/faqdetail/176",
+    "domain": "scweb.cwa.gov.tw",
+    "snippet": "Among all these causes, earthquakes are predominantly produced by crustal deformation (tectonic earthquakes), which is caused by plate movement."
+  },
+  {
+    "position": 7,
+    "title": "Earthquakes",
+    "link": "https://kids.nationalgeographic.com/science/article/earthquake",
+    "domain": "kids.nationalgeographic.com",
+    "snippet": "When heat from the Earth's core creates currents in the crust, the tectonic plates can scrape, bump, or drag along each other. This is what causes an earthquake ..."
+  },
+  {
+    "position": 8,
+    "title": "Frequently Asked Questions about Earthquakes (FAQ)",
+    "link": "https://www.earthquakescanada.nrcan.gc.ca/info-gen/faq-en.php",
+    "domain": "www.earthquakescanada.nrcan.gc.ca",
+    "snippet": "Seismic Sources. General. What is an \"earthquake\"? An earthquake occurs when rocks break and slip along a fault in the Earth. Energy is released during an ..."
+  }
+]

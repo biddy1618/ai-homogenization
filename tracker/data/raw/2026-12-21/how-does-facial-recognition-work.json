@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "How Does Facial Recognition Work?",
+    "link": "https://www.csis.org/analysis/how-does-facial-recognition-work",
+    "domain": "www.csis.org",
+    "snippet": "Facial recognition uses computer-generated filters to transform face images into numerical expressions that can be compared to determine their ..."
+  },
+  {
+    "position": 2,
+    "title": "Facial Recognition - Innovatrics - How it Works",
+    "link": "https://www.innovatrics.com/facial-recognition-technology/",
+    "domain": "www.innovatrics.com",
+    "snippet": "Facial recognition is a technology capable of matching a human face from a digital image or a video frame against a database of faces."
+  },
+  {
+    "position": 3,
+    "title": "Facial Recognition Technology: How It Works, Types, Accuracy, and ...",
+    "link": "https://www.envistaforensics.com/knowledge-center/insights/articles/facial-recognition-technology-how-it-works-types-accuracy-and-ethical-concerns/",
+    "domain": "www.envistaforensics.com",
+    "snippet": "It works by mapping and measuring facial features from a digital image or video frame against a database of known faces to find a match."
+  },
+  {
+    "position": 4,
+    "title": "What Is Facial Recognition?",
+    "link": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-face-recognition",
+    "domain": "azure.microsoft.com",
+    "snippet": "Facial recognition is a biometric technology that identifies or verifies a person by analyzing facial features using AI-powered algorithms and image processing."
+  },
+  {
+    "position": 5,
+    "title": "How Does Facial Recognition Work & Is It Secure?",
+    "link": "https://www.okta.com/identity-101/how-does-facial-recognition-work/",
+    "domain": "www.okta.com",
+    "snippet": "Facial recognition technology uses algorithms to match a captured image of a person's face against a stored database to confirm identity."
+  },
+  {
+    "position": 6,
+    "title": "What is facial recognition and how does it work?",
+    "link": "https://us.norton.com/blog/iot/how-facial-recognition-software-works",
+    "domain": "us.norton.com",
+    "snippet": "Facial recognition is a type of biometric technology that works by capturing an image of a person's face, detecting key features, and ..."
+  },
+  {
+    "position": 7,
+    "title": "Facial recognition system",
+    "link": "https://en.wikipedia.org/wiki/Facial_recognition_system",
+    "domain": "en.wikipedia.org",
+    "snippet": "A facial recognition system is an application that uses algorithms to compare facial images or representations to identify a person from a database of known ..."
+  },
+  {
+    "position": 8,
+    "title": "Mechanisms of face perception - PMC - NIH",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2629401/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "snippet": "by DY Tsao · 2008 · Cited by 988 — Faces are among the most informative stimuli we ever perceive: Even a split-second glimpse of a person's face tells us their identity, sex, mood, age, race, ..."
+  }
+]

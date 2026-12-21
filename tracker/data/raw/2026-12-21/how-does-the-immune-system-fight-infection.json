@@ -1,0 +1,65 @@
+[
+  {
+    "position": 1,
+    "title": "Immune system explained",
+    "link": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/immune-system",
+    "domain": "www.betterhealth.vic.gov.au",
+    "snippet": "The immune system is a complex network of organs, cells and proteins that defends the body against infection, whilst protecting the body's own cells."
+  },
+  {
+    "position": 2,
+    "title": "Immune System Function, Conditions & Disorders",
+    "link": "https://my.clevelandclinic.org/health/body/21196-immune-system",
+    "domain": "my.clevelandclinic.org",
+    "snippet": "Your immune system works hard to keep you healthy. It does this by: Keeping invaders (like germs) out of your body. Destroying invaders."
+  },
+  {
+    "position": 3,
+    "title": "How your immune system works",
+    "link": "https://primaryimmune.org/understanding-primary-immunodeficiency/what-is-pi/how-your-immune-system-works",
+    "domain": "primaryimmune.org",
+    "snippet": "Cells and proteins that help with innate immune responses include cytokines, natural killer (NK) cells, neutrophils, and monocytes/macrophages. In addition, all ..."
+  },
+  {
+    "position": 4,
+    "title": "The Immune System",
+    "link": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/the-immune-system",
+    "domain": "www.hopkinsmedicine.org",
+    "snippet": "How do lymphocytes fight infection? Each type of lymphocyte fights infection differently. But the goal of protecting the body from infection remains the same."
+  },
+  {
+    "position": 5,
+    "title": "How does the immune system work?",
+    "link": "https://www.cancerresearch.org/blog/how-does-the-immune-system-work-cancer",
+    "domain": "www.cancerresearch.org",
+    "snippet": "It provides a place for key immune cells (like T cells) to mature into cells that can fight infection and cancer. How the Immune System Works ..."
+  },
+  {
+    "position": 6,
+    "title": "How Does the Immune System Fight Pathogens? An Immunophysiology Guide - UF Medical Physiology Online",
+    "link": "https://distance.physiology.med.ufl.edu/about/articles/physiology/how-does-the-immune-system-fight-pathogens/",
+    "domain": "distance.physiology.med.ufl.edu",
+    "snippet": "T cells, B cells and antibodies recognize specific pathogens and can create immune memory, helping the body respond more quickly if the same threat appears ..."
+  },
+  {
+    "position": 7,
+    "title": "Immune System and Disorders | Autoimmune Disease",
+    "link": "https://medlineplus.gov/immunesystemanddisorders.html",
+    "domain": "medlineplus.gov",
+    "snippet": "Your immune system is made up of cells, tissues, and organs that fight infections and diseases. Learn how it works, and about diseases of ..."
+  },
+  {
+    "position": 8,
+    "title": "Your Immune System: How It Fights Infection to Keep You Well",
+    "link": "https://www.webmd.com/cold-and-flu/immune-system-fight-infection",
+    "domain": "www.webmd.com",
+    "snippet": "Got germs? WebMD explains how your immune system protects and defends your good health."
+  },
+  {
+    "position": 9,
+    "title": "How the Immune System Works",
+    "link": "https://www.chop.edu/vaccine-education-center/human-immune-system/how-immune-system-works",
+    "domain": "www.chop.edu",
+    "snippet": "After exposure to a pathogen, our bodies generate a primary immune response. Subsequent exposures benefit from secondary (or memory) immune ..."
+  }
+]

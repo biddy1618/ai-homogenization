@@ -1,0 +1,44 @@
+[
+  {
+    "position": 1,
+    "title": "Big Bang",
+    "link": "https://en.wikipedia.org/wiki/Big_Bang",
+    "domain": "en.wikipedia.org",
+    "snippet": "The Big Bang is a physical theory that describes how the universe expanded from an early state of high density and temperature."
+  },
+  {
+    "position": 2,
+    "title": "The big bang",
+    "link": "https://www.iop.org/explore-physics/big-ideas-physics/big-bang",
+    "domain": "www.iop.org",
+    "snippet": "Most physicists believe the universe was born in a big bang 13.8 billion years ago. In it, the energy making up everything in the cosmos we see today was ..."
+  },
+  {
+    "position": 3,
+    "title": "What is the Big Bang Theory?",
+    "link": "https://www.space.com/25126-big-bang-theory.html",
+    "domain": "www.space.com",
+    "snippet": "The Big Bang Theory explains how the universe began with an infinitely hot and dense single point that inflated to form the ever-expanding ..."
+  },
+  {
+    "position": 4,
+    "title": "The Big Bang & the Standard Model of the Universe",
+    "link": "https://www.atnf.csiro.au/resources/education/senior-cosmicengine/cosmology/bigbang/",
+    "domain": "www.atnf.csiro.au",
+    "snippet": "The “Big Bang” is the term given to what is currently the most widely accepted scientific model for the origin and evolution of the Universe ..."
+  },
+  {
+    "position": 5,
+    "title": "Hubble Big Bang",
+    "link": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/",
+    "domain": "science.nasa.gov",
+    "snippet": "Big Bang. The big bang theory of the universe starts with a single point which rapidly expanded and slowly evolved into the cosmos we see today."
+  },
+  {
+    "position": 6,
+    "title": "Big-bang model | Definition, Evidence, Videos, & Facts",
+    "link": "https://www.britannica.com/science/big-bang-model",
+    "domain": "www.britannica.com",
+    "snippet": "The theory predicts that definite amounts of hydrogen, helium, and lithium were produced. Their abundances agree with what is observed today."
+  }
+]

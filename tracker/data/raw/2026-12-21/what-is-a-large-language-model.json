@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "Large language model",
+    "link": "https://en.wikipedia.org/wiki/Large_language_model",
+    "domain": "en.wikipedia.org",
+    "snippet": "A large language model (LLM) is a machine learning model—typically a neural network—trained on a vast amount of text for natural language processing tasks,"
+  },
+  {
+    "position": 2,
+    "title": "What is a Large Language Model (LLM)? | Stanford HAI",
+    "link": "https://hai.stanford.edu/ai-definitions/what-is-a-llm",
+    "domain": "hai.stanford.edu",
+    "snippet": "A Large Language Model is an AI system trained on massive amounts of text data to understand and generate human-like language."
+  },
+  {
+    "position": 3,
+    "title": "What Are Large Language Models (LLMs)?",
+    "link": "https://www.ibm.com/think/topics/large-language-models",
+    "domain": "www.ibm.com",
+    "snippet": "Large language models are AI systems capable of understanding and generating human language by processing vast amounts of text data."
+  },
+  {
+    "position": 4,
+    "title": "Introduction to Large Language Models | Machine Learning",
+    "link": "https://developers.google.com/machine-learning/crash-course/llm",
+    "domain": "developers.google.com",
+    "snippet": "A language model estimates the probability of a token or sequence of tokens occurring within a longer sequence of tokens."
+  },
+  {
+    "position": 5,
+    "title": "What is LLM (Large Language Model)? - AWS - Amazon.com",
+    "link": "https://aws.amazon.com/what-is/large-language-model/",
+    "domain": "aws.amazon.com",
+    "snippet": "Large language models, also known as LLMs, are very large deep learning models that are pre-trained on vast amounts of data."
+  },
+  {
+    "position": 6,
+    "title": "What are Large Language Models (LLM)?",
+    "link": "https://www.databricks.com/blog/what-are-large-language-models",
+    "domain": "www.databricks.com",
+    "snippet": "Language models are a type of generative AI (GenAI) that use natural language processing (NLP) to understand and generate human language."
+  },
+  {
+    "position": 7,
+    "title": "What is a large language model (LLM)?",
+    "link": "https://hsph.harvard.edu/advanced-learning-academy/news/large-language-model/",
+    "domain": "hsph.harvard.edu",
+    "snippet": "A large language model, or LLM, is an AI model trained on extensive language collections to recognize patterns and produce text."
+  },
+  {
+    "position": 8,
+    "title": "What is a Large Language Model (LLM)? | Glossary",
+    "link": "https://www.hpe.com/us/en/what-is/large-language-model.html",
+    "domain": "www.hpe.com",
+    "snippet": "A large language model (LLM) is an advanced AI technology focusing on understanding and analyzing text. It is more accurate than traditional machine ..."
+  }
+]

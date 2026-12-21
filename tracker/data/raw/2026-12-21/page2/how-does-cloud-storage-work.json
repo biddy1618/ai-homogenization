@@ -1,0 +1,65 @@
+[
+  {
+    "position": 11,
+    "title": "What Is Cloud Storage?",
+    "link": "https://www.coursera.org/articles/what-is-cloud-storage",
+    "domain": "www.coursera.org",
+    "snippet": "Cloud storage is a service that lets you store and manage your digital files and data on remote servers, which you can access through a private ..."
+  },
+  {
+    "position": 12,
+    "title": "What is Cloud Storage and How Does it Work?",
+    "link": "https://www.dropbox.com/resources/what-is-cloud-storage",
+    "domain": "www.dropbox.com",
+    "snippet": "How does cloud storage work? When you upload a file to the cloud, it's broken down into smaller pieces and stored across an infrastructure made ..."
+  },
+  {
+    "position": 13,
+    "title": "How does cloud storage work? | outsourceIT",
+    "link": "https://www.outsourceitcorp.com/how-does-cloud-storage-work/",
+    "domain": "www.outsourceitcorp.com",
+    "snippet": "The cloud utilizes parallel and redundant machinery. As a result, storing your files on the cloud is a great practice for continuity and data integrity."
+  },
+  {
+    "position": 14,
+    "title": "Cloud storage",
+    "link": "https://en.wikipedia.org/wiki/Cloud_storage",
+    "domain": "en.wikipedia.org",
+    "snippet": "Cloud storage is a model of computer data storage in which data, said to be on \"the cloud\", is stored remotely in logical pools and is accessible to users ..."
+  },
+  {
+    "position": 16,
+    "title": "How Does Cloud Storage Work?",
+    "link": "https://www.tristartechsolutions.co.uk/how-does-cloud-storage-work/",
+    "domain": "www.tristartechsolutions.co.uk",
+    "snippet": "Simply put, the cloud is a model of computer data storage. From the name, it may sound like the data it stores is floating up above in the sky, nestled in the ..."
+  },
+  {
+    "position": 17,
+    "title": "How Cloud Storage Works",
+    "link": "https://computer.howstuffworks.com/cloud-computing/cloud-storage.htm",
+    "domain": "computer.howstuffworks.com",
+    "snippet": "Cloud storage involves storing data on multiple virtual servers that are generally hosted by third parties. Learn more about how cloud ..."
+  },
+  {
+    "position": 18,
+    "title": "Where is cloud data stored and how does it work?",
+    "link": "https://www.pulsant.com/faqs/where-is-cloud-data-stored-how-does-it-work",
+    "domain": "www.pulsant.com",
+    "snippet": "A: Cloud data storage uses distributed systems that operate across multiple servers. Data is written in segments and stored across different physical systems, ..."
+  },
+  {
+    "position": 19,
+    "title": "What is cloud storage and how does it work?",
+    "link": "https://proton.me/th/blog/cloud-storage",
+    "domain": "proton.me",
+    "snippet": "How does cloud storage work? When you upload a file to the cloud, your cloud storage provider duplicates it and stores copies on remote servers. As long as you ..."
+  },
+  {
+    "position": 20,
+    "title": "What is cloud storage, and how does it work?",
+    "link": "https://www.quora.com/What-is-cloud-storage-and-how-does-it-work-1",
+    "domain": "www.quora.com",
+    "snippet": "What is cloud storage, and how does it work?"
+  }
+]

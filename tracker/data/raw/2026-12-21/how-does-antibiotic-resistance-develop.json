@@ -1,0 +1,65 @@
+[
+  {
+    "position": 1,
+    "title": "About Antimicrobial Resistance",
+    "link": "https://www.cdc.gov/antimicrobial-resistance/about/index.html",
+    "domain": "www.cdc.gov",
+    "snippet": "Antimicrobial resistance (AR) happens when germs develop the ability to defeat the drugs designed to kill them. AR has the potential to ..."
+  },
+  {
+    "position": 2,
+    "title": "Antibiotic Resistance",
+    "link": "https://medlineplus.gov/antibioticresistance.html",
+    "domain": "medlineplus.gov",
+    "snippet": "To survive, bacteria can develop defense strategies against antibiotics. This happens through genetic changes in the bacteria. These resistant ..."
+  },
+  {
+    "position": 3,
+    "title": "How do bacteria actually become resistant to antibiotics?",
+    "link": "https://amr-action.au/how-do-bacteria-actually-become-resistant-to-antibiotics/",
+    "domain": "amr-action.au",
+    "snippet": "Antibiotic resistance arises when bacteria are exposed to levels of antibiotics that don't immediately kill them."
+  },
+  {
+    "position": 5,
+    "title": "Origins and Evolution of Antibiotic Resistance - PMC - NIH",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937522/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "snippet": "by J Davies · 2010 · Cited by 9516 — Mutations in ribosomal protein genes leading to antibiotic resistance have a number of extraribosomal effects (mistranslation, temperature sensitivity, phage ..."
+  },
+  {
+    "position": 6,
+    "title": "Antibiotic resistance, or how bacteria become resistant",
+    "link": "https://www.pasteur.fr/en/whats-new/latest-news/news/antibiotic-resistance-or-how-bacteria-become-resistant",
+    "domain": "www.pasteur.fr",
+    "snippet": "Most of the time, bacteria alter or destroy either the antibiotic itself or the target molecule that the antibiotic usually acts on, in both ..."
+  },
+  {
+    "position": 7,
+    "title": "How and why does antibiotic resistance emerge?",
+    "link": "https://www.bag.admin.ch/en/how-and-why-does-antibiotic-resistance-emerge",
+    "domain": "www.bag.admin.ch",
+    "snippet": "Taking antibiotics leads to resistance. Every time antibiotics are taken, bacteria can develop resistance. It is therefore essential that you take these ..."
+  },
+  {
+    "position": 8,
+    "title": "Review Antibiotic resistance in microbes: History, mechanisms, therapeutic strategies and future prospects",
+    "link": "https://www.sciencedirect.com/science/article/pii/S1876034121003403",
+    "domain": "www.sciencedirect.com",
+    "snippet": "by TM Uddin · 2021 · Cited by 2027 — Inadequate and overuse of antibiotics. If an individual does not finish a course of antibiotics, some bacteria may thrive and develop resistance to that ..."
+  },
+  {
+    "position": 9,
+    "title": "How does antibiotic resistance develop and spread?",
+    "link": "https://www.futurelearn.com/info/courses/tackling-antibiotic-resistance-dentists/0/steps/98452",
+    "domain": "www.futurelearn.com",
+    "snippet": "Systematic misuse and overuse of antibiotics in human medicine and food production has driven the development and spread of antibiotic resistance and ..."
+  },
+  {
+    "position": 10,
+    "title": "How does resistance develop—and what can be done to preserve Antibiotic effectiveness?",
+    "link": "https://fz-borstel.de/en/latest-news/news/news-2025-en/antibiotic-effectiveness",
+    "domain": "fz-borstel.de",
+    "snippet": "Importantly, the researchers demonstrated that combining mathematical modeling with experimental data provides a powerful approach for ..."
+  }
+]

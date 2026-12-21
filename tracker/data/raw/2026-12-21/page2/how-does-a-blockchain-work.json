@@ -1,0 +1,65 @@
+[
+  {
+    "position": 11,
+    "title": "What Is Blockchain and How Does It Work?",
+    "link": "https://www.revolut.com/blog/post/what-is-blockchain/",
+    "domain": "www.revolut.com",
+    "snippet": "Blockchain's a technology built to store and share information in a way that's secure, transparent, and highly resistant to manipulation or ..."
+  },
+  {
+    "position": 12,
+    "title": "What is blockchain?",
+    "link": "https://www.fidelity.com/learning-center/trading-investing/what-is-blockchain",
+    "domain": "www.fidelity.com",
+    "snippet": "Blockchain is a digital database that records and stores data across a network of computers. Blockchain can support many different applications, ..."
+  },
+  {
+    "position": 13,
+    "title": "What is blockchain technology and how does it work?",
+    "link": "https://nordsecurity.com/blog/what-is-blockchain/",
+    "domain": "nordsecurity.com",
+    "snippet": "Blockchain is a decentralized system for recording and storing information in linked “blocks,” with each block containing a cryptographic hash ..."
+  },
+  {
+    "position": 14,
+    "title": "Blockchain: What It Is, How It Works, Why It Matters",
+    "link": "https://builtin.com/blockchain",
+    "domain": "builtin.com",
+    "snippet": "Blockchain technology is a decentralized ledger that is immutable by nature, allowing it to securely record, store and verify data."
+  },
+  {
+    "position": 15,
+    "title": "What is Blockchain Technology and How Does it Work?",
+    "link": "https://www.creative-tim.com/blog/educational-tech/what-is-blockchain-technology-and-how-does-it-work/",
+    "domain": "www.creative-tim.com",
+    "snippet": "Since blockchain uses consensus algorithms, computing power, unanimity, and decentralization for making decisions, blockchains usually reach a ..."
+  },
+  {
+    "position": 16,
+    "title": "What is Blockchain Technology and How Does it Work?",
+    "link": "https://webcomsolutions.com.au/what-is-blockchain-technology-and-how-does-it-work/",
+    "domain": "webcomsolutions.com.au",
+    "snippet": "Blockchain works by mining. Miners are computers that solve complex math problems. Once they solve these problems, they add new blocks to the ..."
+  },
+  {
+    "position": 17,
+    "title": "Blockchain for beginners- basic guiding principles",
+    "link": "https://blockchain-observatory.ec.europa.eu/document/download/1063effa-59cc-4df4-aeee-d2cf94f69178_en?filename=Blockchain_For_Beginners_A_EUBOF_Guide.pdf",
+    "domain": "blockchain-observatory.ec.europa.eu",
+    "snippet": "2.1 How does Blockchain work. 2.1.1. Decentralization. Blockchain decentralization is a “paradigm shift” from centralized systems. It distributes power and ..."
+  },
+  {
+    "position": 18,
+    "title": "What is a blockchain, and how does it work?",
+    "link": "https://finance.yahoo.com/personal-finance/investing/article/what-is-a-blockchain-150244921.html",
+    "domain": "finance.yahoo.com",
+    "snippet": "Blockchains remove the intermediary and verify transactions using a process called consensus (agreement). Instead of a single ledger controlled ..."
+  },
+  {
+    "position": 19,
+    "title": "How does a blockchain work?",
+    "link": "https://www.inria.fr/en/how-blockchain-work",
+    "domain": "www.inria.fr",
+    "snippet": "To counter this problem, these blockchains use the proof-of-work mechanism, which represents the resolution of an important cryptographic enigma ..."
+  }
+]
