@@ -4,6 +4,66 @@ Running log of client meetings, newest entry first.
 
 ---
 
+## 2026-12-18 (phone call with Mark — held; images by text and email)
+
+Mark texted "Any time this am?" and called. No recording; from my notes and the texts. Before the
+call he had sent two images: a Google Finance S&P 500 chart (text), and a photo of a row of blue tin
+toy robots (email 2026-12-17, to me and Emmett: "let's put this image in the top right").
+
+### What was said
+- **Chart style:** Mark wants the chart to look like Google's S&P 500 chart on a phone: red line,
+  light-red fill from the line down to the x-axis, white/black. In his text: "Just the graph part.
+  Nothing at or above the 1d, 5d, 1M etc, and nothing at or below the 10 am, 2pm, etc."
+- **Robot image:** top right, the high end of the scale (replaces the clone figures). After the
+  call he texted: "Would use the exact robot image I sent. Would just cut and paste that specific
+  one."
+- **Paper:** look into where and how to submit; include **Emmett Nomellini** as a co-author ("just
+  a note").
+- **Domain:** find available names, something like aihomogenization.com or a name with his
+  (e.g. marknomellini.ai). He asked what it costs.
+- **Emmett and the site:** Mark asked if the domain can be linked to Emmett, "maybe not in the
+  title but some other way". I said page metadata can do it, so a search for his name can bring up
+  the page, in any search engine, not only Google. Spelling: **Emmett**.
+
+### Decisions
+- Colour scheme: red, white and black, as on the Google chart.
+- Chart: line with the area under it filled down to the x-axis.
+- Top right: Mark's robot photo (the exact image).
+- Emmett Nomellini is a co-author of the paper.
+
+### Action items
+
+| # | Owner | Item | Status |
+|---|-------|------|--------|
+| 1 | Dauren | Page: red/white/black colour scheme, as the Google chart | Done 2026-12-21 (local, not pushed) |
+| 2 | Dauren | Page: fill under the line down to the x-axis | Done 2026-12-21 (local, not pushed) |
+| 3 | Dauren | Page: Mark's robot image top right; check how it fits | Done 2026-12-21 from the email screenshot; swap in the original attachment |
+| 4 | Dauren | Paper: research the submission path; add Emmett Nomellini as co-author | Open |
+| 5 | Dauren | Domain: available names and prices (aihomogenization.*, marknomellini.*) | Open |
+| 6 | Dauren | How to link the site to Emmett Nomellini in search (metadata) | Open |
+| 7 | Dauren | Send Mark phone + desktop screenshots (carried from 12-14, item 2) | Open; due 2026-12-21 with the updated page |
+| 8 | Dauren | Verify Mark's AI Mode stats against primary sources (SparkToro, DataForSEO, Google) before using them | Open |
+
+### Follow-up texts
+- **2026-12-20, 18:48:** "when do you think you will be able to send the latest?" I asked: the
+  updated dashboard? Mark: "Focused on the graph with the x and y axis, and the coloring,
+  presentation and robots." I said I'd send it tomorrow (2026-12-21).
+- **2026-12-21, 03:24:** "Interesting stats below": two screenshots of a Google AI Mode answer
+  ("the homogenization of search is set to accelerate"): zero-click searches 68% of US Google
+  searches in early 2026 (SparkToro), AI Overviews on 61% of US searches by Aug 2026 (DataForSEO),
+  AI Mode +478% in 2026 and over 1 billion monthly users, AI summaries cut click-through to top
+  links by ~58%. These are an AI summary: check each against its primary source before any of them
+  goes into the paper or onto the page.
+
+### Note to self
+- The robot photo looks like a stock photo. Find the source and licence before the page goes
+  public (same issue as the Stormtroopers and Einstein, 2026-11-09).
+- aihomogenization.com is already registered (2026-12-02, GoDaddy, private, points to Vercel).
+  Check whether Mark or Emmett bought it before suggesting other names.
+- Headline (a/b/c) and affiliation from the 12-14 questions: not in my notes. Confirm with Mark.
+
+---
+
 ## 2026-12-12 to 2026-12-14 (async — update sent, page notes, call requested)
 
 No call. Mark had been hard to reach since mid-November.
