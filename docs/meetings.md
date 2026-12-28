@@ -77,11 +77,28 @@ Sections:
 
 | # | Owner | Item | Status |
 |---|-------|------|--------|
-| 1 | Dauren | Images and fonts that load on Mark's PC | Open, first |
-| 2 | Dauren | Page items 1-9 | Open |
-| 3 | Dauren | README edits | Open |
-| 4 | Dauren | Reddit line: test access on a few questions, then discuss | Open |
+| 1 | Dauren | Images and fonts that load on Mark's PC | Done 2026-12-28: embedded in the HTML; Mark to confirm on his PC |
+| 2 | Dauren | Page items 1-9 | Done 2026-12-28 |
+| 3 | Dauren | README edits | Done 2026-12-28 |
+| 4 | Dauren | Reddit line: test access on a few questions, then discuss | Access tested 2026-12-28: works; discuss with Mark |
 | 5 | Dauren | Reply to Mark with the questions above | Open |
+| 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
+
+### Done 2026-12-28 (Dauren's decisions)
+- "World's first", "real-time" and "no queries are ever added" stay. The page words the last one as fixed
+  since October 26, 2026, which is true.
+- Y-axis label: "↑ More identical (1.0 = identical)", because the axis itself stops at 0.85.
+- Item 3 merged with the subtitle: "Started October 4, 2026. Updated every Monday."
+- Dotted line to the robots included, drawn level; the methodology block says it is not a forecast.
+- Font: Google Sans (SIL Open Font License), embedded. Text is black on the page and the dashboard.
+- Name: Mark wants it out of the URL, not off the page. The page, dashboard and "Full methodology" links
+  still go to biddy1618 addresses; that needs the custom domain and a methodology page hosted on it.
+- Robot photo: still the crop of Mark's picture, as a placeholder. Plan: generate our own image. Same idea
+  (a row of identical tin robots), but our own robot design: a near-copy of the stock photo can still
+  infringe it.
+- Reddit test: 3 questions, 2 threads each. Google `site:reddit.com` gave 9-10 threads per question and
+  ScrapingRobot returned 6 of 6 threads with 1,350-2,900 words (www.reddit.com pages; old.reddit.com and
+  .json do not work). Our extractor currently gets stubs from Reddit, so it needs a Reddit-specific parser.
 
 ---
 

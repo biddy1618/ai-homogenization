@@ -17,6 +17,7 @@ Usage:
 """
 from __future__ import annotations
 
+import base64
 import csv
 import json
 from collections import Counter, defaultdict
@@ -28,6 +29,7 @@ META = Path("tracker/data/_runs_meta.csv")
 SERP_LOG = Path("tracker/data/serp_log.csv")
 RAW = Path("tracker/data/raw")
 OUT = Path("tracker/dashboard/index.html")
+FONT = Path("tracker/designs/concordance/fonts/googlesans.woff2")
 K = 5
 
 # Source groups for the "where results come from" panel: (label, rules). A rule starting with "."
@@ -210,18 +212,14 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All 100 questions — Homogenization Tracker</title>
+<title>All 100 questions — The Convergence Monitor</title>
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" href="../designs/concordance/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-  @font-face { font-family:"Anybody"; src:url("../designs/concordance/fonts/anybody.woff2") format("woff2");
-               font-weight:100 900; font-stretch:50% 150%; font-display:swap; }
-  @font-face { font-family:"Archivo"; src:url("../designs/concordance/fonts/archivo.woff2") format("woff2");
-               font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-  :root { --void:#ffffff; --field:#f6f7f8; --bone:#202124; --bone-2:#5f6368; --marigold:#d93025;
-          --rule:rgb(32 33 36 / .14); --display:"Anybody","Archivo",system-ui,sans-serif;
-          --body:"Archivo",system-ui,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
+  @font-face { font-family:"Google Sans"; src:url("__FONT__") format("woff2"); font-weight:400 700; font-display:swap; }
+  :root { --void:#ffffff; --field:#f6f7f8; --bone:#111111; --bone-2:#111111; --marigold:#d93025;
+          --rule:rgb(32 33 36 / .14); --display:"Google Sans",Roboto,Arial,sans-serif;
+          --body:"Google Sans",Roboto,Arial,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
   * { box-sizing:border-box; }
   html { background:var(--field); scrollbar-color:#bdc1c6 var(--void); }
   body { margin:0; color:var(--bone); font:400 1rem/1.55 var(--body); -webkit-font-smoothing:antialiased; }
@@ -230,7 +228,7 @@ TEMPLATE = """<!doctype html>
   a:hover { color:var(--marigold); }
   :focus-visible { outline:3px solid var(--marigold); outline-offset:3px; }
   .strip { display:flex; align-items:center; gap:22px; padding:12px var(--gut); border-bottom:1px solid var(--rule);
-           font:600 .8125rem/1 var(--display); font-stretch:120%; letter-spacing:.08em; text-transform:uppercase; }
+           font:600 .8125rem/1 var(--display); }
   .strip .back { text-decoration:none; display:inline-flex; align-items:center; gap:.6em; }
   .strip .back svg { width:14px; height:10px; }
   .strip .when { color:var(--bone-2); font-weight:500; }
@@ -238,8 +236,8 @@ TEMPLATE = """<!doctype html>
   .strip nav a { text-decoration:none; }
   .wrap { max-width:1180px; margin:0 auto; padding:0 var(--gut) 72px; }
   .head { padding:clamp(28px,4vw,56px) 0 8px; }
-  h1 { margin:0 0 .35em; font:850 clamp(2rem,4.4vw,4rem)/.95 var(--display); font-stretch:140%;
-       letter-spacing:-.02em; text-transform:uppercase; text-wrap:balance; }
+  h1 { margin:0 0 .35em; font:700 clamp(1.9rem,3.4vw,3.2rem)/1.08 var(--display);
+       letter-spacing:-.02em; text-wrap:balance; }
   h1 em { font-style:normal; color:var(--marigold); }
   .sub { color:var(--bone-2); font-size:.95rem; font-variant-numeric:tabular-nums; }
   .intro { max-width:72ch; color:var(--bone-2); font-size:1.0625rem; margin:18px 0 0; }
@@ -247,14 +245,14 @@ TEMPLATE = """<!doctype html>
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin:28px 0;
           background:var(--rule); border:1px solid var(--rule); }
   .kpi { background:var(--field); padding:16px 18px 18px; display:grid; gap:6px; align-content:start; }
-  .kpi .label { font:650 .75rem/1.2 var(--display); font-stretch:120%; letter-spacing:.1em; text-transform:uppercase; color:var(--bone-2); }
-  .kpi .value { font:850 clamp(1.6rem,2.6vw,2.4rem)/1.05 var(--display); font-stretch:130%; font-variant-numeric:tabular-nums; }
-  .kpi.text .value { font:700 1.15rem/1.3 var(--body); font-stretch:100%; text-wrap:balance; }
+  .kpi .label { font:500 .9375rem/1.2 var(--display); color:var(--bone-2); }
+  .kpi .value { font:700 clamp(1.6rem,2.6vw,2.4rem)/1.05 var(--display); font-variant-numeric:tabular-nums; }
+  .kpi.text .value { font:700 1.15rem/1.3 var(--body); text-wrap:balance; }
   .kpi:first-child .value { color:var(--marigold); }
-  .kpi .value small { display:block; margin-top:6px; color:var(--bone-2); font:400 .875rem/1.35 var(--body); font-stretch:100%; }
+  .kpi .value small { display:block; margin-top:6px; color:var(--bone-2); font:400 .875rem/1.35 var(--body); }
   .card { background:var(--void); border:1px solid var(--rule); padding:clamp(18px,2.4vw,28px); margin:22px 0; }
-  .card h2 { margin:0 0 .35em; font:850 clamp(1.25rem,2vw,1.75rem)/1.05 var(--display); font-stretch:125%;
-             letter-spacing:-.01em; text-transform:uppercase; text-wrap:balance; }
+  .card h2 { margin:0 0 .35em; font:700 clamp(1.25rem,2vw,1.75rem)/1.05 var(--display);
+             letter-spacing:-.01em; text-wrap:balance; }
   .card p { margin:0 0 16px; color:var(--bone-2); font-size:.9375rem; max-width:80ch; }
   footer { max-width:1180px; margin:0 auto; padding:20px var(--gut) 32px; border-top:1px solid var(--rule);
            color:var(--bone-2); font-size:.8125rem; }
@@ -322,7 +320,7 @@ TEMPLATE = """<!doctype html>
 <footer>
   Google's top results via __PROVIDERS__; each page's main text (first ~1000 words) via ScrapingRobot;
   MiniLM whole-text embeddings. Video results and unreadable pages excluded.
-  Code and data: <a href="https://github.com/biddy1618/ai-homogenization/tree/main/tracker">github.com/biddy1618/ai-homogenization</a>.
+  Code and data: <a href="https://github.com/biddy1618/ai-homogenization/tree/main/tracker">GitHub repository</a>.
 </footer>
 
 <script>
@@ -330,12 +328,12 @@ const DATA = __DATA__;
 // Muted series colours for a white ground; red is reserved for the headline line.
 const PALETTE = ["#4f7fd1","#e3913b","#8d6cc4","#3f9d63","#1f9aa6","#b08d57","#c75a93","#7d8a99"];
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
-const BONE = "#202124", BONE2 = "#5f6368", MARIGOLD = "#d93025";
+const BONE = "#111111", BONE2 = "#111111", MARIGOLD = "#d93025";
 const grid = {color:"rgba(32,33,36,0.08)"}, tick = {color:BONE2};
 // Phones: taller charts, so desktop proportions don't flatten the lines.
 const narrow = matchMedia("(max-width: 640px)").matches;
 const ar = (desktop, phone) => narrow ? phone : desktop;
-Chart.defaults.font.family = '"Archivo", system-ui, sans-serif';
+Chart.defaults.font.family = '"Google Sans", Roboto, Arial, sans-serif';
 Chart.defaults.color = BONE2;
 Chart.defaults.plugins.tooltip.backgroundColor = "rgba(255,255,255,0.97)";
 Chart.defaults.plugins.tooltip.borderColor = "rgba(32,33,36,0.2)";
@@ -365,7 +363,7 @@ const markerPlugin = { id:"markers", afterDatasetsDraw(chart) {
     const xp = (x.getPixelForValue(m.index - 1) + x.getPixelForValue(m.index)) / 2;
     ctx.save(); ctx.strokeStyle = "rgba(32,33,36,0.4)"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(xp, a.top); ctx.lineTo(xp, a.bottom); ctx.stroke();
-    ctx.setLineDash([]); ctx.font = '600 11px "Archivo", sans-serif'; ctx.textAlign = "center";
+    ctx.setLineDash([]); ctx.font = '600 11px "Google Sans", sans-serif'; ctx.textAlign = "center";
     // White box behind the label keeps it readable over any bar or line colour.
     const y = a.top + 12 + 16 * j, w = ctx.measureText(m.label).width + 10;
     ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
@@ -449,7 +447,9 @@ def provider_summary(dates: list[str]) -> str:
 def main() -> None:
     payload = build_payload()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    html = TEMPLATE.replace("__PROVIDERS__", provider_summary(payload["dates"]))
+    # The font is embedded: some office networks block separate .woff2 files.
+    font = "data:font/woff2;base64," + base64.b64encode(FONT.read_bytes()).decode()
+    html = TEMPLATE.replace("__PROVIDERS__", provider_summary(payload["dates"])).replace("__FONT__", font)
     OUT.write_text(html.replace("__DATA__", json.dumps(payload)), encoding="utf-8")
     print(f"Wrote {OUT} ({len(payload['dates'])} run(s), latest {payload['latest']}: "
           f"{payload['n_analysed']}/{payload['n_searched']} questions with {K} readable pages).")
