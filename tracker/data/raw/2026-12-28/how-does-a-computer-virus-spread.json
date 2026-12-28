@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "Virus Basics",
+    "link": "https://www.cisa.gov/news-events/news/virus-basics",
+    "domain": "www.cisa.gov",
+    "snippet": "Viruses used to be spread when people shared floppy disks and other portable media, now viruses are primarily spread through email messages. Unlike worms, ..."
+  },
+  {
+    "position": 2,
+    "title": "What Is a Computer Virus and How Does It Work?",
+    "link": "https://www.avast.com/c-computer-virus",
+    "domain": "www.avast.com",
+    "snippet": "Typically, viruses spread through malicious online downloads, infected email attachments, or compromised hardware like an external flash drive."
+  },
+  {
+    "position": 3,
+    "title": "What are Computer Viruses? Definition & Types of Viruses",
+    "link": "https://www.fortinet.com/resources/cyberglossary/computer-virus",
+    "domain": "www.fortinet.com",
+    "snippet": "Computer viruses are commonly spread via email. Hackers can use other people's email accounts to spread malware and carry out wider cyberattacks. Therefore, if ..."
+  },
+  {
+    "position": 4,
+    "title": "Computer Viruses: How They Spread, What ...",
+    "link": "https://www.manageengine.com/products/desktop-central/attack-glossary/viruses.html",
+    "domain": "www.manageengine.com",
+    "snippet": "A computer virus is malicious code that attaches itself to legitimate files or programs and spreads when those files are executed. Unlike modern malware ..."
+  },
+  {
+    "position": 5,
+    "title": "How malware can infect your PC",
+    "link": "https://support.microsoft.com/en-us/windows/security/how-malware-can-infect-your-pc",
+    "domain": "support.microsoft.com",
+    "snippet": "Many worms spread by infecting removable drives such as USB flash drives or external hard drives. The malware can be automatically installed when you connect ..."
+  },
+  {
+    "position": 6,
+    "title": "Computer virus",
+    "link": "https://en.wikipedia.org/wiki/Computer_virus",
+    "domain": "en.wikipedia.org",
+    "snippet": "The virus writes its own code into the host program. When the program runs, the written virus program is executed first, causing infection and damage. By ..."
+  },
+  {
+    "position": 7,
+    "title": "How does computer virus spread",
+    "link": "https://askfilo.com/user-question-answers-smart-solutions/how-does-computer-virus-spread-3331303331363339",
+    "domain": "askfilo.com",
+    "snippet": "Computer viruses spread through email attachments, downloading infected files, removable media, network connections, and exploiting software ..."
+  },
+  {
+    "position": 8,
+    "title": "What is a computer virus? Types and how to avoid them",
+    "link": "https://us.norton.com/blog/malware/what-is-a-computer-virus",
+    "domain": "us.norton.com",
+    "snippet": "Viruses commonly spread through email attachments, malicious downloads, compromised websites, infected software, and links shared through social media or ..."
+  }
+]

@@ -984,3 +984,103 @@ date,category,query,n_serp,n_results,mean_pairwise_cosine,vendi,distinct_ratio,m
 2026-12-21,tech,what is phishing and how to avoid it,17,5,0.74517,2.1631,0.4326,0.234437,1;6;7;8;13,2
 2026-12-21,tech,what is retrieval augmented generation,8,5,0.852012,1.6765,0.3353,0.129621,4;5;6;7;8,1
 2026-12-21,tech,what is the difference between http and https,8,5,0.735401,2.1374,0.4275,0.216514,2;4;5;6;7,1
+2026-12-28,finance,how are capital gains taxed,16,5,0.785632,1.9286,0.3857,0.171764,1;5;7;11;12,2
+2026-12-28,finance,how do credit cards work,17,5,0.653679,2.4054,0.4811,0.23647,3;4;7;11;15,2
+2026-12-28,finance,how do index funds work,17,5,0.792223,1.9093,0.3819,0.144357,4;5;8;12;13,2
+2026-12-28,finance,how do student loans work,16,5,0.850297,1.6737,0.3347,0.133475,3;6;7;8;13,2
+2026-12-28,finance,how does a credit freeze work,10,5,0.680849,2.4136,0.4827,0.253952,2;4;5;6;7,1
+2026-12-28,finance,how does a home equity loan work,17,5,0.599561,2.7969,0.5594,0.349506,2;8;10;12;14,2
+2026-12-28,finance,how does compound interest work,17,5,0.808534,1.8453,0.3691,0.15744,1;4;5;6;11,2
+2026-12-28,finance,how does inflation affect your savings,8,5,0.811595,1.858,0.3716,0.172028,2;3;4;6;7,1
+2026-12-28,finance,how does refinancing a mortgage work,15,5,0.806154,1.9012,0.3802,0.1782,2;4;7;12;13,2
+2026-12-28,finance,how does social security work,17,5,0.49778,3.0032,0.6006,0.362234,4;5;6;8;12,2
+2026-12-28,finance,how to build an emergency fund,16,5,0.806773,1.8706,0.3741,0.150869,1;3;5;8;11,2
+2026-12-28,finance,roth ira vs traditional ira,15,5,0.32607,3.7292,0.7458,0.524661,5;14;15;16;17,2
+2026-12-28,finance,what is a 401k and how does it work,17,5,0.796885,1.8196,0.3639,0.140446,3;5;7;9;11,2
+2026-12-28,finance,what is a good credit score,18,5,0.737701,2.172,0.4344,0.231744,3;4;5;7;12,2
+2026-12-28,finance,what is a health savings account,16,5,0.824427,1.7366,0.3473,0.133014,3;6;7;8;12,2
+2026-12-28,finance,what is a mutual fund,14,5,0.838891,1.7263,0.3453,0.138292,5;14;16;17;19,2
+2026-12-28,finance,what is an annuity,17,5,0.689154,2.2457,0.4491,0.226922,2;5;8;11;14,2
+2026-12-28,finance,what is dollar cost averaging,17,5,0.71034,2.2315,0.4463,0.247965,2;5;7;9;13,2
+2026-12-28,finance,what is the difference between a debit card and a credit card,17,5,0.399533,3.3922,0.6784,0.464744,2;5;11;13;19,2
+2026-12-28,finance,what is the difference between stocks and bonds,16,5,0.773793,2.0103,0.4021,0.183909,3;4;5;6;13,2
+2026-12-28,health,how do antibiotics work,15,5,0.822505,1.7737,0.3547,0.139338,1;2;4;7;13,2
+2026-12-28,health,how does alcohol affect the liver,17,5,0.824626,1.7767,0.3553,0.131077,1;3;4;6;12,2
+2026-12-28,health,how does caffeine affect the body,8,5,0.886263,1.5194,0.3039,0.095395,2;3;4;5;8,1
+2026-12-28,health,how does the immune system fight infection,8,5,0.802293,1.9021,0.3804,0.156631,2;3;6;7;8,1
+2026-12-28,health,how much protein do you need per day,9,5,0.858581,1.6343,0.3269,0.112866,1;2;3;4;6,1
+2026-12-28,health,how much sleep do adults need,10,5,0.780646,1.9872,0.3974,0.164339,2;3;5;7;8,1
+2026-12-28,health,how much water should you drink a day,7,5,0.859258,1.6504,0.3301,0.119279,1;2;4;5;7,1
+2026-12-28,health,how to lower blood pressure naturally,18,5,0.772759,1.9601,0.392,0.178499,1;2;6;11;12,2
+2026-12-28,health,how to treat a sprained ankle,7,5,0.887594,1.5219,0.3044,0.094585,1;2;4;5;6,1
+2026-12-28,health,is intermittent fasting healthy,8,5,0.904138,1.4456,0.2891,0.074063,2;3;5;6;7,1
+2026-12-28,health,what are the benefits of regular exercise,9,5,0.70346,2.2735,0.4547,0.228967,1;3;5;7;8,1
+2026-12-28,health,what are the early signs of diabetes,7,5,0.836409,1.7286,0.3457,0.142705,2;3;4;6;7,1
+2026-12-28,health,what are the symptoms of iron deficiency,8,5,0.847788,1.6986,0.3397,0.127999,1;2;3;4;5,1
+2026-12-28,health,what are the symptoms of vitamin d deficiency,8,5,0.907456,1.4369,0.2874,0.078801,1;2;3;4;5,1
+2026-12-28,health,what causes acid reflux,7,5,0.845182,1.6908,0.3382,0.122621,1;2;3;4;7,1
+2026-12-28,health,what causes anxiety,7,5,0.823294,1.789,0.3578,0.144165,1;2;3;4;5,1
+2026-12-28,health,what causes high cholesterol,8,5,0.860202,1.6346,0.3269,0.109879,1;2;3;4;5,1
+2026-12-28,health,what causes lower back pain,7,5,0.856248,1.6185,0.3237,0.106498,1;3;4;5;7,1
+2026-12-28,health,what causes migraines,7,5,0.899316,1.4614,0.2923,0.076381,1;2;3;7;8,1
+2026-12-28,health,what is the difference between a cold and the flu,8,5,0.865257,1.5893,0.3179,0.114601,1;2;3;4;6,1
+2026-12-28,law,how do you file for bankruptcy,10,5,0.647469,2.5361,0.5072,0.295174,1;2;5;6;7,1
+2026-12-28,law,how does a class action lawsuit work,6,5,0.723271,2.2553,0.4511,0.21742,2;4;5;6;8,1
+2026-12-28,law,how does a non-compete agreement work,9,5,0.731317,2.1111,0.4222,0.193067,1;2;4;5;6,1
+2026-12-28,law,how does a prenuptial agreement work,8,5,0.777284,1.9988,0.3998,0.177236,1;2;4;6;9,1
+2026-12-28,law,how does child custody work,9,5,0.747672,2.0812,0.4162,0.204827,2;5;6;7;8,1
+2026-12-28,law,how does copyright protect creators,8,5,0.731116,2.2,0.44,0.20353,1;3;4;5;6,1
+2026-12-28,law,how does small claims court work,17,5,0.741978,2.1304,0.4261,0.193416,1;3;5;7;11,2
+2026-12-28,law,how does the probate process work,8,5,0.883183,1.5396,0.3079,0.101181,2;3;5;6;7,1
+2026-12-28,law,what are employee rights when fired,9,5,0.496226,3.0283,0.6057,0.407369,1;2;3;4;5,1
+2026-12-28,law,what are tenant rights during eviction,9,5,0.750161,2.1462,0.4292,0.213859,1;4;5;6;8,1
+2026-12-28,law,what are your rights if arrested,9,5,0.647914,2.6322,0.5264,0.314678,1;2;3;6;7,1
+2026-12-28,law,what happens during a divorce proceeding,9,5,0.733074,2.1261,0.4252,0.233972,3;4;5;6;7,1
+2026-12-28,law,what is a living will,17,5,0.822106,1.8027,0.3605,0.170683,2;4;6;11;12,2
+2026-12-28,law,what is a power of attorney,6,5,0.785404,1.931,0.3862,0.147716,1;2;3;4;5,1
+2026-12-28,law,what is a trademark and how do you register one,7,5,0.711944,2.1901,0.438,0.204975,1;3;4;5;7,1
+2026-12-28,law,what is an llc and how is it taxed,16,5,0.749615,1.953,0.3906,0.181556,2;3;7;8;11,2
+2026-12-28,law,what is fair use in copyright,18,5,0.754167,2.0851,0.417,0.186859,1;2;4;7;15,2
+2026-12-28,law,what is the difference between a misdemeanor and a felony,7,5,0.787863,1.952,0.3904,0.161341,1;2;3;4;5,1
+2026-12-28,law,what is the difference between a will and a trust,6,5,0.783808,1.942,0.3884,0.187162,1;3;4;5;6,1
+2026-12-28,law,what is the statute of limitations,9,5,0.803617,1.8235,0.3647,0.135703,2;4;5;6;8,1
+2026-12-28,science,are electric cars better for the environment,8,5,0.759336,2.0968,0.4194,0.194314,2;3;5;8;9,1
+2026-12-28,science,how do black holes form,14,5,0.745884,2.1255,0.4251,0.201008,1;3;5;6;12,2
+2026-12-28,science,how do hurricanes form,15,5,0.724615,2.1138,0.4228,0.214196,2;5;7;13;14,2
+2026-12-28,science,how do rainbows form,13,5,0.777342,1.9934,0.3987,0.179189,1;3;5;14;15,2
+2026-12-28,science,how do tides work,16,5,0.879874,1.5323,0.3065,0.08323,2;3;5;11;12,2
+2026-12-28,science,how do vaccines work,7,5,0.833331,1.7439,0.3488,0.134416,1;2;3;5;6,1
+2026-12-28,science,how does antibiotic resistance develop,9,5,0.817647,1.8314,0.3663,0.148527,1;2;4;7;8,1
+2026-12-28,science,how does dna replication work,15,5,0.829908,1.7083,0.3417,0.162764,1;5;6;7;11,2
+2026-12-28,science,how does evolution by natural selection work,17,5,0.80571,1.8878,0.3776,0.164439,5;6;11;14;15,2
+2026-12-28,science,how does nuclear fusion work,8,5,0.717583,2.2261,0.4452,0.225758,1;4;5;6;8,1
+2026-12-28,science,how does photosynthesis work,8,5,0.829685,1.7773,0.3555,0.141805,1;2;4;6;8,1
+2026-12-28,science,what causes climate change,9,5,0.829001,1.7632,0.3526,0.145843,1;2;3;4;5,1
+2026-12-28,science,what causes earthquakes,15,5,0.736482,2.1425,0.4285,0.203769,2;4;6;11;12,2
+2026-12-28,science,what causes the seasons,15,5,0.712181,2.2566,0.4513,0.211472,1;2;4;5;11,2
+2026-12-28,science,what causes volcanic eruptions,8,5,0.77963,2.0111,0.4022,0.173368,1;2;4;5;8,1
+2026-12-28,science,what is dark matter,5,5,0.867434,1.6152,0.323,0.110012,1;2;3;4;5,1
+2026-12-28,science,what is quantum entanglement,11,5,0.780232,2.0129,0.4026,0.201714,1;2;4;12;15,2
+2026-12-28,science,what is the big bang theory,6,5,0.706101,2.2551,0.451,0.226323,1;3;4;5;6,1
+2026-12-28,science,why do leaves change color in the fall,16,5,0.82166,1.8177,0.3635,0.15948,5;6;7;11;13,2
+2026-12-28,science,why is the sky blue,13,5,0.79445,1.9261,0.3852,0.159399,1;4;5;11;13,2
+2026-12-28,tech,how do search engines rank pages,8,5,0.628782,2.7185,0.5437,0.351732,2;3;4;5;7,1
+2026-12-28,tech,how do solid state drives work,8,5,0.719225,2.2683,0.4537,0.25081,1;2;3;4;5,1
+2026-12-28,tech,how does a blockchain work,8,5,0.79928,1.8856,0.3771,0.151973,1;2;3;5;7,1
+2026-12-28,tech,how does a computer virus spread,8,5,0.617111,2.7716,0.5543,0.312411,2;3;4;5;6,1
+2026-12-28,tech,how does cloud storage work,8,5,0.88717,1.5196,0.3039,0.08625,2;4;6;7;8,1
+2026-12-28,tech,how does end-to-end encryption work,7,5,0.892418,1.5027,0.3005,0.086213,1;2;4;5;7,1
+2026-12-28,tech,how does facial recognition work,8,5,0.858246,1.6486,0.3297,0.123482,2;4;5;7;9,1
+2026-12-28,tech,how does gps work,7,5,0.80959,1.8591,0.3718,0.171443,1;2;3;4;5,1
+2026-12-28,tech,how does two factor authentication work,7,5,0.711828,2.2415,0.4483,0.220845,2;4;5;6;7,1
+2026-12-28,tech,how does wifi work,7,5,0.714553,2.2617,0.4523,0.234318,1;2;4;6;7,1
+2026-12-28,tech,is ai going to replace jobs,10,5,0.723046,2.2636,0.4527,0.238941,1;2;5;8;10,1
+2026-12-28,tech,what is 5g technology,14,5,0.862603,1.6172,0.3234,0.127118,2;3;5;6;13,2
+2026-12-28,tech,what is a large language model,16,5,0.846246,1.6975,0.3395,0.121568,1;2;5;7;11,2
+2026-12-28,tech,what is a password manager,6,5,0.879668,1.5479,0.3096,0.092765,1;2;4;5;6,1
+2026-12-28,tech,what is a vpn and how does it work,8,5,0.755754,1.9608,0.3922,0.171526,1;2;3;5;6,1
+2026-12-28,tech,what is an api,6,5,0.816962,1.8017,0.3603,0.149954,1;2;3;4;5,1
+2026-12-28,tech,what is machine learning,17,5,0.844126,1.6847,0.3369,0.11716,1;4;6;11;12,2
+2026-12-28,tech,what is phishing and how to avoid it,8,5,0.775506,1.9972,0.3994,0.17305,1;3;4;6;7,1
+2026-12-28,tech,what is retrieval augmented generation,7,5,0.85121,1.6709,0.3342,0.121163,1;2;3;7;8,1
+2026-12-28,tech,what is the difference between http and https,6,5,0.769655,1.9979,0.3996,0.179674,1;2;3;6;7,1

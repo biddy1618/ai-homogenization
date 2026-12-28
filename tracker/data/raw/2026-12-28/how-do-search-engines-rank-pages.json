@@ -1,0 +1,58 @@
+[
+  {
+    "position": 1,
+    "title": "A Guide to Google Search Ranking Systems",
+    "link": "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+    "domain": "developers.google.com",
+    "snippet": "Our ranking systems are designed to work on the page level, using a variety of signals and systems to understand how to rank individual pages."
+  },
+  {
+    "position": 2,
+    "title": "How Search Engines Rank Pages",
+    "link": "https://www.searchenginejournal.com/search-engines/ranking/",
+    "domain": "www.searchenginejournal.com",
+    "snippet": "How Search Engines Rank Pages · Step 1: Classify · Step 2: Context · Step 3: Weights · Step 4: Layout · Step 5: Ranking."
+  },
+  {
+    "position": 3,
+    "title": "ELI5: How do Google and other search engines provide ...",
+    "link": "https://www.reddit.com/r/explainlikeimfive/comments/1plb35a/eli5_how_do_google_and_other_search_engines/",
+    "domain": "www.reddit.com",
+    "snippet": "Even if they analyze what I write and filter where to search based on that, there should still be a huge list of sites to search, so I don't understand ..."
+  },
+  {
+    "position": 4,
+    "title": "How Do Search Engines Rank Websites? | Realtor SEO ...",
+    "link": "https://www.realestatewebmasters.com/seo-guide/seo-guide-search-engines/",
+    "domain": "www.realestatewebmasters.com",
+    "snippet": "Search engines use complex mix of overlapping, automated systems to rank websites based on a variety of factors."
+  },
+  {
+    "position": 5,
+    "title": "PageRank",
+    "link": "https://en.wikipedia.org/wiki/PageRank",
+    "domain": "en.wikipedia.org",
+    "snippet": "PageRank works by counting the number and quality of links to a page to determine a rough estimate of how important the website is."
+  },
+  {
+    "position": 6,
+    "title": "In-Depth Guide to How Google Search Works",
+    "link": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+    "domain": "developers.google.com",
+    "snippet": "Google doesn't accept payment to rank pages higher, and ranking is done programmatically."
+  },
+  {
+    "position": 7,
+    "title": "How Search Engines Work: Crawling, Indexing, and Ranking",
+    "link": "https://moz.com/beginners-guide-to-seo/how-search-engines-operate",
+    "domain": "moz.com",
+    "snippet": "This ordering of search results by relevance is known as ranking. In general, you can assume that the higher a website is ranked, the more relevant the search ..."
+  },
+  {
+    "position": 9,
+    "title": "How do Search Engine rank web pages?",
+    "link": "https://www.rankwatch.com/learning/content/13-how-do-search-engine-rank-web-pages",
+    "domain": "www.rankwatch.com",
+    "snippet": "Basically, every Search Engine uses its own algorithm to rank webpages making sure that only relevant results are returned for the query entered by the user."
+  }
+]

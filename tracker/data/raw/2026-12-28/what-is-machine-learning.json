@@ -1,0 +1,51 @@
+[
+  {
+    "position": 1,
+    "title": "What is Machine Learning? | IBM",
+    "link": "https://www.ibm.com/think/topics/machine-learning",
+    "domain": "www.ibm.com",
+    "snippet": "Machine learning is the subset of artificial intelligence (AI) focused on algorithms that can “learn” the patterns of training data and, ..."
+  },
+  {
+    "position": 2,
+    "title": "What is Machine Learning?",
+    "link": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+    "domain": "developers.google.com",
+    "snippet": "In basic terms, ML is the process of training a piece of software, called a model, to make useful predictions or generate content (like text, ..."
+  },
+  {
+    "position": 3,
+    "title": "What is Machine Learning (ML)? | Stanford HAI",
+    "link": "https://hai.stanford.edu/ai-definitions/what-is-machine-learning",
+    "domain": "hai.stanford.edu",
+    "snippet": "Machine Learning is a branch of artificial intelligence that enables computers to learn patterns and make decisions from data without being explicitly ..."
+  },
+  {
+    "position": 4,
+    "title": "Machine learning",
+    "link": "https://en.wikipedia.org/wiki/Machine_learning",
+    "domain": "en.wikipedia.org",
+    "snippet": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode ..."
+  },
+  {
+    "position": 5,
+    "title": "What Is Machine Learning (ML)? Definition and Examples",
+    "link": "https://ischoolonline.berkeley.edu/blog/what-is-machine-learning/",
+    "domain": "ischoolonline.berkeley.edu",
+    "snippet": "Machine learning is a subset of AI concerned with training models to allow computers to mimic human thought and decision making without explicit ..."
+  },
+  {
+    "position": 6,
+    "title": "What Is Machine Learning? Definition, Types, and Examples",
+    "link": "https://www.coursera.org/articles/what-is-machine-learning",
+    "domain": "www.coursera.org",
+    "snippet": "Machine learning is a subfield of artificial intelligence that uses algorithms and data to create models capable of performing tasks without ..."
+  },
+  {
+    "position": 7,
+    "title": "Machine learning, explained",
+    "link": "https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained",
+    "domain": "mitsloan.mit.edu",
+    "snippet": "Machine learning is a subfield of artificial intelligence, which is broadly defined as the capability of a machine to imitate intelligent human ..."
+  }
+]

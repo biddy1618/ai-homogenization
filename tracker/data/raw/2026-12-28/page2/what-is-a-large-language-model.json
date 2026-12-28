@@ -1,0 +1,72 @@
+[
+  {
+    "position": 11,
+    "title": "What is a Large Language Model (LLM)? | Glossary",
+    "link": "https://www.hpe.com/us/en/what-is/large-language-model.html",
+    "domain": "www.hpe.com",
+    "snippet": "A large language model (LLM) is an advanced AI technology focusing on understanding and analyzing text. It is more accurate than traditional machine ..."
+  },
+  {
+    "position": 12,
+    "title": "What are large language models (LLMs)?",
+    "link": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-are-large-language-models-llms",
+    "domain": "azure.microsoft.com",
+    "snippet": "Large language models (LLMs) are advanced AI systems that understand and generate natural language, or human-like text, using the data they've been trained ..."
+  },
+  {
+    "position": 13,
+    "title": "What is a large language model?",
+    "link": "https://www.dataiku.com/blog/what-is-a-large-language-model",
+    "domain": "www.dataiku.com",
+    "snippet": "These models, called large language models (LLMs), are capable of generating text on a seemingly endless range of topics. What makes LLMs impressive is their ..."
+  },
+  {
+    "position": 14,
+    "title": "What is a large language model (LLM)?",
+    "link": "https://www.cloudflare.com/learning/ai/what-is-large-language-model/",
+    "domain": "www.cloudflare.com",
+    "snippet": "A large language model is an AI model trained on vast amounts of text data that can understand and generate human-like text."
+  },
+  {
+    "position": 15,
+    "title": "The Breakdown: What is a large language model (LLM)?",
+    "link": "https://outshift.cisco.com/blog/ai-ml/what-is-large-language-model-llm",
+    "domain": "outshift.cisco.com",
+    "snippet": "LLMs are a specific and sophisticated form of AI specialized in handling and generating human language. Machine learning (ML). ML is a subset of ..."
+  },
+  {
+    "position": 16,
+    "title": "AI Demystified: Introduction to large language models",
+    "link": "https://uit.stanford.edu/service/techtraining/ai-demystified/llm",
+    "domain": "uit.stanford.edu",
+    "snippet": "What are large language models (LLMs)?. Large language models (LLMs) are a type of artificial intelligence designed to understand and ..."
+  },
+  {
+    "position": 17,
+    "title": "What are large language models?",
+    "link": "https://www.redhat.com/en/topics/ai/what-are-large-language-models",
+    "domain": "www.redhat.com",
+    "snippet": "A large language model (LLM) is a type of artificial intelligence that uses machine learning techniques to understand and generate human ..."
+  },
+  {
+    "position": 18,
+    "title": "What are LLMs?",
+    "link": "https://huggingface.co/learn/agents-course/unit1/what-are-llms",
+    "domain": "huggingface.co",
+    "snippet": "An LLM is a type of AI model that excels at understanding and generating human language. They are trained on vast amounts of text data, allowing them to learn ..."
+  },
+  {
+    "position": 19,
+    "title": "What is a large language model (LLM)?",
+    "link": "https://www.techtarget.com/news/large-language-model-LLM/871881/",
+    "domain": "www.techtarget.com",
+    "snippet": "A large language model is an AI algorithm that uses deep learning and massive data sets to understand, summarize, generate and predict ..."
+  },
+  {
+    "position": 20,
+    "title": "What Is a Large Language Model? A Simple Guide - Workmate",
+    "link": "https://www.workmate.com/blog/what-is-a-large-language-model",
+    "domain": "www.workmate.com",
+    "snippet": "A large language model is a text-predicting engine trained on a massive amount of writing. It's great at drafting, summarizing and explaining, and it needs a ..."
+  }
+]

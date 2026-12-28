@@ -1,0 +1,37 @@
+[
+  {
+    "position": 1,
+    "title": "Dark Matter",
+    "link": "https://science.nasa.gov/dark-matter/",
+    "domain": "science.nasa.gov",
+    "snippet": "Dark matter is the invisible glue that holds the universe together. This mysterious material is all around us, making up most of the matter in the universe."
+  },
+  {
+    "position": 2,
+    "title": "Dark matter",
+    "link": "https://en.wikipedia.org/wiki/Dark_matter",
+    "domain": "en.wikipedia.org",
+    "snippet": "In astronomy and cosmology, dark matter is an invisible and hypothetical form of matter that does not interact with electromagnetic radiation, including light."
+  },
+  {
+    "position": 3,
+    "title": "Dark Matter",
+    "link": "https://esahubble.org/wordbank/dark-matter/",
+    "domain": "esahubble.org",
+    "snippet": "Dark matter is a form of matter that cannot currently be observed directly, but is thought to comprise about 85% of all matter in the Universe. Objects ..."
+  },
+  {
+    "position": 4,
+    "title": "Dark matter",
+    "link": "https://home.cern/science/physics/dark-matter/",
+    "domain": "home.cern",
+    "snippet": "Dark matter. Unlike normal matter, dark matter does not interact with the electromagnetic force. This means it does not absorb, reflect or emit light, making it ..."
+  },
+  {
+    "position": 5,
+    "title": "What Is Dark Matter? The Spooky Case Of Dark Matter",
+    "link": "https://www.adlerplanetarium.org/blog/what-is-dark-matter/",
+    "domain": "www.adlerplanetarium.org",
+    "snippet": "Well, most scientists believe that dark matter is composed of some sort of “exotic particle” that doesn't interact with baryonic matter."
+  }
+]

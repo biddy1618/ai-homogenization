@@ -1,0 +1,72 @@
+[
+  {
+    "position": 11,
+    "title": "What Is Machine Learning? – Intel",
+    "link": "https://www.intel.com/content/www/us/en/learn/what-is-machine-learning.html",
+    "domain": "www.intel.com",
+    "snippet": "Machine learning is a subset of AI that mimics the way humans learn and enables systems to complete tasks based on patterns in data."
+  },
+  {
+    "position": 12,
+    "title": "What is machine learning?",
+    "link": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-machine-learning-platform",
+    "domain": "azure.microsoft.com",
+    "snippet": "Machine learning, a subset of AI, uses algorithms to analyze data, identify patterns, and make predictions. It learns from data on its own, improving over time."
+  },
+  {
+    "position": 13,
+    "title": "What is Machine Learning?",
+    "link": "https://www.servicenow.com/ai/what-is-machine-learning.html",
+    "domain": "www.servicenow.com",
+    "snippet": "Machine learning (ML) is a branch of AI that trains algorithms to make predictions or decisions without explicit human direction."
+  },
+  {
+    "position": 14,
+    "title": "What Is Machine Learning?",
+    "link": "https://www.oracle.com/artificial-intelligence/machine-learning/what-is-machine-learning/",
+    "domain": "www.oracle.com",
+    "snippet": "Machine learning (ML) is the subset of artificial intelligence that focuses on building systems that learn—and improve—as they consume more data ..."
+  },
+  {
+    "position": 15,
+    "title": "What Is Machine Learning?",
+    "link": "https://link.springer.com/chapter/10.1007/978-3-319-18305-3_1",
+    "domain": "link.springer.com",
+    "snippet": "by I El Naqa · Cited by 2318 — Machine learning is an evolving branch of computational algorithms that are designed to emulate human intelligence by learning from the surrounding ..."
+  },
+  {
+    "position": 16,
+    "title": "What is machine learning? Guide, definition and examples",
+    "link": "https://www.techtarget.com/news/What-is-machine-learning-Guide-definition-and-examples/834715/",
+    "domain": "www.techtarget.com",
+    "snippet": "Machine learning is a branch of AI focused on building computer systems that learn from data. The breadth of ML techniques enables software ..."
+  },
+  {
+    "position": 17,
+    "title": "What Is Machine Learning? Understanding ML",
+    "link": "https://blog.workday.com/en-us/what-is-machine-learning-understanding-ml.html",
+    "domain": "blog.workday.com",
+    "snippet": "Confused about the difference between machine learning and artificial intelligence? Learn what ML is, how it works, and what ML algorithm is ..."
+  },
+  {
+    "position": 18,
+    "title": "What is machine learning (ML)?",
+    "link": "https://www.dataiku.com/blog/what-is-machine-learning",
+    "domain": "www.dataiku.com",
+    "snippet": "In short, an ML model is trained to recognize specific patterns in a dataset and then used with new data to identify similar patterns and/or make predictions ..."
+  },
+  {
+    "position": 19,
+    "title": "What Is Machine Learning? Key Concepts and Real-World ...",
+    "link": "https://ischool.syracuse.edu/what-is-machine-learning/",
+    "domain": "ischool.syracuse.edu",
+    "snippet": "Discover what machine learning is, how it works, and its real-world uses. Learn more and start exploring the power of ML today!"
+  },
+  {
+    "position": 20,
+    "title": "What is Machine Learning? Types and uses",
+    "link": "https://cloud.google.com/learn/what-is-machine-learning",
+    "domain": "cloud.google.com",
+    "snippet": "Machine learning is a subset of AI that enables neural networks and autonomous deep learning. Learn how machine learning works and how it can be used."
+  }
+]
