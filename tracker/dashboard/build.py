@@ -218,7 +218,7 @@ TEMPLATE = """<!doctype html>
 <script>__CHARTJS__</script>
 <style>
   @font-face { font-family:"Google Sans"; src:url("__FONT__") format("woff2"); font-weight:400 700; font-display:swap; }
-  :root { --void:#ffffff; --field:#f6f7f8; --bone:#111111; --bone-2:#111111; --marigold:#d93025;
+  :root { --void:#ffffff; --field:#f6f7f8; --bone:#111111; --bone-2:#111111; --marigold:#d32d22;
           --rule:rgb(32 33 36 / .14); --display:"Google Sans",Roboto,Arial,sans-serif;
           --body:"Google Sans",Roboto,Arial,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
   * { box-sizing:border-box; }
@@ -338,7 +338,7 @@ const DATES = DATA.dates.map(us);
 // Muted series colours for a white ground; red is reserved for the headline line.
 const PALETTE = ["#4f7fd1","#e3913b","#8d6cc4","#3f9d63","#1f9aa6","#b08d57","#c75a93","#7d8a99"];
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
-const BONE = "#111111", BONE2 = "#111111", MARIGOLD = "#d93025";
+const BONE = "#111111", BONE2 = "#111111", MARIGOLD = "#d32d22";
 const grid = {color:"rgba(32,33,36,0.08)"}, tick = {color:BONE2};
 Chart.defaults.font.family = '"Google Sans", Roboto, Arial, sans-serif';
 Chart.defaults.color = BONE2;

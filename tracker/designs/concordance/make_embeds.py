@@ -3,9 +3,11 @@
 Mark's office PC showed every .webp image and .woff2 font as missing, so both pages carry their images
 (JPG/PNG) and font inside the HTML. This script prepares those files once; the page builds only read them.
 
-    python tracker/designs/concordance/make_embeds.py path/to/GoogleSans[GRAD,opsz,wght].ttf
+    python tracker/designs/concordance/make_embeds.py path/to/GoogleSans[GRAD,opsz,wght].ttf [path/to/robots-usc-original.jpg]
 
 Font source: github.com/google/fonts, ofl/googlesans (SIL Open Font License 1.1; see fonts/GoogleSans-OFL.txt).
+The robot original (2000x1150) is not in the repo; the download command is in docs/meetings.md, 2026-12-25.
+Without it, the existing robots.jpg is kept.
 Needs Pillow, fonttools and brotli.
 """
 import sys
@@ -30,6 +32,13 @@ def flat_jpg(src, dst, width, quality=84):
     im.save(ASSETS / dst, quality=quality, optimize=True, progressive=True)
 
 
+def robots_jpg(src):
+    """The whole row, front robot included; near-white floor lifted to the page's white."""
+    im = Image.open(src).convert("RGB").crop((0, 125, 1790, 1145)).resize((1062, 605), Image.LANCZOS)
+    im = im.point(lambda v: 255 if v >= 250 else v)
+    im.save(ASSETS / "robots.jpg", quality=82, optimize=True, progressive=True)
+
+
 def small_png(src, dst, width):
     im = Image.open(ASSETS / src).convert("RGBA")
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -52,7 +61,7 @@ def font(src):
 def share_card(src):
     card = Image.new("RGB", (1200, 630), "white")
     robots = Image.open(ASSETS / "robots.jpg")
-    card.paste(robots.resize((560, round(robots.height * 560 / robots.width)), Image.LANCZOS), (320, 255))
+    card.paste(robots.resize((620, round(robots.height * 620 / robots.width)), Image.LANCZOS), (290, 255))
     draw = ImageDraw.Draw(card)
 
     def line(text, y, size, weight, fill="#111111"):
@@ -67,7 +76,8 @@ def share_card(src):
 
 
 if __name__ == "__main__":
-    flat_jpg("robots.webp", "robots.jpg", 708)
+    if len(sys.argv) > 2:
+        robots_jpg(sys.argv[2])
     flat_jpg("robot-scene.webp", "robot-scene.jpg", 1400, 76)
     small_png("robot-unit.webp", "robot-unit.png", 144)
     font(sys.argv[1])

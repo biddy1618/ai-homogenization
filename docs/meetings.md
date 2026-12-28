@@ -83,14 +83,15 @@ Sections:
 | 4 | Dauren | Reddit line: test access on a few questions, then discuss | Access tested 2026-12-28: works; discuss with Mark |
 | 5 | Dauren | Reply to Mark with the questions above | Open |
 | 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
-| 7 | Dauren | Robot crop: the front robot is cut off on its right side (desktop and phone) | Open, before the reply |
+| 7 | Dauren | Robot crop: the front robot is cut off on its right side (desktop and phone) | Done 2026-12-28 on the Mac |
 | 8 | Dauren | Domain: check names thoroughly, then choose what to suggest to Mark | Open, before the reply |
 
 ### Next on the VDI (checked on the Mac 2026-12-28, live page at `83c2c88`)
 The page matches Mark's list. Left to do, in order:
-1. Robot crop: download the clean USC original to a temp folder (command under Files; do not commit the
-   original), re-crop so the whole front robot shows, update `ROBOTS_SIZE` if the ratio changes, rerun
-   `make_embeds.py` and `build.py`, check the share image. Stopgap until our own image (item 6).
+1. Done on the Mac 2026-12-28 (Impeccable audit, 16/20 before the fixes): robots re-cropped from the clean
+   USC original, share image updated; the number animation removed (it showed random wrong digits for about
+   half a second); red slightly darker, `#d32d22`, so small text on grey passes 4.5:1. The robot photo is
+   still a stopgap (item 6). Can wait: bigger tap areas for text links.
 2. Domain: aihomogenization.com is not Mark's (Dauren confirmed), so we need another name. Do not suggest
    one to Mark until this is checked:
    - registered or not, at the registry and at a registrar's checkout; first-year and renewal price;
@@ -101,7 +102,7 @@ The page matches Mark's list. Left to do, in order:
    First look only (registry lookup 2026-12-28, not registered): theconvergencemonitor.com / .org,
    convergencemonitor.com / .org / .ai, aiconvergencemonitor.com, convergencetracker.com,
    aihomogenization.org / .ai, homogenizationtracker.com, marknomellini.com.
-3. Reply to Mark: draft after 1 and 2. Cover: page updated; ask him to check the images on the same PC;
+3. Reply to Mark: draft after the domain check. Cover: page updated; ask him to check the images on the same PC;
    own robot image instead of the iStock photo; domain suggestion; Reddit and the paper questions
    (headline, author order, affiliations) for a call.
 4. Reddit line: after the update is sent and discussed with Mark. Do not build it before that.

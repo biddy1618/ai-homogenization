@@ -27,7 +27,7 @@ PAGE_URL = "https://biddy1618.github.io/ai-homogenization/tracker/designs/concor
 TITLE = "The Convergence Monitor"
 SUBTITLE = "The world's first real-time tracker of the AI-driven homogenization of human expression."
 SHARE_URL = PAGE_URL + "assets/share-robots.jpg"
-ROBOTS_SIZE = (708, 439)  # assets/robots.jpg
+ROBOTS_SIZE = (1062, 605)  # assets/robots.jpg
 
 e = html.escape
 
@@ -327,7 +327,7 @@ def render(d):
     sectors = "\n".join(
         f'<li class="sector"><span class="plate-label">{e(s["name"].capitalize())}</span>'
         f'<span class="bar" style="--v:{s["sim"]:.3f}"><span></span></span>'
-        f'<span class="sector-val" data-resolve>{f2(s["sim"])}</span></li>'
+        f'<span class="sector-val">{f2(s["sim"])}</span></li>'
         for s in d["sectors"]
     )
     record = "\n".join(
@@ -359,7 +359,7 @@ def render(d):
   --bg-2: #f6f7f8;
   --fg: #111111;
   --fg-2: #111111;
-  --accent: #d93025;
+  --accent: #d32d22;
   --rule: 32 33 36;
   --display: "Google Sans", Roboto, Arial, sans-serif;
   --body: "Google Sans", Roboto, Arial, sans-serif;
@@ -645,8 +645,8 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
       <h2 id="how-h">Five answers. <em>{d['distinct']:.2f}</em> voices.</h2>
       <p class="lede">What does that mean? Take the five pages Google puts first for a question. If they all said different things, you would hear <strong>5 voices</strong>. If they were all copies of one page, you would hear <strong>1 voice</strong>. This week the average is <strong>{d['distinct']:.2f}</strong>: you open five pages, but get only about as much variety as {d['distinct']:.0f} different pages would give you.</p>
       <div class="plates">
-        <div class="plate"><span class="plate-label">Questions scoring above 0.80</span><span class="plate-val num" data-resolve>{pct(d['share_high'])}</span><p>of this week's questions return answers that are mostly alike.</p></div>
-        <div class="plate"><span class="plate-label">Fewer than 2 distinct pages</span><span class="plate-val num" data-resolve>{pct(d['share_few'])}</span><p>of questions get less than two distinct pages out of five.</p></div>
+        <div class="plate"><span class="plate-label">Questions scoring above 0.80</span><span class="plate-val num">{pct(d['share_high'])}</span><p>of this week's questions return answers that are mostly alike.</p></div>
+        <div class="plate"><span class="plate-label">Fewer than 2 distinct pages</span><span class="plate-val num">{pct(d['share_few'])}</span><p>of questions get less than two distinct pages out of five.</p></div>
       </div>
     </div>
     <div>
@@ -697,25 +697,7 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
 <script>
 (() => {{
   document.documentElement.classList.add('js');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const Q = {questions_js};
-
-  // figures resolve character by character
-  function resolve(el) {{
-    const final = el.textContent;
-    if (reduced) return;
-    let t = 0;
-    const steps = 14;
-    const id = setInterval(() => {{
-      t++;
-      el.textContent = [...final].map((ch, i) => (/\\d/.test(ch) && t < steps - (final.length - i) * 2) ? String((Math.random() * 10) | 0) : ch).join('');
-      if (t >= steps) {{ clearInterval(id); el.textContent = final; }}
-    }}, 42);
-  }}
-  const io = new IntersectionObserver(entries => {{
-    for (const en of entries) if (en.isIntersecting) {{ resolve(en.target); io.unobserve(en.target); }}
-  }}, {{ threshold: .6 }});
-  document.querySelectorAll('[data-resolve]').forEach(el => io.observe(el));
 
   // the line draws once it is on screen
   const lines = document.querySelectorAll('.chart .line');
