@@ -83,6 +83,28 @@ Sections:
 | 4 | Dauren | Reddit line: test access on a few questions, then discuss | Access tested 2026-12-28: works; discuss with Mark |
 | 5 | Dauren | Reply to Mark with the questions above | Open |
 | 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
+| 7 | Dauren | Robot crop: the front robot is cut off on its right side (desktop and phone) | Open, before the reply |
+| 8 | Dauren | Domain: check names thoroughly, then choose what to suggest to Mark | Open, before the reply |
+
+### Next on the VDI (checked on the Mac 2026-12-28, live page at `83c2c88`)
+The page matches Mark's list. Left to do, in order:
+1. Robot crop: download the clean USC original to a temp folder (command under Files; do not commit the
+   original), re-crop so the whole front robot shows, update `ROBOTS_SIZE` if the ratio changes, rerun
+   `make_embeds.py` and `build.py`, check the share image. Stopgap until our own image (item 6).
+2. Domain: aihomogenization.com is not Mark's (Dauren confirmed), so we need another name. Do not suggest
+   one to Mark until this is checked:
+   - registered or not, at the registry and at a registrar's checkout; first-year and renewal price;
+   - earlier use of the name (Wayback Machine, search results);
+   - other products, companies or trademarks with the same or a similar name (USPTO search);
+   - fit with the title "The Convergence Monitor", easy to say and spell; .com against .org / .ai;
+   - setup with GitHub Pages, and a methodology page on the domain so no link shows biddy1618.
+   First look only (registry lookup 2026-12-28, not registered): theconvergencemonitor.com / .org,
+   convergencemonitor.com / .org / .ai, aiconvergencemonitor.com, convergencetracker.com,
+   aihomogenization.org / .ai, homogenizationtracker.com, marknomellini.com.
+3. Reply to Mark: draft after 1 and 2. Cover: page updated; ask him to check the images on the same PC;
+   own robot image instead of the iStock photo; domain suggestion; Reddit and the paper questions
+   (headline, author order, affiliations) for a call.
+4. Reddit line: after the update is sent and discussed with Mark. Do not build it before that.
 
 ### Done 2026-12-28 (Dauren's decisions)
 - Polish pass with the Impeccable design skill (after the list above): two-column methodology, brief beside
