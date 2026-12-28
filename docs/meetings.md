@@ -84,7 +84,7 @@ Sections:
 | 5 | Dauren | Reply to Mark with the questions above | Open |
 | 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
 | 7 | Dauren | Robot crop: the front robot is cut off on its right side (desktop and phone) | Done 2026-12-28 on the Mac |
-| 8 | Dauren | Domain: check names thoroughly, then choose what to suggest to Mark | Open, before the reply |
+| 8 | Dauren | Domain: check names thoroughly, then choose what to suggest to Mark | Checked 2026-12-28, see "Domain check"; USPTO and a checkout page still to do by hand |
 
 ### Next on the VDI (checked on the Mac 2026-12-28, live page at `83c2c88`)
 The page matches Mark's list. Left to do, in order:
@@ -106,6 +106,41 @@ The page matches Mark's list. Left to do, in order:
    own robot image instead of the iStock photo; domain suggestion; Reddit and the paper questions
    (headline, author order, affiliations) for a call.
 4. Reddit line: after the update is sent and discussed with Mark. Do not build it before that.
+
+### Decisions and open points (2026-12-28, evening)
+- The repo stays public for now. Once we have the domain, make the project details private (these notes are
+  readable by anyone today, also through the "Code and data" link). GitHub Pages from a private repo needs a
+  paid plan; the other way is moving the notes to a private repo and cleaning the history.
+- Methodology and "Code and data" links still open the biddy1618 GitHub. Proposed, not decided: a methodology
+  page on our own site, and no "Code and data" links on the public pages. Can be done before the domain.
+- To ask Mark later: should the page say who made it (Mark and Emmett Nomellini; Dauren's credit)?
+
+### Domain check (2026-12-28, nothing bought)
+Pick: **theconvergencemonitor.com** (exact title). Backup: **convergencemonitor.com** (shorter, same name).
+
+| Name | Registry | Archived earlier use | Price/year | Note |
+|---|---|---|---|---|
+| theconvergencemonitor.com | not registered | none | about $12 | exact title |
+| convergencemonitor.com | not registered | 2005, only robots.txt saved | about $12 | shorter |
+| theconvergencemonitor.org / convergencemonitor.org | not registered | none / redirect 2005-2011 | $8, then $12 | second choice to .com |
+| convergencemonitor.ai | not registered | none | about $83 | costs more, no gain |
+| aiconvergencemonitor.com | not registered | none | about $12 | does not match the title |
+| convergencetracker.com | not registered | 2007, only robots.txt saved | about $12 | does not match the title |
+| aihomogenization.org / .ai | not registered | none | $8 then $12 / $83 | too close to aihomogenization.com |
+| homogenizationtracker.com, marknomellini.com | not registered | none | about $12 | old title / personal |
+
+- Prices: Porkbun's public price list, standard names. A premium price would only show at checkout.
+- aihomogenization.com (registered 2026-12-02) is an article by Steve Hargadon, "AI and the Homogenization
+  of Human Thought".
+- Same name in use: exmxc.ai has a "Convergence Monitor" page about AI investment signals (one reading,
+  2026-06-15, now marked historical). HMA Group sells a "Convergence Monitor" geotechnical instrument.
+- Trademarks: CONVERGENCE is registered to Covius Services (5837604, business-process software). No
+  "Convergence Monitor" mark turned up in web search. That is not a USPTO search.
+- Not checked: USPTO search, a registrar's checkout page.
+- Setup: verify the domain on GitHub; add it in repo Settings > Pages; DNS A records 185.199.108-111.153 and
+  CNAME www > biddy1618.github.io; Enforce HTTPS. The page would sit at /tracker/, so the root needs its own
+  page or redirect. Then change PAGE_URL and MAIN_URL in concordance/build.py, host the methodology page on
+  the site, and replace the METHODOLOGY_URL, REPO_URL and dashboard GitHub links.
 
 ### Done 2026-12-28 (Dauren's decisions)
 - Polish pass with the Impeccable design skill (after the list above): two-column methodology, brief beside

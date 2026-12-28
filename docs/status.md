@@ -2,13 +2,19 @@
 
 *Running "what's done / current state / open threads" tracker. Newest state at top.*
 
-## Next up (2026-12-28)
+## Next up (2026-12-28, evening)
 
-Mark replied on 2026-12-25 with 11 emails. **Start from `docs/meetings.md`, entry 2026-12-25**
-(requirements, cautions, questions for Mark, action items); his screenshots are in
-`deliverables/2026-12-25-mark-inputs/`. Page, dashboard and README changes done
-2026-12-28. Next, in order (details: "Next on the VDI" in that entry): check domain names
-thoroughly, reply to Mark (robot crop and Impeccable fixes done on the Mac); then own robot image and the Reddit line, after his answer. Item 1 below (send the update) is done.
+Mark's 2026-12-25 edits are done and live. Details: `docs/meetings.md`, entry 2026-12-25.
+
+1. Dauren: send Mark the update (page, "voices", images on his PC, robot photo, domain, call).
+2. After his reply: buy the domain (pick theconvergencemonitor.com; check USPTO and the checkout price first),
+   connect it, then make the project details private.
+3. Methodology page on our own site instead of the GitHub link (proposed, waiting for Dauren's go).
+4. Own robot image instead of the stock photo.
+5. Reddit line: only after discussing it with Mark.
+6. Older work, still open: paper (headline a/b/c, author order, affiliations, then the P5 wording check and
+   preprint), control-group comparison (`docs/control-group-design.md`, waiting for Dauren's review),
+   Emmett search credit (`deliverables/2026-12-21-research-notes.md`).
 
 ## Current state (2026-12-21)
 
