@@ -85,6 +85,9 @@ Sections:
 | 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
 
 ### Done 2026-12-28 (Dauren's decisions)
+- Polish pass with the Impeccable design skill (after the list above): two-column methodology, brief beside
+  its heading, rounded controls, one US date style, robot scene in the last section instead of 18 drawn
+  robots, dashboard charts side by side, Chart.js embedded (it came from a CDN before).
 - "World's first", "real-time" and "no queries are ever added" stay. The page words the last one as fixed
   since October 26, 2026, which is true.
 - Y-axis label: "↑ More identical (1.0 = identical)", because the axis itself stops at 0.85.

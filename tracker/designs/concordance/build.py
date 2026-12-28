@@ -119,7 +119,7 @@ def d_short(d):
 
 def d_long(d):
     dt = date.fromisoformat(d)
-    return f"{dt.day} {dt.strftime('%b')} {dt.year}"
+    return f"{dt.strftime('%b')} {dt.day}, {dt.year}"
 
 
 def d_us(d):
@@ -294,14 +294,6 @@ def slots_html(distinct, cls=""):
     return f'<span class="slots {cls}" aria-hidden="true">{"".join(cells)}</span>'
 
 
-def legion_html(cols=6, rows=3):
-    cells = []
-    for i in range(cols * rows):
-        cells.append(f'<span class="unit"><i class="bot"></i>'
-                     f'<span>RB-{i + 1:04d}</span></span>')
-    return "\n".join(cells)
-
-
 def brief_html(d):
     """This week's summary as plain sentences. Every figure is computed; numbers carry the spot ink."""
     def b(v):
@@ -391,7 +383,7 @@ img {{ display: block; max-width: 100%; }}
 
 /* ---------- buttons */
 .btn {{ display: inline-flex; align-items: center; gap: .6em; background: var(--accent); color: var(--bg);
-  padding: .78em 1.1em .72em; text-decoration: none; font: 700 .8125rem/1 var(--display); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  padding: .78em 1.1em .72em; text-decoration: none; font: 700 .8125rem/1 var(--display); border-radius: 999px;
   transition: background-color .2s cubic-bezier(.2,.7,.2,1); }}
 .btn:hover {{ background: var(--fg); color: var(--bg); }}
 .btn svg {{ width: 14px; height: 10px; }}
@@ -401,9 +393,8 @@ img {{ display: block; max-width: 100%; }}
 .subtitle {{ margin: .3em auto 0; text-align: center; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.35; text-wrap: balance; }}
 .started {{ margin: .25em 0 0; text-align: center; font-size: .9375rem; }}
 
-/* ---------- robot scene */
-.scene {{ height: clamp(260px, 30vw, 540px); overflow: hidden; background: var(--bg); }}
-.scene img {{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; }}
+/* ---------- robots */
+.scene {{ width: 100%; height: auto; }}
 .bot {{ display: block; aspect-ratio: 144 / 251; background: var(--bot) center / contain no-repeat; }}
 
 /* ---------- chart panel: title, graph, robots and method link share the first screen */
@@ -415,7 +406,8 @@ img {{ display: block; max-width: 100%; }}
 .under a {{ color: var(--accent); font-weight: 500; }}
 .method {{ padding: clamp(22px, 2.4vw, 34px) 0 clamp(32px, 4vw, 56px); border-top: 1px solid rgb(var(--rule) / .18); scroll-margin-top: 12px; }}
 .method h2 {{ margin: 0 0 .7em; font-size: 1.5rem; }}
-.method ul {{ margin: 0 0 1em; padding-left: 1.2em; display: grid; gap: .45em; max-width: 82ch; }}
+.method ul {{ margin: 0 0 1em; padding-left: 1.2em; columns: 2; column-gap: clamp(40px, 5vw, 88px); }}
+.method li {{ break-inside: avoid; margin-bottom: .6em; }}
 .method li::marker {{ color: var(--accent); }}
 .method a {{ color: var(--accent); }}
 .method p {{ margin: 0; }}
@@ -442,6 +434,7 @@ img {{ display: block; max-width: 100%; }}
 .chart .fig-label {{ fill: var(--fg); font: 700 19px var(--display); }}
 
 /* ---------- this week, in brief */
+.brief-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px clamp(32px, 5vw, 88px); align-items: start; }}
 .brief {{ max-width: 62ch; font-size: clamp(1.125rem, 1.5vw, 1.35rem); line-height: 1.5; }}
 .brief p {{ margin: 0 0 .7em; }}
 .brief b {{ color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }}
@@ -457,13 +450,13 @@ h2 em {{ font-style: normal; color: var(--accent); }}
 /* how it works: five slots */
 .how {{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }}
 .slots {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, .8vw, 12px); }}
-.slot {{ position: relative; aspect-ratio: 52 / 78; background: var(--bg); overflow: hidden; border: 1px solid rgb(var(--rule) / .14); }}
+.slot {{ position: relative; aspect-ratio: 52 / 78; background: var(--bg); overflow: hidden; border: 1px solid rgb(var(--rule) / .14); border-radius: 8px; }}
 .slot .bot {{ position: absolute; left: 50%; bottom: 6%; width: 62%; transform: translateX(-50%); }}
 .slot::before {{ content: ""; position: absolute; inset: auto 0 0 0; height: calc(var(--f) * 100%); background: var(--accent); z-index: 1;
   transition: height .7s cubic-bezier(.16,1,.3,1); }}
 .slots-caption {{ display: flex; justify-content: space-between; margin-top: 12px; color: var(--fg-2); font-size: .875rem; }}
 .slots-caption b {{ color: var(--accent); font-weight: 700; }}
-.plates {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(var(--rule) / .16); border: 1px solid rgb(var(--rule) / .16); margin-top: 28px; }}
+.plates {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgb(var(--rule) / .16); border: 1px solid rgb(var(--rule) / .16); border-radius: 12px; overflow: hidden; margin-top: 28px; }}
 .plate {{ background: var(--bg-2); padding: 16px 18px 18px; display: grid; gap: 6px; }}
 .plate-label {{ font: 500 .9375rem/1.2 var(--display); color: var(--fg-2); }}
 .plate-val {{ font: 700 clamp(2rem, 3.4vw, 3rem)/1 var(--display); color: var(--fg); }}
@@ -472,12 +465,12 @@ h2 em {{ font-style: normal; color: var(--accent); }}
 /* scan the ranks: question slider */
 .scan {{ background: var(--bg); }}
 .scan-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 88px); align-items: start; }}
-.dossier {{ border: 1px solid rgb(var(--rule) / .18); background: var(--bg-2); }}
+.dossier {{ border-radius: 12px; border: 1px solid rgb(var(--rule) / .18); background: var(--bg-2); }}
 .dossier-head {{ display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 20px; border-bottom: 1px solid rgb(var(--rule) / .14); }}
 .dossier-q {{ grid-column: 1 / -1; margin: 6px 0 0; min-height: 2.5em; font: 700 clamp(1.35rem, 2.2vw, 2rem)/1.15 var(--display); text-wrap: balance; }}
 .dossier-body {{ display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: center; padding: 20px; }}
 .dossier-sim {{ font: 700 clamp(3.2rem, 6vw, 5.4rem)/.85 var(--display); color: var(--accent); letter-spacing: -.03em; }}
-.scale {{ position: relative; height: 10px; background: rgb(var(--rule) / .12); margin-top: 6px; }}
+.scale {{ overflow: hidden; border-radius: 5px; position: relative; height: 10px; background: rgb(var(--rule) / .12); margin-top: 6px; }}
 .scale span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--accent); transition: width .5s cubic-bezier(.16,1,.3,1); }}
 .scale-ends {{ display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--fg-2); }}
 .dossier .slots {{ grid-column: 1 / -1; }}
@@ -485,21 +478,21 @@ h2 em {{ font-style: normal; color: var(--accent); }}
 .picker {{ margin-top: 26px; }}
 .picker label {{ display: block; margin-bottom: 10px; }}
 .range {{ -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }}
-.range::-webkit-slider-runnable-track {{ height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
-.range::-moz-range-track {{ height: 4px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
-.range::-webkit-slider-thumb {{ -webkit-appearance: none; width: 22px; height: 30px; margin-top: -13px; background: var(--fg); border: 3px solid var(--bg); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }}
-.range::-moz-range-thumb {{ width: 22px; height: 30px; background: var(--fg); border: 0; border-radius: 0; }}
+.range::-webkit-slider-runnable-track {{ height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
+.range::-moz-range-track {{ height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fg-2), var(--accent)); }}
+.range::-webkit-slider-thumb {{ -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; background: var(--accent); border: 3px solid var(--bg); border-radius: 50%; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }}
+.range::-moz-range-thumb {{ width: 24px; height: 24px; background: var(--accent); border: 3px solid var(--bg); border-radius: 50%; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }}
 .range-ends {{ display: flex; justify-content: space-between; gap: 16px; font-size: .875rem; color: var(--fg-2); }}
 .jumps {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }}
 .jump {{ font: 650 .8125rem/1 var(--display); color: var(--fg);
-  background: transparent; border: 1px solid rgb(var(--rule) / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }}
+  background: var(--bg); border-radius: 999px; min-height: 40px; border: 1px solid rgb(var(--rule) / .35); padding: .85em 1em; cursor: pointer; transition: border-color .2s, color .2s; }}
 .jump:hover {{ border-color: var(--accent); color: var(--accent); }}
 
 /* sectors */
 .sectors {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }}
 .sector {{ display: grid; grid-template-columns: 7.5rem 1fr 4rem; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgb(var(--rule) / .12); }}
 .sector .plate-label {{ color: var(--fg); font-size: .875rem; }}
-.bar {{ position: relative; height: 22px; background: rgb(var(--rule) / .08); }}
+.bar {{ overflow: hidden; border-radius: 6px; position: relative; height: 22px; background: rgb(var(--rule) / .08); }}
 .bar span {{ position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--fg); }}
 .sector:first-child .bar span {{ background: var(--accent); }}
 .sector-val {{ text-align: right; font: 700 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }}
@@ -519,11 +512,7 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
 /* close */
 .close {{ background: var(--bg); text-align: left; overflow: hidden; }}
 .close h2 {{ max-width: 16ch; }}
-.close-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }}
-.legion {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgb(var(--rule) / .1); border: 1px solid rgb(var(--rule) / .1); }}
-.unit {{ background: var(--bg); padding: 10px 8px 8px; display: grid; justify-items: center; gap: 6px; }}
-.unit .bot {{ width: 46%; }}
-.unit span {{ font: 600 .625rem/1 var(--display); color: rgb(var(--rule) / .66); font-variant-numeric: tabular-nums; }}
+.close-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(32px, 5vw, 88px); align-items: center; }}
 .actions {{ display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 8px; }}
 .actions .btn {{ font-size: .9375rem; padding: 1em 1.3em .95em; }}
 .foot {{ display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 22px 28px; border-top: 1px solid rgb(var(--rule) / .12); color: var(--fg-2); font-size: .8125rem; }}
@@ -550,12 +539,10 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
 
 /* ---------- responsive */
 @media (max-width: 1100px) {{
-  .how, .scan-grid, .record-grid {{ grid-template-columns: 1fr; }}
+  .how, .scan-grid, .record-grid, .brief-grid, .close-grid {{ grid-template-columns: 1fr; }}
+  .method ul {{ columns: 1; }}
 }}
 @media (max-width: 760px) {{
-  .close-grid {{ grid-template-columns: 1fr; }}
-  .legion {{ grid-template-columns: repeat(4, 1fr); }}
-  .legion .unit:nth-child(n+13) {{ display: none; }}
   .chart-d {{ display: none; }}
   .chart-m {{ display: block; }}
   .chart .tick {{ font-size: 12px; }}
@@ -565,8 +552,6 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
   .under span {{ flex-basis: 100%; }}
   .chart .end-val {{ font-size: 22px; }}
   .chart {{ max-height: none; }}
-  .scene {{ height: 62vw; }}
-  .scene img {{ object-position: 30% 60%; }}
   .sector, .sector-axis {{ grid-template-columns: 5.2rem 1fr 3.4rem; gap: 12px; }}
   .plates {{ grid-template-columns: 1fr; }}
   .dossier-body {{ grid-template-columns: 1fr; }}
@@ -646,7 +631,7 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
 </section>
 
 <section class="s-pad" aria-labelledby="brief-h">
-  <div class="wrap">
+  <div class="wrap brief-grid">
     <h2 id="brief-h">This week, in brief</h2>
     <div class="brief">
 {brief_html(d)}
@@ -669,10 +654,6 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
       <p class="slots-caption num"><span>Top 5 pages this week: red is distinct, a robot is a repeat</span><span><b>{d['distinct']:.2f}</b> of 5 distinct</span></p>
     </div>
   </div>
-</section>
-
-<section class="scene" aria-hidden="true">
-  <img src="{data_uri('assets/robot-scene.jpg', 'image/jpeg')}" alt="" width="1400" height="788">
 </section>
 
 <section class="s-pad" aria-labelledby="rec-h">
@@ -703,9 +684,7 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
       <a href="{REPO_URL}">Code and data</a>
     </div>
     </div>
-    <div class="legion" aria-hidden="true">
-{legion_html()}
-    </div>
+    <img class="scene" src="{data_uri('assets/robot-scene.jpg', 'image/jpeg')}" alt="One wooden figure facing rows of identical tin robots" width="1400" height="788">
   </div>
 </section>
 </main>

@@ -30,6 +30,7 @@ SERP_LOG = Path("tracker/data/serp_log.csv")
 RAW = Path("tracker/data/raw")
 OUT = Path("tracker/dashboard/index.html")
 FONT = Path("tracker/designs/concordance/fonts/googlesans.woff2")
+CHARTJS = Path("tracker/dashboard/vendor/chart-4.4.1.umd.js")  # Chart.js, MIT licence
 K = 5
 
 # Source groups for the "where results come from" panel: (label, rules). A rule starting with "."
@@ -214,7 +215,7 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All 100 questions — The Convergence Monitor</title>
 <meta name="theme-color" content="#ffffff">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>__CHARTJS__</script>
 <style>
   @font-face { font-family:"Google Sans"; src:url("__FONT__") format("woff2"); font-weight:400 700; font-display:swap; }
   :root { --void:#ffffff; --field:#f6f7f8; --bone:#111111; --bone-2:#111111; --marigold:#d93025;
@@ -234,7 +235,7 @@ TEMPLATE = """<!doctype html>
   .strip .when { color:var(--bone-2); font-weight:500; }
   .strip nav { margin-left:auto; display:flex; gap:22px; }
   .strip nav a { text-decoration:none; }
-  .wrap { max-width:1180px; margin:0 auto; padding:0 var(--gut) 72px; }
+  .wrap { max-width:1480px; margin:0 auto; padding:0 var(--gut) 72px; }
   .head { padding:clamp(28px,4vw,56px) 0 8px; }
   h1 { margin:0 0 .35em; font:700 clamp(1.9rem,3.4vw,3.2rem)/1.08 var(--display);
        letter-spacing:-.02em; text-wrap:balance; }
@@ -243,19 +244,24 @@ TEMPLATE = """<!doctype html>
   .intro { max-width:72ch; color:var(--bone-2); font-size:1.0625rem; margin:18px 0 0; }
   .intro b { color:var(--bone); font-weight:650; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin:28px 0;
-          background:var(--rule); border:1px solid var(--rule); }
+          background:var(--rule); border:1px solid var(--rule); border-radius:12px; overflow:hidden; }
   .kpi { background:var(--field); padding:16px 18px 18px; display:grid; gap:6px; align-content:start; }
   .kpi .label { font:500 .9375rem/1.2 var(--display); color:var(--bone-2); }
   .kpi .value { font:700 clamp(1.6rem,2.6vw,2.4rem)/1.05 var(--display); font-variant-numeric:tabular-nums; }
   .kpi.text .value { font:700 1.15rem/1.3 var(--body); text-wrap:balance; }
   .kpi:first-child .value { color:var(--marigold); }
   .kpi .value small { display:block; margin-top:6px; color:var(--bone-2); font:400 .875rem/1.35 var(--body); }
-  .card { background:var(--void); border:1px solid var(--rule); padding:clamp(18px,2.4vw,28px); margin:22px 0; }
+  .cards { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:22px; }
+  .card { grid-column:span 5; min-width:0; background:var(--void); border:1px solid var(--rule); border-radius:12px;
+          padding:clamp(18px,2vw,26px); display:flex; flex-direction:column; }
+  .card .plot { position:relative; margin-top:auto; height:clamp(340px,29vw,440px); }
+  .card.w4 { grid-column:span 4; } .card.w6 { grid-column:span 6; } .card.full { grid-column:1 / -1; }
   .card h2 { margin:0 0 .35em; font:700 clamp(1.25rem,2vw,1.75rem)/1.05 var(--display);
              letter-spacing:-.01em; text-wrap:balance; }
   .card p { margin:0 0 16px; color:var(--bone-2); font-size:.9375rem; max-width:80ch; }
-  footer { max-width:1180px; margin:0 auto; padding:20px var(--gut) 32px; border-top:1px solid var(--rule);
+  footer { max-width:1480px; margin:0 auto; padding:20px var(--gut) 32px; border-top:1px solid var(--rule);
            color:var(--bone-2); font-size:.8125rem; }
+  @media (max-width:1000px) { .card, .card.w4, .card.w6 { grid-column:1 / -1; } .card .plot { height:min(120vw,440px); } }
   @media (max-width:760px) { .strip { gap:12px; font-size:.6875rem; } .strip .when, .strip nav .meth { display:none; } }
 </style>
 </head>
@@ -282,39 +288,41 @@ TEMPLATE = """<!doctype html>
 
   <div class="kpis" id="kpis"></div>
 
+  <div class="cards">
   <div class="card">
     <h2>How alike are Google's top 5 pages? (over time)</h2>
-    <p>Average similarity per run. The red line covers all questions (100 since 2026-10-26); the black
-       dashed line follows the original 45 questions from 2026-10-04 until the panel grew. Read trends
+    <p>Average similarity per run. The red line covers all questions (100 since 10/26/26); the black
+       dashed line follows the original 45 questions from 10/04/26 until the panel grew. Read trends
        only after several weeks from the same search provider.</p>
-    <canvas id="sim"></canvas>
+    <div class="plot"><canvas id="sim"></canvas></div>
   </div>
 
   <div class="card">
     <h2>Distinct pages out of 5 (over time)</h2>
     <p>Vendi score of the top 5 pages, averaged over questions. Lower = more repetition.
        Axis zoomed; full scale 1&ndash;5.</p>
-    <canvas id="ven"></canvas>
+    <div class="plot"><canvas id="ven"></canvas></div>
   </div>
 
-  <div class="card">
+  <div class="card w4">
     <h2>By domain, latest run</h2>
     <p>Average similarity of the top 5 pages for the questions in each domain. Higher = more alike.</p>
-    <canvas id="domains"></canvas>
+    <div class="plot"><canvas id="domains"></canvas></div>
   </div>
 
-  <div class="card">
+  <div class="card w6">
     <h2>Where do Google's results come from?</h2>
-    <p>Share of all returned results (top 10, videos excluded)     by type of source, all questions
-           searched in each run (45 until 2026-10-19, 100 from 2026-10-26; see the panel marker). Shifts here show which sources Google favours over time. Groups are ordered by their
+    <p>Share of all returned results (top 10, videos excluded) by type of source, all questions
+       searched in each run (45 until 10/19/26, 100 from 10/26/26; see the panel marker). Shifts here show which sources Google favours over time. Groups are ordered by their
        total share across all runs (largest at the bottom); the two "Other" groups come last.</p>
-    <canvas id="mix"></canvas>
+    <div class="plot"><canvas id="mix"></canvas></div>
   </div>
 
-  <div class="card">
+  <div class="card full">
     <h2>By question, latest run</h2>
     <p>Similarity of the top 5 pages per question, most alike first; coloured by domain.</p>
     <div id="lbwrap" style="position:relative"><canvas id="leaderboard"></canvas></div>
+  </div>
   </div>
 </div>
 <footer>
@@ -325,14 +333,13 @@ TEMPLATE = """<!doctype html>
 
 <script>
 const DATA = __DATA__;
+const us = d => { const [y, m, day] = d.split("-"); return `${m}/${day}/${y.slice(2)}`; };
+const DATES = DATA.dates.map(us);
 // Muted series colours for a white ground; red is reserved for the headline line.
 const PALETTE = ["#4f7fd1","#e3913b","#8d6cc4","#3f9d63","#1f9aa6","#b08d57","#c75a93","#7d8a99"];
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
 const BONE = "#111111", BONE2 = "#111111", MARIGOLD = "#d93025";
 const grid = {color:"rgba(32,33,36,0.08)"}, tick = {color:BONE2};
-// Phones: taller charts, so desktop proportions don't flatten the lines.
-const narrow = matchMedia("(max-width: 640px)").matches;
-const ar = (desktop, phone) => narrow ? phone : desktop;
 Chart.defaults.font.family = '"Google Sans", Roboto, Arial, sans-serif';
 Chart.defaults.color = BONE2;
 Chart.defaults.plugins.tooltip.backgroundColor = "rgba(255,255,255,0.97)";
@@ -343,9 +350,9 @@ Chart.defaults.plugins.tooltip.bodyColor = BONE;
 Chart.defaults.plugins.tooltip.cornerRadius = 0;
 
 const runs = DATA.dates.length;
-document.getElementById("when").textContent = `Run ${runs} · ${DATA.latest}`;
+document.getElementById("when").textContent = `Run ${runs} · ${us(DATA.latest)}`;
 document.getElementById("sub").textContent =
-  `Latest run ${DATA.latest} · ${DATA.n_searched} questions searched, ${DATA.n_analysed} with ${DATA.k} readable pages · ${runs} runs`;
+  `Latest run ${us(DATA.latest)} · ${DATA.n_searched} questions searched, ${DATA.n_analysed} with ${DATA.k} readable pages · ${runs} runs`;
 
 const lb = DATA.leaderboard;
 const kpis = [
@@ -366,8 +373,9 @@ const markerPlugin = { id:"markers", afterDatasetsDraw(chart) {
     ctx.setLineDash([]); ctx.font = '600 11px "Google Sans", sans-serif'; ctx.textAlign = "center";
     // White box behind the label keeps it readable over any bar or line colour.
     const y = a.top + 12 + 16 * j, w = ctx.measureText(m.label).width + 10;
-    ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fillRect(xp - w / 2, y - 11, w, 15);
-    ctx.fillStyle = BONE; ctx.fillText(m.label, xp, y); ctx.restore();
+    const lx = Math.max(a.left + w / 2 + 2, Math.min(a.right - w / 2, xp));  // stay off the axis numbers
+    ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fillRect(lx - w / 2, y - 11, w, 15);
+    ctx.fillStyle = BONE; ctx.fillText(m.label, lx, y); ctx.restore();
   });
 }};
 
@@ -389,9 +397,9 @@ function timeChart(id, s, label, cats, ratio) {
   ];
   if (cats) ds.push(...DATA.cats.map(c => ({label:c, data:cats[c], borderColor:catColor[c],
      backgroundColor:catColor[c], borderWidth:1.5, tension:0, pointRadius:2})));
-  new Chart(document.getElementById(id), { type:"line", data:{labels:DATA.dates, datasets:ds},
+  new Chart(document.getElementById(id), { type:"line", data:{labels:DATES, datasets:ds},
     plugins:[markerPlugin],
-    options:{ aspectRatio:ar(ratio, 0.95), plugins:{legend:{labels:{color:BONE,font:{size:11},
+    options:{ maintainAspectRatio:false, plugins:{legend:{labels:{color:BONE,font:{size:11},
         boxWidth:28, boxHeight:0, generateLabels:lineLegend}}},
       scales:{x:{grid, ticks:tick}, y:{grid, ticks:tick, title:{display:true, text:label, color:BONE2}}}}});
 }
@@ -401,16 +409,16 @@ timeChart("ven", DATA.ven, `distinct pages out of ${DATA.k}`, DATA.ven_cat, 2.4)
 new Chart(document.getElementById("domains"), { type:"bar",
   data:{ labels:DATA.domains.map(d=>d.cat), datasets:[{ data:DATA.domains.map(d=>d.cos),
     backgroundColor:DATA.domains.map(d=>catColor[d.cat]) }] },
-  options:{ aspectRatio:ar(3.4, 1.4), plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel:(c)=>
+  options:{ maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel:(c)=>
       `distinct pages: ${DATA.domains[c.dataIndex].vendi} of ${DATA.k}`}}},
     scales:{ x:{grid:{display:false}, ticks:{color:BONE}},
       y:{grid, ticks:tick, title:{display:true, text:"average similarity", color:BONE2}} } } });
 
 new Chart(document.getElementById("mix"), { type:"bar",
-  data:{ labels:DATA.dates, datasets:DATA.mix.groups.map((g,i)=>({ label:g, data:DATA.mix.values[g],
+  data:{ labels:DATES, datasets:DATA.mix.groups.map((g,i)=>({ label:g, data:DATA.mix.values[g],
     backgroundColor:DATA.mix.colours[i] })) },
   plugins:[markerPlugin],
-  options:{ aspectRatio:ar(2.6, 0.9), plugins:{legend:{labels:{color:BONE,boxWidth:12,font:{size:11}}}},
+  options:{ maintainAspectRatio:false, plugins:{legend:{labels:{color:BONE,boxWidth:12,font:{size:11}}}},
     scales:{ x:{stacked:true, grid:{display:false}, ticks:tick},
       y:{stacked:true, max:100, grid, ticks:tick, title:{display:true, text:"% of results", color:BONE2}} } } });
 
@@ -426,10 +434,16 @@ new Chart(lbCanvas, { type:"bar",
             fontColor:BONE, lineWidth:0, hidden:false })) }, onClick:() => {} },
       tooltip:{ callbacks:{ afterLabel:(c)=> `${lb[c.dataIndex].category} · distinct pages ${lb[c.dataIndex].vendi} of ${DATA.k}` } } },
     scales:{ x:{grid, ticks:tick}, y:{grid:{display:false}, ticks:{color:BONE, font:{size:10}}} } } });
+document.fonts.load('400 12px "Google Sans"').then(() => Object.values(Chart.instances).forEach(c => c.update("none")));
 </script>
 </body>
 </html>
 """
+
+
+def us(d: str) -> str:
+    y, m, day = d.split("-")
+    return f"{m}/{day}/{y[2:]}"
 
 
 def provider_summary(dates: list[str]) -> str:
@@ -441,15 +455,15 @@ def provider_summary(dates: list[str]) -> str:
             spans[-1][2] = d
         else:
             spans.append([p, d, d])
-    return ", ".join(f"{p} ({a}" + (f" to {b})" if b != a else ")") for p, a, b in spans)
+    return ", ".join(f"{p} ({us(a)}" + (f" to {us(b)})" if b != a else ")") for p, a, b in spans)
 
 
 def main() -> None:
     payload = build_payload()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    # The font is embedded: some office networks block separate .woff2 files.
+    # Font and chart library are embedded: some office networks block separate files and CDNs.
     font = "data:font/woff2;base64," + base64.b64encode(FONT.read_bytes()).decode()
-    html = TEMPLATE.replace("__PROVIDERS__", provider_summary(payload["dates"])).replace("__FONT__", font)
+    html = TEMPLATE.replace("__CHARTJS__", CHARTJS.read_text(encoding="utf-8")).replace("__PROVIDERS__", provider_summary(payload["dates"])).replace("__FONT__", font)
     OUT.write_text(html.replace("__DATA__", json.dumps(payload)), encoding="utf-8")
     print(f"Wrote {OUT} ({len(payload['dates'])} run(s), latest {payload['latest']}: "
           f"{payload['n_analysed']}/{payload['n_searched']} questions with {K} readable pages).")

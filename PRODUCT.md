@@ -39,13 +39,15 @@ It measures this live rather than arguing it. The panel is fixed, the data is re
 - **Panel:** 100 questions. The first 9 per domain (the original 45) have been tracked since 2026-10-04; the other 55 were added on 2026-10-26. Queries are never edited or removed.
 - **Honesty constraints:** week-to-week movement is small and the series is young. The hero chart follows Mark's "simple, like Google's stock chart" request (2026-11-22): plain x and y axes, one thin line, a blinking dot on the latest run, and a y-axis zoomed to the data range. Mark removed the on-chart axis note on 2026-12-14, so the zoom is stated in the Methodology bullets under the chart ("the vertical axis shows only the range the data uses"); the latest weekly change is stated as a number in the weekly summary. No implied trend the data cannot support. The search provider changed between 2026-10-12 and 2026-10-19, and the largest step in the line sits on that change. It stays off the one-pager but must be stated on the methodology page.
 - **Stack:** the existing pipeline is Python generating self-contained static HTML (`tracker/dashboard/build.py`). The one-pager follows the same pattern.
-- **Title the client likes:** "AI-driven homogenization of expression — real-time tracker".
+- **Title (Mark, 2026-12-25):** "The Convergence Monitor", with the line "The world's first real-time tracker of the AI-driven homogenization of human expression."
 
 ## Brand Commitments
 
 - **The client's core idea is binding:** a single line over time, with the low end evoking distinct human genius and the high end evoking identical copies.
 - **Look (Mark, 2026-12-18):** red, white and black, like Google's stock chart on a phone: a red line with a light red fill down to the x-axis, plain x and y axes. Applies to the summary page and the full dashboard.
 - **High end:** "identical copies" are tin toy robots. Top right of the chart: Mark's own robot photo ("use the exact robot image I sent"), background removed, robots untouched; licence still to be cleared before the page goes public. Elsewhere: an original drawn tin robot repeated identically, and a generated scene of one wooden mannequin facing an army of identical robots.
+- **Type and layout (Mark, 2026-12-25):** Google Sans everywhere, black text, no grey, sentence case. No top bar and no scrolling text. Title, graph, robots (right of the graph) and method links fit on one screen, laptop and phone. Section order: Scan the ranks, Five sectors, This week in brief, Five answers, The record, Measured live.
+- **Self-contained pages:** images, font and chart library are embedded in the HTML, because separate files did not load on Mark's office PC.
 - **Low end:** no figure since 2026-12-14 (Mark removed Einstein and the "distinct voices" label). Earlier Einstein / helmeted-trooper commitments are retired.
 - **Mark's composition:** one image on the chart, top right ("Where AI is leading - homogenization of ideas"). The line starts a little right of the y-axis, leaving a gap for the period before 2026-10-04 with no data.
 
