@@ -4,6 +4,87 @@ Running log of client meetings, newest entry first.
 
 ---
 
+## 2026-12-25 (11 emails from Mark — feedback on the redesigned page)
+
+No call. Replies to my 2026-12-21 update. Overall positive ("Great work on the sections", "Good work
+on this also"). Nothing implemented yet. Items marked (AI) are AI-tool suggestions he pasted in.
+
+### Files (`deliverables/2026-12-25-mark-inputs/`)
+- `sections-1.png` to `sections-7.png`: his section screenshots, same numbers as the Sections list below.
+- `space-title-graph.png`, `ribbon.png`: the gap above the graph; the top bar to delete.
+- `font.png`: Google S&P 500 phone screenshot, the font reference (looks like Google Sans; confirm).
+- Robot photo: not in the repo (public repo, iStock photo). Download it on the VDI, do not commit:
+  `curl -L -A "Mozilla/5.0" -o robots-usc-original.jpg https://dornsife.usc.edu/news/wp-content/uploads/sites/7/2026/04/toy-robots-ai-homogenization-top.jpg`
+
+### Requirements: summary page (`tracker/designs/concordance/build.py`)
+
+| # | Email | What Mark wants |
+|---|-------|-----------------|
+| 1 | Title | First line, centred: "The Convergence Monitor". Second line: "The world's first real-time tracker of the AI-driven homogenization of human expression." Replaces the title he gave on 12-14 |
+| 2 | Ribbon At Top | Delete the top bar (logo, week/date, Methodology, All 100 questions); move what is needed below the graph. The title is the first thing on the page |
+| 3 | Let's add a line | Add: "Started [add start date]. The world's first real-time ai-driven homogenization-of-expression tracker." Placement not given |
+| 4 | Space Between Title and Graph | Less space between title and graph; try the robots to the right of the graph; shorten the label to "Where AI is leading us". (AI) dotted line from the last point to the front robot |
+| 5 | Two Questions | Robot image: use the one at https://dornsife.usc.edu/news/stories/ai-may-promote-cultural-homogenization/ (same tin robots) |
+| 6 | Font | Whole site in the font of "Disclaimer" / "Prev close" in his Google S&P 500 phone screenshot; black, not grey |
+| 7 | Methodology | Link to the methodology below the graph. (AI) strip under the graph: "Top results across 100 fixed queries • How we measure this ↓", then a rewritten methodology block (text in the email) |
+| 8 | Suggestions for Y Axis | (AI) Title, graph, robots and method link on one screen, laptop and phone; small label at the top of the y-axis, "↑ More Identical (1.0)"; details below the fold |
+| 9 | Sections | See the order below |
+
+Sections:
+1. "Scan the ranks": "I REALLY like this section" - move to the top.
+2. "Five sectors, all above 0.7": second.
+3. "This week, in brief" (scrolling text): keep the content, drop the Star Wars-style crawl.
+4. "Five answers. 1.92 voices.": keep, but explain what it means.
+5. "The same answer / One distinct voice" band: delete.
+6. "The record": keep.
+7. "Measured live, not argued": keep.
+
+### Requirements: methodology page (`tracker/README.md`)
+- Remove references to my name / "biddy"; remove all bold; rename "Secrets & quotas"; remove dollar
+  amounts; remove "Week-to-week movement per query is still large; read trends only after several months."
+
+### New idea: Reddit line
+- Second line on the graph: the same 100 questions, top 5 Reddit threads (`site:reddit.com` or Reddit's
+  API), against the top 5 Google results. "Great to discuss."
+
+### Bug seen in his screenshots
+- On Mark's PC every page image shows as broken (robot photo, small robots) and the fonts look like the
+  fallback, so he has not seen the robots on the page. The files load normally from here (HTTP 200).
+  Cause not confirmed; possibly his office network blocks the .webp/.woff2 files. Try embedding images
+  (JPG/PNG) and fonts in the HTML, then ask him to check.
+
+### Watch out for
+- USC original: 2000 x 1150 px,
+  https://dornsife.usc.edu/news/wp-content/uploads/sites/7/2026/04/toy-robots-ai-homogenization-top.jpg,
+  credited to iStock: a stock photo that needs a licence.
+- "No queries are ever added" (AI methodology text) is wrong: 55 were added on 2026-10-26.
+- "Real-time" is a weekly run, and "world's first" is not verified.
+- The y-axis is zoomed (top about 0.85), so "(1.0)" at its top would be wrong. Use e.g. "↑ More alike (1 = identical)".
+- A dotted line to the robot can read as a forecast.
+- Removing the README caveat: keep the similar note in "The record" unless Mark objects.
+- The live URL and README links contain "biddy1618", so removing the name fully needs a custom domain
+  or another GitHub account.
+- Reddit: the scraper currently gets only stubs from Reddit, so test access first; +100 searches a week.
+
+### To confirm with Mark
+1. Graph first, then "Scan the ranks"? (assumed: items 7 and 8 need the graph at the top)
+2. Item 3 repeats the second title line: use one sentence plus "Started 4 October 2026"?
+3. Licence for the iStock photo: does he have one, or do we buy it?
+4. Still unanswered: is aihomogenization.com his or Emmett's? Does the new name change the domain choice?
+5. Not mentioned: author order, headline, affiliations, search stats.
+
+### Action items
+
+| # | Owner | Item | Status |
+|---|-------|------|--------|
+| 1 | Dauren | Images and fonts that load on Mark's PC | Open, first |
+| 2 | Dauren | Page items 1-9 | Open |
+| 3 | Dauren | README edits | Open |
+| 4 | Dauren | Reddit line: test access on a few questions, then discuss | Open |
+| 5 | Dauren | Reply to Mark with the questions above | Open |
+
+---
+
 ## 2026-12-18 (phone call with Mark — held; images by text and email)
 
 Mark texted "Any time this am?" and called. No recording; from my notes and the texts. Before the

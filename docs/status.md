@@ -2,6 +2,13 @@
 
 *Running "what's done / current state / open threads" tracker. Newest state at top.*
 
+## Next up (2026-12-28)
+
+Mark replied on 2026-12-25 with 11 emails. **Start from `docs/meetings.md`, entry 2026-12-25**
+(requirements, cautions, questions for Mark, action items); his screenshots are in
+`deliverables/2026-12-25-mark-inputs/`. Nothing implemented yet. First: images and fonts do not load on
+Mark's PC. Item 1 below (send the update) is done.
+
 ## Current state (2026-12-21)
 
 **Tracker page and dashboard redesigned and live (commits `1b79fd9`, `962351c`)** after the 2026-12-18 call
