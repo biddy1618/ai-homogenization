@@ -29,7 +29,7 @@ META = Path("tracker/data/_runs_meta.csv")
 SERP_LOG = Path("tracker/data/serp_log.csv")
 RAW = Path("tracker/data/raw")
 OUT = Path("tracker/dashboard/index.html")
-FONT = Path("tracker/designs/concordance/fonts/googlesans.woff2")
+FONT = Path("tracker/designs/concordance/fonts/nunitosans.woff2")
 CHARTJS = Path("tracker/dashboard/vendor/chart-4.4.1.umd.js")  # Chart.js, MIT licence
 K = 5
 
@@ -217,10 +217,10 @@ TEMPLATE = """<!doctype html>
 <meta name="theme-color" content="#ffffff">
 <script>__CHARTJS__</script>
 <style>
-  @font-face { font-family:"Google Sans"; src:url("__FONT__") format("woff2"); font-weight:400 700; font-display:swap; }
+  @font-face { font-family:"Nunito Sans"; src:url("__FONT__") format("woff2"); font-weight:400 700; font-display:swap; }
   :root { --void:#ffffff; --field:#f6f7f8; --bone:#111111; --bone-2:#111111; --marigold:#d32d22;
-          --rule:rgb(32 33 36 / .14); --display:"Google Sans",Roboto,Arial,sans-serif;
-          --body:"Google Sans",Roboto,Arial,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
+          --rule:rgb(32 33 36 / .14); --display:"Avenir Next","Nunito Sans",Arial,sans-serif;
+          --body:"Avenir Next","Nunito Sans",Arial,sans-serif; --gut:clamp(18px,3.4vw,56px); color-scheme:light; }
   * { box-sizing:border-box; }
   html { background:var(--field); scrollbar-color:#bdc1c6 var(--void); }
   body { margin:0; color:var(--bone); font:400 1rem/1.55 var(--body); -webkit-font-smoothing:antialiased; }
@@ -340,7 +340,7 @@ const PALETTE = ["#4f7fd1","#e3913b","#8d6cc4","#3f9d63","#1f9aa6","#b08d57","#c
 const catColor = {}; DATA.cats.forEach((c,i)=> catColor[c] = PALETTE[i % PALETTE.length]);
 const BONE = "#111111", BONE2 = "#111111", MARIGOLD = "#d32d22";
 const grid = {color:"rgba(32,33,36,0.08)"}, tick = {color:BONE2};
-Chart.defaults.font.family = '"Google Sans", Roboto, Arial, sans-serif';
+Chart.defaults.font.family = '"Avenir Next", "Nunito Sans", Arial, sans-serif';
 Chart.defaults.color = BONE2;
 Chart.defaults.plugins.tooltip.backgroundColor = "rgba(255,255,255,0.97)";
 Chart.defaults.plugins.tooltip.borderColor = "rgba(32,33,36,0.2)";
@@ -370,7 +370,7 @@ const markerPlugin = { id:"markers", afterDatasetsDraw(chart) {
     const xp = (x.getPixelForValue(m.index - 1) + x.getPixelForValue(m.index)) / 2;
     ctx.save(); ctx.strokeStyle = "rgba(32,33,36,0.4)"; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(xp, a.top); ctx.lineTo(xp, a.bottom); ctx.stroke();
-    ctx.setLineDash([]); ctx.font = '600 11px "Google Sans", sans-serif'; ctx.textAlign = "center";
+    ctx.setLineDash([]); ctx.font = '600 11px "Avenir Next", "Nunito Sans", sans-serif'; ctx.textAlign = "center";
     // White box behind the label keeps it readable over any bar or line colour.
     const y = a.top + 12 + 16 * j, w = ctx.measureText(m.label).width + 10;
     const lx = Math.max(a.left + w / 2 + 2, Math.min(a.right - w / 2, xp));  // stay off the axis numbers
@@ -434,7 +434,7 @@ new Chart(lbCanvas, { type:"bar",
             fontColor:BONE, lineWidth:0, hidden:false })) }, onClick:() => {} },
       tooltip:{ callbacks:{ afterLabel:(c)=> `${lb[c.dataIndex].category} · distinct pages ${lb[c.dataIndex].vendi} of ${DATA.k}` } } },
     scales:{ x:{grid, ticks:tick}, y:{grid:{display:false}, ticks:{color:BONE, font:{size:10}}} } } });
-document.fonts.load('400 12px "Google Sans"').then(() => Object.values(Chart.instances).forEach(c => c.update("none")));
+document.fonts.load('400 12px "Nunito Sans"').then(() => Object.values(Chart.instances).forEach(c => c.update("none")));
 </script>
 </body>
 </html>

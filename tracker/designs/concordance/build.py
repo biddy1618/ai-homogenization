@@ -165,14 +165,14 @@ def chart_svg(data, w, h, variant):
     """A plain stock-ticker chart: x and y axes, one thin line filled down to the x-axis, a blinking dot on the latest run.
 
     The y-axis is zoomed to the data range so weekly moves are visible; the page states the zoom.
-    The robots stand to the right of the plot (above it on a phone); the dotted line towards them is an
+    The robots stand to the right of the latest value, level with it; the dotted line towards them is an
     illustration, not a forecast, and the methodology block says so.
     """
     mobile = variant == "m"
-    pad_l, pad_r = (44, 58) if mobile else (58, 430)
-    rw = 206 if mobile else 305
+    pad_l, pad_r = (40, 188) if mobile else (58, 430)
+    rw = 114 if mobile else 305
     rh = rw * ROBOTS_SIZE[1] / ROBOTS_SIZE[0]
-    pad_t, pad_b = (round(rh + 52), 34) if mobile else (44, 38)
+    pad_t, pad_b = (40, 34) if mobile else (44, 38)
     x0, x1 = pad_l, w - pad_r
     y0, y1 = h - pad_b, pad_t
     lo, hi = data["y_range"]
@@ -227,9 +227,15 @@ def chart_svg(data, w, h, variant):
         out.append(f'<line class="tick-mark" x1="{x:.1f}" x2="{x:.1f}" y1="{y0:.1f}" y2="{y0 + 5:.1f}"/>')
         out.append(f'<text class="tick tick-x" x="{x:.1f}" y="{y0 + 22:.1f}" text-anchor="middle">{d_short(d)}</text>')
 
-    # the robots and their label; the picture itself is defined once on the page (#robots-img)
-    rx, ry = (w - rw, 24) if mobile else (w - rw, 64)
-    out.append(f'<text class="fig-label" x="{rx + rw / 2:.1f}" y="{ry - 8:.1f}" text-anchor="middle">Where AI is leading us</text>')
+    # the robots and their label, level with the latest value; the picture is defined once on the page (#robots-img)
+    ly = Y(data["series"][-1]["sim"])
+    rx, ry = w - rw, min(max(ly - rh / 2, y1 + 12), y0 - rh)
+    cx = rx + rw / 2
+    if mobile:
+        out.append(f'<text class="fig-label" text-anchor="middle"><tspan x="{cx:.1f}" y="{ry - 27:.1f}">Where AI is</tspan>'
+                   f'<tspan x="{cx:.1f}" y="{ry - 9:.1f}">leading us</tspan></text>')
+    else:
+        out.append(f'<text class="fig-label" x="{cx:.1f}" y="{ry - 12:.1f}" text-anchor="middle">Where AI is leading us</text>')
     out.append(f'<use href="#robots-img" transform="translate({rx:.1f} {ry:.1f}) scale({rw / ROBOTS_SIZE[0]:.4f})"/>')
 
     # the line, filled down to the x-axis, with invisible hover targets carrying each run's value
@@ -256,9 +262,7 @@ def chart_svg(data, w, h, variant):
     out.append(f'<circle class="live-ring" cx="{lx:.1f}" cy="{ly:.1f}" r="13"/>')
     out.append(f'<circle class="live-dot" cx="{lx:.1f}" cy="{ly:.1f}" r="6"/>')
     out.append(f'<text class="end-val" x="{lx + 12:.1f}" y="{ly + 8:.1f}">{f2(data["sim"])}</text>')
-    if mobile:
-        out.append(f'<line class="lead" x1="{lx:.1f}" y1="{ly - 12:.1f}" x2="{lx:.1f}" y2="{ry + rh + 4:.1f}"/>')
-    else:
+    if not mobile:  # on a phone the robots stand right next to the value
         out.append(f'<line class="lead" x1="{lx + 76:.1f}" y1="{ly:.1f}" x2="{rx - 8:.1f}" y2="{ly:.1f}"/>')
 
     out.append("</svg>")
@@ -352,7 +356,7 @@ def render(d):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <style>
-@font-face {{ font-family: "Google Sans"; src: url("{data_uri('fonts/googlesans.woff2', 'font/woff2')}") format("woff2"); font-weight: 400 700; font-display: swap; }}
+@font-face {{ font-family: "Nunito Sans"; src: url("{data_uri('fonts/nunitosans.woff2', 'font/woff2')}") format("woff2"); font-weight: 400 700; font-display: swap; }}
 
 :root {{
   --bg: #ffffff;
@@ -361,8 +365,8 @@ def render(d):
   --fg-2: #111111;
   --accent: #d32d22;
   --rule: 32 33 36;
-  --display: "Google Sans", Roboto, Arial, sans-serif;
-  --body: "Google Sans", Roboto, Arial, sans-serif;
+  --display: "Avenir Next", "Nunito Sans", Arial, sans-serif;
+  --body: "Avenir Next", "Nunito Sans", Arial, sans-serif;
   --bot: url("{data_uri('assets/robot-unit.png', 'image/png')}");
   --gut: clamp(18px, 3.4vw, 56px);
   color-scheme: light;
@@ -391,7 +395,7 @@ img {{ display: block; max-width: 100%; }}
 /* ---------- title */
 .title {{ margin: 0; text-align: center; font: 700 clamp(1.7rem, 3.4vw, 3rem)/1.1 var(--display); letter-spacing: -.01em; }}
 .subtitle {{ margin: .3em auto 0; text-align: center; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.35; text-wrap: balance; }}
-.started {{ margin: .25em 0 0; text-align: center; font-size: .9375rem; }}
+.started {{ margin: 0 0 16px; text-align: center; font-size: .9375rem; }}
 
 /* ---------- robots */
 .scene {{ width: 100%; height: auto; }}
@@ -568,14 +572,14 @@ tbody tr:last-child td:last-child {{ color: var(--accent); font-weight: 700; }}
   <div class="wrap">
     <h1 class="title" id="page-title">{e(TITLE)}</h1>
     <p class="subtitle">{e(SUBTITLE)}</p>
-    <p class="started">Started {d_us(d['first'])}. Updated every Monday.</p>
     <figure class="chart-wrap">
       {chart_svg(d, 1200, 420, "d")}
-      {chart_svg(d, 420, 440, "m")}
+      {chart_svg(d, 420, 350, "m")}
     </figure>
-    <p class="under" style="margin:0"><span>Top results across {d['n_queries']} fixed queries</span><span aria-hidden="true">•</span><a href="#method">How we measure this ↓</a><span aria-hidden="true">•</span><a href="{DASHBOARD_URL}">See all {d['n_queries']} questions</a></p>
+    <p class="under" style="margin:0"><span>Top results across {d['n_queries']} fixed queries</span><span aria-hidden="true">•</span><a href="#method">How this is measured ↓</a><span aria-hidden="true">•</span><a href="{DASHBOARD_URL}">See all {d['n_queries']} questions</a></p>
+    <p class="started">Started {d_us(d['first'])}. Updated every Monday.</p>
     <div class="method" id="method">
-      <h2>How we measure this</h2>
+      <h2>How this is measured</h2>
       <ul>
 {method_html(d)}
       </ul>

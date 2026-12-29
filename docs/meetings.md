@@ -4,6 +4,44 @@ Running log of client meetings, newest entry first.
 
 ---
 
+## 2026-12-28 to 2026-12-29 (email replies from Mark, thread "Space Between Title and Graph")
+
+Replies to the 2026-12-28 update. "This is excellent." Times are UTC+5. Items 1, 2, 4 and 5 done 2026-12-29
+on the Mac; item 3 open.
+
+### What he wants
+| # | When | Request | State when he wrote |
+|---|------|---------|------------------------|
+| 1 | 12-28 22:42, again 23:45 and 12-29 16:13 | Move "Started October 4, 2026. Updated every Monday." below the graph | Still above it |
+| 2 | 12-28 22:42 | Change "How we measure this" to "How this is measured" | Old wording in two places: the link and the heading |
+| 3 | 12-28 22:46 | "If possible, let's keep non-public for now, so nobody can copy it" | Page and repo are both public |
+| 4 | 12-29 16:00 | Avenir Next as the font (replaces the Google font he chose on 12-25) | Google Sans |
+| 5 | 12-29 16:13 | Robots and "Where AI is leading us" to the right of the .77, not above; robots can be smaller | Right of it on wide screens; above it at 760 px and narrower (phone layout) |
+
+### Notes
+- I told him on 12-28 (23:34) that his changes were already live and to clear his cache. That was wrong:
+  his screenshot shows the "Started..." line, which is still above the graph. At 00:25 I wrote "Will fix that".
+- Item 5: he most likely looks at the phone layout (phone or narrow window). Fix that layout; on wide
+  screens also line the robots up with the .77.
+- He writes about the robots, so the images seem to load for him now. Not confirmed for his office PC.
+- Avenir Next is a commercial font: it is installed on Apple devices, not normally on Windows, and embedding
+  it needs a web license. Without one: name it first in the font list (Apple devices show it) and embed a
+  similar free font for everyone else.
+- Non-public: GitHub Pages on a free plan needs a public repo, and a Pages site from a private repo is
+  still open to anyone with the link. Real privacy needs a private repo plus hosting with a login or password.
+
+### Done 2026-12-29
+- "Started..." line under the graph; "How this is measured" in the link and the heading.
+- Robots and label right of the latest value and level with it, on laptop and phone. On a phone they are
+  smaller, the label takes two lines, and there is no dotted line (no room).
+- Font: Avenir Next where the device has it (Apple), otherwise Nunito Sans (free, embedded). Same on the
+  dashboard; the share image uses Nunito Sans. Google Sans files removed.
+
+### Not answered yet
+Own robot image; domain; credit line; paper headline, author order, affiliations. No reply from Emmett.
+
+---
+
 ## 2026-12-25 (11 emails from Mark — feedback on the redesigned page)
 
 No call. Replies to my 2026-12-21 update. Overall positive ("Great work on the sections", "Good work

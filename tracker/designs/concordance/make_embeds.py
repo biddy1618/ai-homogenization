@@ -3,9 +3,11 @@
 Mark's office PC showed every .webp image and .woff2 font as missing, so both pages carry their images
 (JPG/PNG) and font inside the HTML. This script prepares those files once; the page builds only read them.
 
-    python tracker/designs/concordance/make_embeds.py path/to/GoogleSans[GRAD,opsz,wght].ttf [path/to/robots-usc-original.jpg]
+    python tracker/designs/concordance/make_embeds.py path/to/NunitoSans[YTLC,opsz,wdth,wght].ttf [path/to/robots-usc-original.jpg]
 
-Font source: github.com/google/fonts, ofl/googlesans (SIL Open Font License 1.1; see fonts/GoogleSans-OFL.txt).
+Mark asked for Avenir Next (2026-12-29). It is a commercial font, so the pages use it where the device has it
+(Apple) and embed Nunito Sans, a similar free font, for everyone else.
+Font source: github.com/google/fonts, ofl/nunitosans (SIL Open Font License 1.1; see fonts/NunitoSans-OFL.txt).
 The robot original (2000x1150) is not in the repo; the download command is in docs/meetings.md, 2026-12-25.
 Without it, the existing robots.jpg is kept.
 Needs Pillow, fonttools and brotli.
@@ -54,8 +56,8 @@ def font(src):
     s.populate(unicodes=[*range(0x20, 0x7F), *range(0xA0, 0x180), 0x2010, 0x2011, 0x2013, 0x2014, 0x2018, 0x2019,
                          0x201C, 0x201D, 0x2022, 0x2026, 0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x2264, 0x2265])
     s.subset(f)
-    f = instancer.instantiateVariableFont(f, {"GRAD": 0, "opsz": 18})
-    subset.save_font(f, str(FONTS / "googlesans.woff2"), opt)
+    f = instancer.instantiateVariableFont(f, {"wdth": 100, "opsz": 12, "YTLC": 500, "wght": (400, 700)})
+    subset.save_font(f, str(FONTS / "nunitosans.woff2"), opt)
 
 
 def share_card(src):
@@ -66,7 +68,7 @@ def share_card(src):
 
     def line(text, y, size, weight, fill="#111111"):
         f = ImageFont.truetype(src, size)
-        f.set_variation_by_axes([18, weight, 0])
+        f.set_variation_by_axes([weight, 100, 12, 500])
         draw.text((600, y), text, font=f, fill=fill, anchor="ma")
 
     line("The Convergence Monitor", 42, 78, 700)
@@ -82,5 +84,5 @@ if __name__ == "__main__":
     small_png("robot-unit.webp", "robot-unit.png", 144)
     font(sys.argv[1])
     share_card(sys.argv[1])
-    for p in (ASSETS / "robots.jpg", ASSETS / "robot-scene.jpg", ASSETS / "robot-unit.png", FONTS / "googlesans.woff2"):
+    for p in (ASSETS / "robots.jpg", ASSETS / "robot-scene.jpg", ASSETS / "robot-unit.png", FONTS / "nunitosans.woff2"):
         print(p.name, p.stat().st_size)
