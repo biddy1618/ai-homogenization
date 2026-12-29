@@ -2,19 +2,24 @@
 
 *Running "what's done / current state / open threads" tracker. Newest state at top.*
 
-## Next up (2026-12-28, evening)
+## Next session: start here (written 2026-12-28)
 
-Mark's 2026-12-25 edits are done and live. Details: `docs/meetings.md`, entry 2026-12-25.
+The reply to Mark and Emmett is sent (`docs/meetings.md`, entry 2026-12-25, "Reply sent"). First check if they
+answered.
 
-1. Dauren: send Mark the update (page, "voices", images on his PC, robot photo, domain, call).
-2. After his reply: buy the domain (pick theconvergencemonitor.com; check USPTO and the checkout price first),
-   connect it, then make the project details private.
-3. Methodology page on our own site instead of the GitHub link (proposed, waiting for Dauren's go).
-4. Own robot image instead of the stock photo.
-5. Reddit line: only after discussing it with Mark.
-6. Older work, still open: paper (headline a/b/c, author order, affiliations, then the P5 wording check and
-   preprint), control-group comparison (`docs/control-group-design.md`, waiting for Dauren's review),
-   Emmett search credit (`deliverables/2026-12-21-research-notes.md`).
+Can start without them:
+1. **Control-group comparison** (main task): Dauren reads `docs/control-group-design.md` and says OK or what to
+   change. Then download the dumps (about 2.6 GB), parse them, and test the multilingual encoder.
+2. Methodology page on our own site instead of the GitHub link (needs Dauren's go).
+3. Reddit as a separate chart: needs its own text parser and at least 100 more searches a week (needs Dauren's go).
+
+Waiting for their answers:
+4. Domain: check USPTO and the checkout price, buy, connect, then make the project details private.
+5. Own robot image instead of the stock photo.
+6. Credit line on the page, and Emmett in search (`deliverables/2026-12-21-research-notes.md`).
+7. Paper: headline, order of authors, affiliations, then the preprint.
+
+Next tracker run: Monday 2027-01-04. Check that it is committed and both pages still build.
 
 ## Current state (2026-12-21)
 

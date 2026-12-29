@@ -81,7 +81,7 @@ Sections:
 | 2 | Dauren | Page items 1-9 | Done 2026-12-28 |
 | 3 | Dauren | README edits | Done 2026-12-28 |
 | 4 | Dauren | Reddit line: test access on a few questions, then discuss | Access tested 2026-12-28: works; discuss with Mark |
-| 5 | Dauren | Reply to Mark with the questions above | Open |
+| 5 | Dauren | Reply to Mark with the questions above | Sent 2026-12-28 to Mark and Emmett |
 | 6 | Dauren | Replace the robot stock photo with our own generated image | Open |
 | 7 | Dauren | Robot crop: the front robot is cut off on its right side (desktop and phone) | Done 2026-12-28 on the Mac |
 | 8 | Dauren | Domain: check names thoroughly, then choose what to suggest to Mark | Checked 2026-12-28, see "Domain check"; USPTO and a checkout page still to do by hand |
@@ -106,6 +106,18 @@ The page matches Mark's list. Left to do, in order:
    own robot image instead of the iStock photo; domain suggestion; Reddit and the paper questions
    (headline, author order, affiliations) for a call.
 4. Reddit line: after the update is sent and discussed with Mark. Do not build it before that.
+
+### Reply sent (2026-12-28, email to Mark and Emmett)
+Dauren sent it himself; the exact final text is in his mailbox. It lists each of Mark's remarks as done.
+Waiting for answers on:
+- do the images load on Mark's PC now;
+- our own AI-made robot image instead of the iStock photo;
+- the domain: theconvergencemonitor.com (our pick), convergencemonitor.com, aiconvergencemonitor.com,
+  homogenizationtracker.com or marknomellini.com;
+- should the page say who made it;
+- the paper: headline, order of authors, affiliations (the last draft asked these directly).
+
+No call was asked for. Reddit: Dauren plans a separate chart first, not a second line on the main graph.
 
 ### Decisions and open points (2026-12-28, evening)
 - The repo stays public for now. Once we have the domain, make the project details private (these notes are
