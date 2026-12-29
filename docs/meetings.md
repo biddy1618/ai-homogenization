@@ -37,8 +37,15 @@ on the Mac; item 3 open.
 - Font: Avenir Next where the device has it (Apple), otherwise Nunito Sans (free, embedded). Same on the
   dashboard; the share image uses Nunito Sans. Google Sans files removed.
 
-### Not answered yet
-Own robot image; domain; credit line; paper headline, author order, affiliations. No reply from Emmett.
+### Reply sent (2026-12-29, about 20:35, to Mark and Emmett)
+Dauren sent it himself; the exact text is in his mailbox. It says items 1, 2, 4 and 5 are done. Waiting for:
+- non-public: OK to put the page behind a password and make the code private?
+- robot picture: buy the iStock license, or make our own image?
+- domain: OK to buy theconvergencemonitor.com (about $12 a year; Dauren can pay)?
+- credit line: "A project by Mark Nomellini and Emmett Nomellini"?
+- Avenir Next on Windows too? Needs a paid web license.
+- paper: headline, author order, affiliations (asked on 2026-12-28; he was told a paper update comes soon).
+Do not start the password / private repo work before his answer: it changes how the weekly run publishes the page.
 
 ---
 

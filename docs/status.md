@@ -4,8 +4,8 @@
 
 ## Next session: start here (written 2026-12-28)
 
-The reply to Mark and Emmett is sent (`docs/meetings.md`, entry 2026-12-25, "Reply sent"). First check if they
-answered.
+Update 2026-12-29: Mark's new page requests are done and live (`237d314`), and a second reply is sent. See
+`docs/meetings.md`, entry "2026-12-28 to 2026-12-29", for what we are waiting for. First check if they answered.
 
 Can start without them:
 1. **Control-group comparison** (main task): Dauren reads `docs/control-group-design.md` and says OK or what to
@@ -14,6 +14,7 @@ Can start without them:
 3. Reddit as a separate chart: needs its own text parser and at least 100 more searches a week (needs Dauren's go).
 
 Waiting for their answers:
+0. Password for the page and a private repo (Mark wants it non-public for now).
 4. Domain: check USPTO and the checkout price, buy, connect, then make the project details private.
 5. Own robot image instead of the stock photo.
 6. Credit line on the page, and Emmett in search (`deliverables/2026-12-21-research-notes.md`).
