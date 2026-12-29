@@ -47,6 +47,33 @@ Dauren sent it himself; the exact text is in his mailbox. It says items 1, 2, 4 
 - paper: headline, author order, affiliations (asked on 2026-12-28; he was told a paper update comes soon).
 Do not start the password / private repo work before his answer: it changes how the weekly run publishes the page.
 
+### Mark's answers (2026-12-29, 20:44, written in capitals inside our email)
+| Topic | His words | Meaning |
+|-------|-----------|---------|
+| Password on the page, private code | "SOUNDS GOOD" | Approved. Not started |
+| Robot picture | "HOW MUCH DOES THE LICENSE COST?" | Open: he needs the price (below). No own image until he decides |
+| Domain | "YES SOUNDS GOOD." | Buy theconvergencemonitor.com; Dauren pays, can transfer it later. First check USPTO and the checkout price |
+| Credit line | "EMMETT NOMELLINI ONLY" | Credit Emmett only, not Mark. Not on the page yet |
+| Paper | "HOLD OFF ON PAPER FOR NOW. MAKING SOME REVISIONS." | Do not edit `paper/main.tex`. When he sends his revision, compare it with our version in git |
+
+- No answer on a paid Avenir Next license: keep the current fonts. Nothing separate from Emmett seen.
+- Not clear if the paper hold also covers the control-group comparison (analysis for the paper). Dauren decides.
+
+### Robot photo license (iStock, checked 2026-12-29, US dollars, before tax)
+- Photographer: ThomasVogel. Closest listing found: "Marching tin toy robots", 168438617,
+  https://www.istockphoto.com/photo/marching-tin-toy-robots-gm168438617-17742394
+- **$33 one time** (3 credits; "Premium: iStock exclusive"). The $7 price on the page needs a $70/month plan
+  (10 images a month, annual contract).
+- The standard license covers websites, has no end date and allows cropping and resizing. The extended license
+  (18 more credits) is for resale, over 500,000 prints or several users: not needed for the page.
+- Same robots and scene as our picture, but the spacing looks slightly different, so it may be another frame
+  from the same shoot. Compare before paying: either find the exact frame or buy this one and swap the file.
+  Another Premium photo costs the same $33.
+- The photographer also sells a very similar frame on his own site for 20 EUR plus VAT (web size, 1620x1080):
+  https://thomasvogel.art/photo/38300912/line-of-light-blue-vintage-tin-robots-with-red-feet-and-retro-control-panels
+  (license terms not checked).
+- The original photo file must not be in a public repo, even after buying: do the private repo first or together.
+
 ---
 
 ## 2026-12-25 (11 emails from Mark — feedback on the redesigned page)

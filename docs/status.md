@@ -5,7 +5,13 @@
 ## Next session: start here (written 2026-12-28)
 
 Update 2026-12-29: Mark's new page requests are done and live (`237d314`), and a second reply is sent. See
-`docs/meetings.md`, entry "2026-12-28 to 2026-12-29", for what we are waiting for. First check if they answered.
+`docs/meetings.md`, entry "2026-12-28 to 2026-12-29".
+
+**Mark answered 2026-12-29, 20:44** (details in the same entry; this overrides the "waiting" list below):
+- Password and private repo: yes. Domain theconvergencemonitor.com: yes. Credit line: Emmett Nomellini only.
+- Robot photo: he asked the price. It is $33 one time on iStock; tell him.
+- **Paper: on hold, Mark is revising it. Do not edit `paper/main.tex`.** Dauren decides if the control-group
+  comparison (item 1) continues meanwhile.
 
 Can start without them:
 1. **Control-group comparison** (main task): Dauren reads `docs/control-group-design.md` and says OK or what to
